@@ -66,8 +66,12 @@ jobs:
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           INFO: ${{ steps.make.outputs.info }}
         run: |
-          curl --fail --retry 3 -sS -X POST "$N8N_WEBHOOK_URL" \
-            -H "X-IQG-Secret: $WEBHOOK_SECRET" \
+          URL=$(printf '%s' "$N8N_WEBHOOK_URL" | tr -d ' \r\n\t`"'"'"'<>')
+          case "$URL" in https://*) ;; *) URL="https://thegospelscene.app.n8n.cloud/webhook/iqg-render" ;; esac
+          SECRET=$(printf '%s' "$WEBHOOK_SECRET" | tr -d '\r\n')
+          SECRET="${SECRET#"${SECRET%%[![:space:]]*}"}"; SECRET="${SECRET%"${SECRET##*[![:space:]]}"}"
+          curl --fail-with-body --retry 3 -sS -X POST "$URL" \
+            -H "X-IQG-Secret: $SECRET" \
             --form-string "id=${{ steps.make.outputs.id }}" \
             --form-string "status=rendered" \
             --form-string "info=$INFO" \
@@ -89,6 +93,10 @@ jobs:
           WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
         run: |
           ID=$(python -c 'import json;print(json.load(open("job.json"))["id"])' 2>/dev/null || echo unknown)
-          curl -sS -X POST "$N8N_WEBHOOK_URL" -H "X-IQG-Secret: $WEBHOOK_SECRET" \
+          URL=$(printf '%s' "$N8N_WEBHOOK_URL" | tr -d ' \r\n\t`"'"'"'<>')
+          case "$URL" in https://*) ;; *) URL="https://thegospelscene.app.n8n.cloud/webhook/iqg-render" ;; esac
+          SECRET=$(printf '%s' "$WEBHOOK_SECRET" | tr -d '\r\n')
+          SECRET="${SECRET#"${SECRET%%[![:space:]]*}"}"; SECRET="${SECRET%"${SECRET##*[![:space:]]}"}"
+          curl -sS -X POST "$URL" -H "X-IQG-Secret: $SECRET" \
             --form-string "id=$ID" --form-string "status=failed" \
             --form-string "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
