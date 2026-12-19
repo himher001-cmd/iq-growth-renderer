@@ -127,11 +127,14 @@ def pill(c, s, y, alpha=1.0):
 
 
 class Picture:
-    """The answer image, drawn as a floating cartoon or a rounded photo card."""
+    """The answer image: a floating cutout if it has a transparent background, else a rounded card."""
     def __init__(self, path, kind):
-        self.surf = None; self.kind = kind
+        self.surf = None; self.kind = "photo"
         if path and os.path.exists(path):
             self.surf = cairo.ImageSurface.create_from_png(path)
+            if self.surf.get_format() == cairo.FORMAT_ARGB32:
+                data = np.frombuffer(bytes(self.surf.get_data()), np.uint8)
+                if (data[3::4] < 250).mean() > 0.05: self.kind = "cartoon"
 
     def draw(self, c, cx, cy, size, alpha, t):
         if not self.surf or alpha <= 0 or size <= 1: return
