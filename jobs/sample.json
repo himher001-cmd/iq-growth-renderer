@@ -1,0 +1,19 @@
+{
+  "id": "IQG-001",
+  "series": "Guess the animal",
+  "question": "Which animal has *THREE* hearts?",
+  "options": ["Octopus", "Shark", "Elephant", "Frog"],
+  "answer_index": 0,
+  "reveal_line": "It's the octopus!",
+  "reveal_title": "Octopus",
+  "fact_lines": ["2 hearts pump blood to its gills.", "1 pumps it to the rest of its body."],
+  "bonus": {"text": "And its blood is *BLUE*", "sub": "(thanks to copper in it)", "color": "BLUE"},
+  "visual": {"type": "cartoon", "subject": "a friendly pink octopus"},
+  "voice": {
+    "hook": "Which animal has three hearts?",
+    "reveal": "It's the octopus!",
+    "fact": "Two hearts pump blood to its gills, and one pumps it to the rest of its body. And get this: its blood is blue.",
+    "outro": "Did you get it? Comment your answer!"
+  },
+  "handle": "@IQGrowth"
+}

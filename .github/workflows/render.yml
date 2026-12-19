@@ -1,0 +1,80 @@
+name: Render IQ Growth Short
+run-name: Render ${{ fromJSON(inputs.job).id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "The quiz job as JSON (sent by n8n)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ fromJSON(inputs.job).id }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg, cairo and the font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: render/requirements.txt
+
+      - run: pip install -q -r render/requirements.txt
+
+      - name: Make the video
+        id: make
+        env:
+          JOB: ${{ inputs.job }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          printf '%s' "$JOB" > job.json
+          echo "id=$(python -c 'import json;print(json.load(open("job.json"))["id"])')" >> "$GITHUB_OUTPUT"
+          python render/make_video.py job.json video.mp4
+
+      - name: Send the video to n8n
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          INFO: ${{ steps.make.outputs.info }}
+        run: |
+          curl --fail --retry 3 -sS -X POST "$N8N_WEBHOOK_URL" \
+            -H "X-IQG-Secret: $WEBHOOK_SECRET" \
+            --form-string "id=${{ steps.make.outputs.id }}" \
+            --form-string "status=rendered" \
+            --form-string "info=$INFO" \
+            --form-string "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -F "video=@video.mp4;type=video/mp4"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-${{ steps.make.outputs.id }}
+          path: video.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Tell n8n it failed
+        if: failure()
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+        run: |
+          ID=$(python -c 'import json;print(json.load(open("job.json"))["id"])' 2>/dev/null || echo unknown)
+          curl -sS -X POST "$N8N_WEBHOOK_URL" -H "X-IQG-Secret: $WEBHOOK_SECRET" \
+            --form-string "id=$ID" --form-string "status=failed" \
+            --form-string "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

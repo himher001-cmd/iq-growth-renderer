@@ -1,0 +1,4 @@
+cairocffi==1.7.1
+numpy
+requests
+pillow
