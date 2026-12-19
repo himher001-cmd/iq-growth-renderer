@@ -5,7 +5,7 @@
 Free by default:
   - narration: Kokoro, an open-source voice model that runs on the GitHub machine
   - cartoons: Pixabay illustrations (free key: PIXABAY_API_KEY)
-  - photos: Pexels (free key: PEXELS_API_KEY)
+  - photos: Pixabay photos, or Pexels if PEXELS_API_KEY is set (optional)
 Optional paid cartoons: set VISUAL_ENGINE=openai and OPENAI_API_KEY.
 --offline skips the online steps and uses jobs/test_visual.png.
 """
@@ -91,19 +91,21 @@ def get_visual(job, out_png):
     vis = job.get("visual", {})
     subject = vis.get("subject") or vis.get("query") or job["options"][int(job["answer_index"])]
     q = simple_query(vis.get("query") or subject)
+    has = lambda k: bool(os.environ.get(k, "").strip())
     tries = []
     if vis.get("type") == "photo":
-        tries = [lambda: pexels(q, out_png), lambda: pixabay(q, out_png, "photo")]
-    elif os.environ.get("VISUAL_ENGINE") == "openai" and os.environ.get("OPENAI_API_KEY"):
-        tries = [lambda: openai_cartoon(subject, out_png)]
-    else:
-        tries = [lambda: pixabay(q, out_png, "illustration"), lambda: pixabay(q, out_png, "vector"), lambda: pexels(q, out_png)]
+        if has("PEXELS_API_KEY"): tries.append(lambda: pexels(q, out_png))
+        if has("PIXABAY_API_KEY"): tries.append(lambda: pixabay(q, out_png, "photo"))
+    elif os.environ.get("VISUAL_ENGINE") == "openai" and has("OPENAI_API_KEY"):
+        tries.append(lambda: openai_cartoon(subject, out_png))
+    if not tries or vis.get("type") != "photo":
+        if has("PIXABAY_API_KEY"):
+            tries += [lambda: pixabay(q, out_png, "illustration"), lambda: pixabay(q, out_png, "vector")]
+        if has("PEXELS_API_KEY"): tries.append(lambda: pexels(q, out_png))
+    if not tries: raise RuntimeError("No picture service key is set. Add PIXABAY_API_KEY in the GitHub secrets.")
     for t in tries:
-        try:
-            got = t()
-            if got: return got
-        except KeyError:
-            continue  # that service's key is not set
+        got = t()
+        if got: return got
     raise RuntimeError(f"No picture found for '{q}'. Try a simpler Visual subject.")
 
 
