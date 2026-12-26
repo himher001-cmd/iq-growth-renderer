@@ -90,7 +90,7 @@ white, dim, yellow (the viewer's choice), blue (the alternative), green (correct
 
 1. Set the scene in 2 to 3 beats, drawing as you go.
 2. Ask the question, then pause about 1.4 s.
-3. Show the answer most people give, then strike it.
+3. Show the tempting answer, then strike it.
 4. Reveal the surprising true answer.
 5. `follow` beat.
 6. Explain why, step by step, with highlights, brackets and maths. Show every case when it helps.

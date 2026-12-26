@@ -87,6 +87,8 @@ def text(c, s, x, y, size=48, color=(1, 1, 1), a=1.0, face=SERIF, italic=False, 
     if a <= 0.003 or not s: return 0
     font(c, face, size, italic, bold)
     xb, yb, tw, th, xa, ya = c.text_extents(s)
+    room = 2 * min(x, W - x) - 100 if align == "c" else (W - x if align == "l" else x) - 50
+    if tw > room > 60: font(c, face, size * room / tw, italic, bold); xb, yb, tw, th, xa, ya = c.text_extents(s)
     ox = {"c": -tw / 2 - xb, "l": -xb, "r": -tw - xb}[align]
     c.move_to(x + ox, y); c.set_source_rgba(*color, a); c.show_text(s)
     return tw
@@ -126,6 +128,8 @@ def math_width(c, toks, size, italic):
 def draw_math(c, s, x, y, size, color, a, italic=False, align="c"):
     toks = math_tokens(s)
     tw = math_width(c, toks, size, italic)
+    room = 2 * min(x, W - x) - 170 if align == "c" else (W - x if align == "l" else x) - 85   # stay clear of the edges
+    if tw > room > 60: size *= room / tw; tw = math_width(c, toks, size, italic)
     cx = {"c": x - tw / 2, "l": x, "r": x - tw}[align]
     for tk in toks:
         if tk[0] == "t":

@@ -1,0 +1,404 @@
+{
+ "id": "PZL-016B",
+ "kind": "puzzle",
+ "title": "The trophy puzzle explained",
+ "world": "room",
+ "answer": "Cara took it.",
+ "beats": [
+  {
+   "say": "Yesterday's puzzle. Who took the trophy, if exactly one of three is telling the truth?",
+   "pause": 0.5,
+   "do": [
+    {
+     "put": "tr",
+     "type": "trophy",
+     "x": 540,
+     "slot": 620,
+     "at": 0.1
+    },
+    {
+     "row": "s",
+     "slot": 1070,
+     "at": 0.1,
+     "items": [
+      {
+       "type": "actor",
+       "look": "woman",
+       "sub": "AMY"
+      },
+      {
+       "type": "blank"
+      },
+      {
+       "type": "actor",
+       "look": "boy",
+       "sub": "BEN"
+      },
+      {
+       "type": "blank"
+      },
+      {
+       "type": "actor",
+       "look": "girl",
+       "sub": "CARA"
+      }
+     ]
+    },
+    {
+     "put": "n1",
+     "type": "note",
+     "value": "Ben took it",
+     "x": 210,
+     "slot": 800,
+     "size": 0.95,
+     "at": 1.2
+    },
+    {
+     "put": "n2",
+     "type": "note",
+     "value": "Not me",
+     "x": 540,
+     "slot": 800,
+     "size": 0.95,
+     "at": 1.8
+    },
+    {
+     "put": "n3",
+     "type": "note",
+     "value": "Not me",
+     "x": 870,
+     "slot": 800,
+     "size": 0.95,
+     "at": 2.4
+    },
+    {
+     "hide": "tr",
+     "at": 3.4
+    }
+   ]
+  },
+  {
+   "say": "Ben is the tempting answer, because Amy points straight at him.",
+   "pause": 0.6,
+   "do": [
+    {
+     "highlight": "s.2",
+     "color": "yellow",
+     "at": 0.3
+    },
+    {
+     "text": "t1",
+     "value": "Ben looks guilty",
+     "slot": 1380,
+     "x": 540,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "But that answer is wrong.",
+   "pause": 0.6,
+   "do": [
+    {
+     "strike": "t1",
+     "at": 0.3
+    },
+    {
+     "unhighlight": "s.2",
+     "at": 0.3
+    },
+    {
+     "mark": "s.2",
+     "as": "cross",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Cara took the trophy, not Ben.",
+   "pause": 0.7,
+   "do": [
+    {
+     "hide": "t1",
+     "at": 0
+    },
+    {
+     "highlight": "s.4",
+     "color": "green",
+     "at": 0.2
+    },
+    {
+     "mark": "s.4",
+     "as": "check",
+     "at": 0.5
+    },
+    {
+     "text": "t2",
+     "value": "Cara took it",
+     "slot": 1380,
+     "x": 540,
+     "color": "green",
+     "size": "m",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "say": "Follow for more puzzles like this.",
+   "pause": 0.6,
+   "do": []
+  },
+  {
+   "say": "Here's why. Exactly one person tells the truth, so we count the truths.",
+   "pause": 0.6,
+   "do": [
+    {
+     "clear": true,
+     "at": 0
+    },
+    {
+     "text": "h",
+     "value": "exactly 1 truth allowed",
+     "slot": 440,
+     "x": 540,
+     "color": "white",
+     "size": "m",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Let's test each suspect as the thief.",
+   "pause": 0.5,
+   "do": [
+    {
+     "text": "g",
+     "value": "tick is truth, cross is a lie",
+     "slot": 520,
+     "x": 540,
+     "color": "dim",
+     "size": "s",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "If Amy took it, Ben and Cara both tell the truth. That is two truths, too many.",
+   "pause": 0.6,
+   "do": [
+    {
+     "text": "l1",
+     "value": "If Amy took it",
+     "slot": 670,
+     "x": 330,
+     "size": "s",
+     "at": 0.2
+    },
+    {
+     "row": "c1",
+     "slot": 700,
+     "area": "right",
+     "size": "s",
+     "at": 0.5,
+     "items": [
+      {
+       "type": "cross",
+       "sub": "Amy"
+      },
+      {
+       "type": "check",
+       "sub": "Ben"
+      },
+      {
+       "type": "check",
+       "sub": "Cara"
+      }
+     ]
+    },
+    {
+     "text": "r1",
+     "value": "2 truths",
+     "slot": 740,
+     "x": 330,
+     "size": "m",
+     "color": "red",
+     "at": 3.6
+    }
+   ]
+  },
+  {
+   "say": "If Ben took it, Amy and Cara both tell the truth. Again that is two truths.",
+   "pause": 0.6,
+   "do": [
+    {
+     "text": "l2",
+     "value": "If Ben took it",
+     "slot": 930,
+     "x": 330,
+     "size": "s",
+     "at": 0.2
+    },
+    {
+     "row": "c2",
+     "slot": 960,
+     "area": "right",
+     "size": "s",
+     "at": 0.5,
+     "items": [
+      {
+       "type": "check",
+       "sub": "Amy"
+      },
+      {
+       "type": "cross",
+       "sub": "Ben"
+      },
+      {
+       "type": "check",
+       "sub": "Cara"
+      }
+     ]
+    },
+    {
+     "text": "r2",
+     "value": "2 truths",
+     "slot": 1000,
+     "x": 330,
+     "size": "m",
+     "color": "red",
+     "at": 3.6
+    }
+   ]
+  },
+  {
+   "say": "If Cara took it, Amy and Cara both lie, and only Ben is truthful. That is exactly one truth.",
+   "pause": 0.7,
+   "do": [
+    {
+     "text": "l3",
+     "value": "If Cara took it",
+     "slot": 1190,
+     "x": 330,
+     "size": "s",
+     "at": 0.2
+    },
+    {
+     "row": "c3",
+     "slot": 1220,
+     "area": "right",
+     "size": "s",
+     "at": 0.5,
+     "items": [
+      {
+       "type": "cross",
+       "sub": "Amy"
+      },
+      {
+       "type": "check",
+       "sub": "Ben"
+      },
+      {
+       "type": "cross",
+       "sub": "Cara"
+      }
+     ]
+    },
+    {
+     "text": "r3",
+     "value": "1 truth",
+     "slot": 1260,
+     "x": 330,
+     "size": "m",
+     "color": "green",
+     "at": 4.6
+    }
+   ]
+  },
+  {
+   "say": "Only Cara's case gives exactly one truth, so Cara took it.",
+   "pause": 0.8,
+   "do": [
+    {
+     "dim": "c1",
+     "at": 0.2
+    },
+    {
+     "dim": "c2",
+     "at": 0.2
+    },
+    {
+     "dim": "l1",
+     "at": 0.2
+    },
+    {
+     "dim": "l2",
+     "at": 0.2
+    },
+    {
+     "dim": "r1",
+     "at": 0.2
+    },
+    {
+     "dim": "r2",
+     "at": 0.2
+    },
+    {
+     "highlight": "c3",
+     "color": "green",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Test every suspect, and keep the case with exactly one truth.",
+   "pause": 0.8,
+   "do": [
+    {
+     "clear": true,
+     "at": 0
+    },
+    {
+     "math": "sum",
+     "value": "1 truth = Cara took it",
+     "slot": "mid",
+     "size": "l",
+     "color": "green",
+     "boxed": true,
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Did you get it right? Tell me in the comments.",
+   "pause": 1.6,
+   "do": [
+    {
+     "clear": true,
+     "at": 0
+    },
+    {
+     "text": "q1",
+     "value": "Did you",
+     "slot": 820,
+     "size": "xl"
+    },
+    {
+     "text": "q2",
+     "value": "get it right?",
+     "slot": 950,
+     "size": "xl"
+    },
+    {
+     "text": "q3",
+     "value": "tell me in the comments",
+     "slot": "mid",
+     "size": "m",
+     "color": "yellow",
+     "at": 0.8
+    }
+   ]
+  }
+ ]
+}
