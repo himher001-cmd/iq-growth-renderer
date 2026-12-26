@@ -525,7 +525,7 @@ class Scene:
             self.worlds.append((at, a["world"])); self.worlds.sort(key=lambda q: q[0])
         elif "put" in a:
             kind = a.get("type", "blank"); sc = SCALE.get(a.get("size", "m"), 1.0) if isinstance(a.get("size", "m"), str) else float(a["size"])
-            w, h = (d * sc for d in ITEM_SIZE.get(kind, (120, 120))); x, y = self.place(a, 40)
+            w, h = (d * sc for d in ITEM_SIZE.get(kind, (120, 120))); w = float(a.get("w", w)); x, y = self.place(a, 40)
             self.add(a["put"], El(kind, x=x, y=y, w=w, h=h, label=a.get("label"), sub=a.get("sub"), value=a.get("value"), reveal=a.get("hidden"),
                                   color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge")), at)
         elif "go" in a:

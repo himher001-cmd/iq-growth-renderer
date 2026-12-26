@@ -384,7 +384,12 @@ def p_piece(c, x, y, w, h, a, t, v, col, e):
     tails = str(v or "H").upper().startswith("T"); oval(c, x, y, w * 0.48, w * 0.48); fill(c, col or (hx("7FA6D9") if tails else hx("FFC93C")), a); word(c, "T" if tails else "H", x, y, w * 0.46, INK, a, False)
 
 
-PROPS = {"actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
+def p_bar(c, x, y, w, h, a, t, v, col, e):
+    """A solid block with words on it, for showing amounts as pieces."""
+    rr(c, x - w / 2, y - h / 2, w, h, 16); fill(c, col or hx("4C86D6"), a, 6); word(c, v or "", x, y, min(h * 0.5, 1.45 * w / max(1, len(str(v or "")))), (1, 1, 1), a)
+
+
+PROPS = {"bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
          "cabbage": (120, 120, p_cabbage), "bulb": (170, 230, p_bulb), "switch": (110, 170, p_switch), "jug": (230, 300, p_jug), "scale": (560, 420, p_scale),
