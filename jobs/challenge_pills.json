@@ -1,0 +1,283 @@
+{
+ "kind": "puzzle",
+ "style": "bold",
+ "hook_beats": 2,
+ "follow_text": "Answer drops tomorrow",
+ "id": "PZL-010A",
+ "title": "Four pills in the dark",
+ "world": "cave",
+ "hook": {
+  "title": [
+   "4 PILLS",
+   "1 CHANCE"
+  ],
+  "sub": "can you survive?"
+ },
+ "beats": [
+  {
+   "say": "An explorer is lost, deep inside a cave.",
+   "pause": 0.15,
+   "do": [
+    {
+     "put": "ex",
+     "type": "actor",
+     "look": "explorer",
+     "x": 540,
+     "slot": 1070,
+     "at": -0.8
+    },
+    {
+     "put": "to",
+     "type": "torch",
+     "x": 660,
+     "slot": 1050,
+     "at": -0.8
+    },
+    {
+     "zoom": "ex",
+     "scale": 1.25,
+     "at": -0.9
+    },
+    {
+     "zoom": "out",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "He has four pills. Two red, and two blue.",
+   "pause": 0.25,
+   "do": [
+    {
+     "row": "p",
+     "slot": 690,
+     "size": "m",
+     "at": 0.2,
+     "items": [
+      {
+       "type": "pill",
+       "color": "red"
+      },
+      {
+       "type": "pill",
+       "color": "red"
+      },
+      {
+       "type": "pill",
+       "color": "blue"
+      },
+      {
+       "type": "pill",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "To live, he must swallow exactly one red, and one blue.",
+   "pause": 0.2,
+   "do": [
+    {
+     "highlight": "p.1",
+     "color": "green",
+     "at": 1.7
+    },
+    {
+     "highlight": "p.2",
+     "color": "green",
+     "at": 2.4
+    },
+    {
+     "sticker": "need",
+     "value": "1 RED + 1 BLUE",
+     "x": 540,
+     "slot": 480,
+     "color": "green",
+     "size": "l",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Two of the same colour, and he's finished.",
+   "pause": 0.3,
+   "do": [
+    {
+     "unhighlight": "p",
+     "at": 0
+    },
+    {
+     "hide": "need",
+     "at": 0
+    },
+    {
+     "highlight": "p.0",
+     "color": "red",
+     "at": 0.2
+    },
+    {
+     "highlight": "p.1",
+     "color": "red",
+     "at": 0.4
+    },
+    {
+     "sticker": "bad",
+     "value": "2 THE SAME = GAME OVER",
+     "x": 540,
+     "slot": 480,
+     "color": "red",
+     "size": "m",
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Then, his torch goes out.",
+   "pause": 0.5,
+   "do": [
+    {
+     "unhighlight": "p",
+     "at": 0
+    },
+    {
+     "hide": "bad",
+     "at": 0
+    },
+    {
+     "hide": "to",
+     "at": 0.8
+    },
+    {
+     "world": "cave-dark",
+     "at": 0.8
+    },
+    {
+     "set": "ex",
+     "value": "worried",
+     "at": 0.9
+    },
+    {
+     "row": "p",
+     "slot": 690,
+     "size": "m",
+     "at": 0.8,
+     "items": [
+      {
+       "type": "pill",
+       "color": "dim"
+      },
+      {
+       "type": "pill",
+       "color": "dim"
+      },
+      {
+       "type": "pill",
+       "color": "dim"
+      },
+      {
+       "type": "pill",
+       "color": "dim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "In the dark, every pill feels exactly the same.",
+   "pause": 0.25,
+   "do": [
+    {
+     "sticker": "same",
+     "value": "SAME SIZE  SAME SHAPE",
+     "x": 540,
+     "slot": 480,
+     "color": "white",
+     "size": "m",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "No light, no help, and no guessing. Yet he survives.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "same",
+     "at": 0
+    },
+    {
+     "set": "ex",
+     "value": null,
+     "at": 2.2
+    },
+    {
+     "sticker": "sv",
+     "value": "HE SURVIVES",
+     "x": 540,
+     "slot": 480,
+     "color": "green",
+     "size": "l",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "say": "So how did he do it?",
+   "pause": 0.4,
+   "do": [
+    {
+     "hide": "sv",
+     "at": 0
+    },
+    {
+     "sticker": "q",
+     "value": "HOW?",
+     "x": 540,
+     "slot": 470,
+     "color": "yellow",
+     "size": "xl",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "say": "Comment your answer, now!",
+   "pause": 2.0,
+   "do": [
+    {
+     "hide": "q",
+     "at": 0
+    },
+    {
+     "hide": "p",
+     "at": 0
+    },
+    {
+     "sticker": "cta",
+     "value": "COMMENT YOUR ANSWER",
+     "x": 540,
+     "slot": 400,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.1
+    },
+    {
+     "countdown": 3,
+     "x": 540,
+     "y": 680,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Follow, because the answer drops tomorrow.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

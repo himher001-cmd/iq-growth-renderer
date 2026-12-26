@@ -45,6 +45,13 @@ A door is tall (about 330 px at size m), so a door row in `top` fills down to ab
 | countdown | `{"countdown": 3, "x": 540, "y": 1100}` | Big 3, 2, 1, about 330 px tall. Takes that many seconds, so the beat needs a pause of about 2. |
 | tower | `{"tower": "t", "floors": 100, "x": 300, "top": 640, "bottom": 1240}` | Tall building with numbered floors. `fill` colours floors: `{"fill": "t", "from": 63, "to": 100, "color": "red"}`; `unfill` clears; `level` puts a labelled line at a floor: `{"level": "t", "floor": 63, "label": "highest safe floor"}`. |
 | egg | `{"egg": "e1", "tower": "t", "spot": 1}` | An egg beside a tower. `{"lift": "e1", "floor": 50}` raises it, `{"drop": "e1", "breaks": true}` drops it. |
+| world | `{"world": "cave-dark", "at": 0.8}` | Cross-fades to another world mid video (see Worlds). |
+| put | `{"put": "w", "type": "wolf", "x": 180, "slot": 1010, "size": "s"}` | Places ONE item anywhere, id `w`. Takes the same options as a row item. Best for characters and props in a world. |
+| go | `{"go": ["boat", "w"], "dx": 420, "dur": 1.2}` | Moves items. Use `dx`/`dy` to shift, or `x` + `slot` for a target. Characters walk while moving. |
+| link | `{"link": "l1", "from": "bottles.4", "to": "mice.0", "color": "orange"}` | Coloured line from the bottom of one item to the top of another. |
+| choices | `{"choices": "ch", "slot": 430, "items": ["Amy", "Ben", "Cara", "Nobody can tell"]}` | A, B, C, D answer cards, 128 px each, from `slot` down. 2 to 4 short items. Fills x 100 to 980, so clear the stage first. |
+| pick | `{"pick": "ch", "n": "C", "color": "green"}` | Marks one card. Explainer only. Use color red for a ruled out card. |
+| pile | `{"pile": "c", "count": 100, "heads": 10, "x": 540, "slot": 1100, "coin": 15}` | Pile of loose coins (gold = heads, blue = tails). `split`: `{"split": "c", "take": 50, "heads": 4, "rest_x": 310, "x": 770}` moves `take` coins (with that many heads) into a second pile. `turn`: `{"turn": "c", "group": 1}` flips every coin of the second pile. `merge` joins them again. |
 | follow | `{"follow": true}` | The whole beat becomes the IQ Growth "follow for more puzzles" card. Use once, right after the twist. |
 
 Re-using an id replaces the old element (it fades out).
@@ -54,7 +61,26 @@ Re-using an id replaces the old element (it fades out).
 door (`label`, `hidden`), cup (`label`, `hidden`), car, goat, gift, key, cake, ball, coin (`value` H or T), die (`value` 1-6),
 card (`value` text like "A" or "7", `"faceup": false` to start face down), person (`color`), box (`value` text or maths), number (`value`),
 egg, bat, machine (its gear turns), tag (price tag, `value` like "$1.10"), earth (globe with a rope round it, `value` 0 = rope tight, 1 = rope floating; change it with `set`),
-lake (lily pads cover a share of it, `value` 0 to 1; change it with `set`), dot, check, cross, blank (empty space). earth and lake are big (420 px), so give them a row of their own. Any item can have `label` (above), `sub` (small text below) and `color`.
+lake (lily pads cover a share of it, `value` 0 to 1; change it with `set`), dot, check, cross, blank (empty space). earth and lake are big (420 px), so give them a row of their own. 
+
+Illustrated props (filled, they look good in every world): actor (a full person, 340 px tall at size m; `look`: explorer, farmer, guard, detective, grandpa, girl, boy, woman, man; `value`: "worried", "asleep" or "blindfold"; `sub` = name under the feet), bottle (`value` = text on it, `color`), mouse (`badge` = number on its side, `value` "asleep"), pill (`color`; `value` "split" = cut in two, "half" = one half), torch, boat, wolf, farmgoat, cabbage, bulb (`value` 1 = on), switch (`value` 1 = on), jug (`value` = how full, 0 to 1, animate with `set`), scale (`value` -1 left side heavy, 0 level, 1 right side heavy; 560 px wide), hat, trophy, snail (`value` "up" = climbing), well (`value` = depth in metres, 620 px tall with metre marks, bottom is 0), grid (`value` 4 = a 4 by 4 grid, 560 px), note (paper with short text, 300 px wide), piece (solid coin, `value` H or T). Only use item types listed here.
+
+Sizes at m (width x height): actor 170x340, bottle 100x200, mouse 220x120, pill 150x66, torch 90x170, boat 300x110, wolf 220x180, farmgoat 200x170, cabbage 120x120, bulb 170x230, switch 110x170, jug 230x300, scale 560x420, trophy 170x210, snail 150x100, well 230x620, grid 560x560, note 300x110. For `put`, size may also be a number (0.8).
+
+Any item can have `label` (above), `sub` (small text below) and `color`.
+
+## Worlds
+
+Set `"world"` at the top level of a plan to paint a scene instead of the plain navy screen. Pick the one that fits the story, and use the same world in both parts. Leave it out for pure maths, where the plain screen is clearer.
+
+- `dusk`: hills at sunset. `night`: moonlit hills. Characters stand with their centre at y 1070 (size m).
+- `cave`: torch-lit cave, `cave-dark`: the same with the light gone. Characters at y 1070.
+- `river`: grass banks on the left (x 0 to 335) and right (x 745 to 1080), water between. Things on a bank stand with their feet at y 1100 (an actor at size s has its centre at 1000, animals at size s at 1050). A boat floats at y 1150 and moves between x 400 and x 680.
+- `bridge`: night, a rope bridge from x 330 to x 750 between two cliffs. Feet at y 1100, so an actor at size s has its centre at 1000.
+- `room`: a room with a floor and rug, for suspects, switches and doors. Characters at y 1070.
+- `table`: a player behind a card table, `table-blindfold`: the same player blindfolded. Their head is at y 370 to 620, so keep words above y 340. Things go on the felt, y 900 to 1300.
+
+Characters are 340 px tall at size m and 220 at size s. Give each one about 200 px of width. Never cover a face with words.
 
 ## Colours
 

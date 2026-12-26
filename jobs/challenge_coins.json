@@ -1,0 +1,212 @@
+{
+ "kind": "puzzle",
+ "style": "bold",
+ "hook_beats": 1,
+ "follow_text": "Answer drops tomorrow",
+ "id": "PZL-009A",
+ "title": "Blindfolded with one hundred coins",
+ "world": "table-blindfold",
+ "hook": {
+  "title": [
+   "100 COINS",
+   "NO PEEKING"
+  ],
+  "sub": null
+ },
+ "beats": [
+  {
+   "say": "You're blindfolded, with one hundred coins in front of you.",
+   "pause": 0.15,
+   "do": [
+    {
+     "pile": "c",
+     "count": 100,
+     "heads": 10,
+     "x": 540,
+     "slot": 1100,
+     "coin": 15,
+     "at": -0.8
+    }
+   ]
+  },
+  {
+   "say": "Exactly ten are heads. All the rest are tails.",
+   "pause": 0.25,
+   "do": [
+    {
+     "sticker": "h",
+     "value": "10 HEADS",
+     "x": 310,
+     "slot": 290,
+     "color": "yellow",
+     "size": "l",
+     "at": 0.3
+    },
+    {
+     "sticker": "tt",
+     "value": "90 TAILS",
+     "x": 770,
+     "slot": 290,
+     "color": "white",
+     "size": "l",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "You can't see them, and you can't feel which side is up.",
+   "pause": 0.2,
+   "do": [
+    {
+     "zoom": [
+      540,
+      1100
+     ],
+     "scale": 1.35,
+     "at": 0.2
+    },
+    {
+     "hide": "h",
+     "at": 0
+    },
+    {
+     "hide": "tt",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "But you can move coins, and flip any you like.",
+   "pause": 0.2,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "sticker": "mv",
+     "value": "MOVE",
+     "x": 330,
+     "slot": 340,
+     "color": "blue",
+     "size": "l",
+     "at": 0.7
+    },
+    {
+     "sticker": "fl",
+     "value": "FLIP",
+     "x": 750,
+     "slot": 340,
+     "color": "green",
+     "size": "l",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Push half aside, and you might get six heads here, and four there.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "mv",
+     "at": 0
+    },
+    {
+     "hide": "fl",
+     "at": 0
+    },
+    {
+     "split": "c",
+     "take": 50,
+     "heads": 4,
+     "rest_x": 310,
+     "x": 770,
+     "at": 0.3
+    },
+    {
+     "sticker": "a",
+     "value": "6 HEADS",
+     "x": 310,
+     "slot": 1290,
+     "color": "yellow",
+     "size": "m",
+     "at": 2.0
+    },
+    {
+     "sticker": "b",
+     "value": "4 HEADS",
+     "x": 770,
+     "slot": 1290,
+     "color": "yellow",
+     "size": "m",
+     "at": 3.0
+    }
+   ]
+  },
+  {
+   "say": "So how do you make two piles with the same number of heads, every time?",
+   "pause": 0.4,
+   "do": [
+    {
+     "hide": "a",
+     "at": 0
+    },
+    {
+     "hide": "b",
+     "at": 0
+    },
+    {
+     "merge": "c",
+     "at": 0.1
+    },
+    {
+     "sticker": "q1",
+     "value": "2 PILES",
+     "x": 540,
+     "slot": 230,
+     "color": "yellow",
+     "size": "l",
+     "at": 0.8
+    },
+    {
+     "sticker": "q2",
+     "value": "SAME NUMBER OF HEADS",
+     "x": 540,
+     "slot": 330,
+     "color": "white",
+     "size": "m",
+     "at": 1.6
+    }
+   ]
+  },
+  {
+   "say": "Comment your answer, now!",
+   "pause": 2.0,
+   "do": [
+    {
+     "countdown": 3,
+     "x": 540,
+     "y": 1090,
+     "at": 0.5
+    },
+    {
+     "dim": "c",
+     "at": 0
+    },
+    {
+     "hide": "c",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Follow, because the answer drops tomorrow.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

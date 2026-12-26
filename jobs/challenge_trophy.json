@@ -1,0 +1,198 @@
+{
+ "kind": "puzzle",
+ "style": "bold",
+ "hook_beats": 2,
+ "follow_text": "Answer drops tomorrow",
+ "id": "PZL-016A",
+ "title": "Who took the trophy?",
+ "world": "room",
+ "hook": {
+  "title": [
+   "WHO TOOK",
+   "THE TROPHY?"
+  ],
+  "sub": "only 1 tells the truth"
+ },
+ "beats": [
+  {
+   "say": "The trophy is gone, and there are three suspects.",
+   "pause": 0.15,
+   "do": [
+    {
+     "put": "tr",
+     "type": "trophy",
+     "x": 540,
+     "slot": 680,
+     "at": -0.8
+    },
+    {
+     "row": "s",
+     "slot": 1070,
+     "at": -0.8,
+     "items": [
+      {
+       "type": "actor",
+       "look": "woman",
+       "sub": "AMY"
+      },
+      {
+       "type": "blank"
+      },
+      {
+       "type": "actor",
+       "look": "boy",
+       "sub": "BEN"
+      },
+      {
+       "type": "blank"
+      },
+      {
+       "type": "actor",
+       "look": "girl",
+       "sub": "CARA"
+      }
+     ]
+    },
+    {
+     "hide": "tr",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "Amy says, Ben took it.",
+   "pause": 0.25,
+   "do": [
+    {
+     "highlight": "s.0",
+     "at": 0.1
+    },
+    {
+     "put": "n1",
+     "type": "note",
+     "value": "Ben took it",
+     "x": 210,
+     "slot": 800,
+     "size": 0.95,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Ben says, it wasn't me.",
+   "pause": 0.25,
+   "do": [
+    {
+     "unhighlight": "s.0",
+     "at": 0
+    },
+    {
+     "highlight": "s.2",
+     "at": 0.1
+    },
+    {
+     "put": "n2",
+     "type": "note",
+     "value": "Not me",
+     "x": 540,
+     "slot": 800,
+     "size": 0.95,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Cara says, it wasn't me either.",
+   "pause": 0.3,
+   "do": [
+    {
+     "unhighlight": "s.2",
+     "at": 0
+    },
+    {
+     "highlight": "s.4",
+     "at": 0.1
+    },
+    {
+     "put": "n3",
+     "type": "note",
+     "value": "Not me",
+     "x": 870,
+     "slot": 800,
+     "size": 0.95,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "say": "Here's the catch. Only one of them is telling the truth.",
+   "pause": 0.35,
+   "do": [
+    {
+     "unhighlight": "s.4",
+     "at": 0
+    },
+    {
+     "sticker": "one",
+     "value": "ONLY 1 IS TRUE",
+     "x": 540,
+     "slot": 520,
+     "color": "yellow",
+     "size": "l",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "say": "So, who took the trophy?",
+   "pause": 0.9,
+   "do": [
+    {
+     "clear": true,
+     "at": 0
+    },
+    {
+     "choices": "ch",
+     "slot": 430,
+     "items": [
+      "Amy",
+      "Ben",
+      "Cara",
+      "Nobody can tell"
+     ],
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Comment your letter, now!",
+   "pause": 2.0,
+   "do": [
+    {
+     "sticker": "cta",
+     "value": "COMMENT YOUR LETTER",
+     "x": 540,
+     "slot": 330,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.1
+    },
+    {
+     "countdown": 3,
+     "x": 540,
+     "y": 1130,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Follow, because the answer drops tomorrow.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

@@ -204,6 +204,22 @@ def final_check(job, work):
         raise Problem("The finished video did not pass the last check: " + str(v.get("reason", ""))[:250])
 
 
+def puzzle_check(job, durs):
+    """Look at one frame from every line of the finished puzzle, with the words spoken over it."""
+    sc = puzzle.Scene(job, durs); lines = [f"{i + 1}. {b['say']}" for i, b in enumerate(job["beats"])]
+    surf = puzzle.cairo.ImageSurface(puzzle.cairo.FORMAT_ARGB32, puzzle.W, puzzle.H); c = puzzle.cairo.Context(surf)
+    cols = 5; rows = -(-len(lines) // cols); s = Image.new("RGB", (cols * 300, rows * 533)); d = ImageDraw.Draw(s)
+    font = ImageFont.truetype(os.path.join(ROOT, "fonts", "Poppins-Bold.ttf"), 26)
+    for i, dur in enumerate(durs):
+        sc.draw(c, sc.L[i] + dur * 0.93); surf.flush()
+        im = Image.frombuffer("RGBA", (puzzle.W, puzzle.H), bytes(surf.get_data()), "raw", "BGRA", 0, 1).convert("RGB").resize((292, 519), Image.LANCZOS)
+        x, y = (i % cols) * 300, (i // cols) * 533; s.paste(im, (x + 4, y + 7)); d.rectangle((x + 4, y + 7, x + 46, y + 41), fill="black"); d.text((x + 9, y + 5), str(i + 1), fill="white", font=font)
+    v = ask_checker({"id": job["id"], "mode": "puzzle", "part": "explainer" if job["id"].endswith("B") else "challenge", "title": job.get("title", ""),
+                     "answer": job.get("answer", ""), "lines": "\n".join(lines), "image": jpeg64(s, 88)})
+    print("puzzle check:", json.dumps(v))
+    if str(v["verdict"]).lower() != "pass": raise Problem("The puzzle video did not pass the check: " + str(v.get("reason", ""))[:300])
+
+
 def make_puzzle(job, out):
     """Puzzle explainer: one narration line per beat, drawn from the visual kit."""
     import soundfile as sf
@@ -225,6 +241,7 @@ def make_puzzle(job, out):
         for b in beats: b["pause"] = round(float(b.get("pause", 0.6)) * scale, 2)
         total = 0.6 + sum(durs) + sum(float(b["pause"]) for b in beats)
         if total > 89.5: raise RuntimeError(f"The puzzle is {total:.0f} seconds; keep it under 88 (Facebook limit is 90).")
+    puzzle_check(job, durs)
     secs = puzzle.render(job, wavs, durs, out, work)
     shutil.rmtree(work, ignore_errors=True)
     return {"seconds": round(secs, 1), "picture": {}}

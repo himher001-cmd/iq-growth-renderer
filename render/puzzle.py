@@ -7,10 +7,11 @@ A puzzle job is a JSON plan written by Claude:
 Each beat is one narration line. Its actions start when the line starts
 (add "at": seconds to delay one). See PUZZLE_KIT.md for every action and item.
 """
-import json, math, os, subprocess, sys, tempfile
+import json, math, os, random, subprocess, sys, tempfile
 import numpy as np
 import cairocffi as cairo
 import soundfile as sf
+import worlds
 
 W, H, FPS = 1080, 1920, 30
 BG = (0.039, 0.078, 0.157)
@@ -28,6 +29,7 @@ ITEM_SIZE = {"door": (200, 330), "car": (200, 110), "goat": (190, 150), "coin": 
              "number": (130, 130), "dot": (50, 50), "check": (100, 100), "cross": (100, 100), "blank": (120, 120),
              "gift": (160, 160), "key": (170, 90), "cake": (180, 150),
              "egg": (90, 120), "bat": (90, 260), "tag": (210, 110), "machine": (150, 150), "earth": (420, 420), "lake": (420, 420)}
+ITEM_SIZE.update({k: v[:2] for k, v in worlds.PROPS.items()})
 SCALE = {"xs": 0.45, "s": 0.65, "m": 1.0, "l": 1.25}
 FADE = 0.45
 
@@ -230,7 +232,9 @@ def draw_item(c, e, t, A):
     ccol = col(e.color) if getattr(e, "color", None) else None
     val = e.value.at(t)
     k = e.kind
-    if k == "door":
+    if k in worlds.PROPS:
+        c.save(); worlds.PROPS[k][2](c, x, y, w, h, a, t, val, ccol, e); c.restore(); c.new_path()
+    elif k == "door":
         left, top = x - w / 2, y - h / 2
         rrect(c, left, top, w, h, 12); c.set_source_rgba(0.02, 0.04, 0.09, a); c.fill()
         op = e.open.at(t, 0.7); rv = e.reveal.raw(t)
@@ -310,9 +314,11 @@ def draw_item(c, e, t, A):
         text(c, str(val or "?"), x + w * 0.07, y + h * 0.17, h * 0.48, cc, a)
     elif k != "blank":
         draw_content(c, k, val, x, y, w, ccol, a)
-    if k not in ("door", "cup", "person") and getattr(e, "label", None):
+    if k in worlds.PROPS and getattr(e, "label", None): sticker(c, str(e.label), x, y - h / 2 - 34, 40, COLORS["white"], a)
+    elif k not in ("door", "cup", "person") and getattr(e, "label", None):
         text(c, str(e.label), x, y - h / 2 - 22, 34, COLORS["white"], a * 0.85)
-    if getattr(e, "sub", None):
+    if k in worlds.PROPS and getattr(e, "sub", None): sticker(c, str(e.sub), x, y + h / 2 + 34, 36, COLORS["white"], a)
+    elif getattr(e, "sub", None):
         text(c, str(e.sub), x, y + h / 2 + 48, 36, COLORS["dim"], a, italic=True)
     if hl > 0.01:
         rrect(c, x - w / 2 - 10, y - h / 2 - 10, w + 20, h + 20, 18)
@@ -450,6 +456,7 @@ class Scene:
         self.bold = plan.get("style") == "bold"
         self.cam = {"x": Track(W / 2), "y": Track(H / 2), "s": Track(1.0), "cx": Track(W / 2), "cy": Track(H / 2)}
         self.counts = []; self.skipped = []
+        self.worlds = [(-1e9, plan["world"])] if plan.get("world") in worlds.WORLDS else []
         self.L, t = [], (0.25 if self.bold else 0.6)
         for b, d in zip(beats, voice_durs):
             self.L.append(t); t += d + float(b.get("pause", 0.6))
@@ -457,7 +464,8 @@ class Scene:
         self.end = t + 0.5
         for i, b in enumerate(beats):
             for j, act in enumerate(b.get("do", [])):
-                at = self.L[i] + float(act.get("at", 0.3 + 0.35 * j))
+                late = self.durs[i] + float(b.get("pause", 0.6)) - 0.3   # nothing may start after its own line is over
+                at = self.L[i] + min(float(act.get("at", 0.3 + 0.35 * j)), max(0.0, late))
                 try: self.apply(act, at, i)
                 except Exception as ex:
                     self.skipped.append(i + 1); print(f"skipped action in beat {i + 1}: {act} ({ex!r})", file=sys.stderr)
@@ -505,9 +513,54 @@ class Scene:
                 eid = f"{gid}.{k}"
                 el = El(it.get("type", "blank"), x=x, y=y, w=w, h=h, label=it.get("label"), sub=it.get("sub"),
                         value=it.get("value"), reveal=it.get("hidden"), color=it.get("color"),
-                        faceup=it.get("faceup", True))
+                        faceup=it.get("faceup", True), look=it.get("look"), tagtext=it.get("badge"))
                 self.add(eid, el, at + 0.12 * k); ids.append(eid)
             self.groups[gid] = ids
+        elif "world" in a:
+            if a["world"] not in worlds.WORLDS: raise ValueError("unknown world")
+            self.worlds.append((at, a["world"])); self.worlds.sort(key=lambda q: q[0])
+        elif "put" in a:
+            kind = a.get("type", "blank"); sc = SCALE.get(a.get("size", "m"), 1.0) if isinstance(a.get("size", "m"), str) else float(a["size"])
+            w, h = (d * sc for d in ITEM_SIZE.get(kind, (120, 120))); x, y = self.place(a, 40)
+            self.add(a["put"], El(kind, x=x, y=y, w=w, h=h, label=a.get("label"), sub=a.get("sub"), value=a.get("value"), reveal=a.get("hidden"),
+                                  color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge")), at)
+        elif "go" in a:
+            refs = a["go"] if isinstance(a["go"], list) else [a["go"]]
+            for eid in [q for ref in refs for q in self.ids(ref)]:
+                e = self.els[eid]; x0, y0 = getattr(e, "goto", (e.x, e.y))
+                x1 = x0 + float(a["dx"]) if "dx" in a else self.place(a, 40)[0] if "x" in a else x0
+                y1 = y0 + float(a["dy"]) if "dy" in a else self.place(a, 40)[1] if "slot" in a else y0
+                e.goto = (x1, y1); e.trips = getattr(e, "trips", [(-1e9, 0.01, e.x, e.y)]) + [(at, float(a.get("dur", 1.0)), x1, y1)]
+        elif "link" in a:
+            src, dst = self.ids(a["from"])[0], self.ids(a["to"])[0]
+            self.add(a["link"], El("link", x=0, y=0, w=10, h=10, src=src, dst=dst, color=a.get("color", "yellow")), at)
+        elif "choices" in a:
+            y = self.place(a, 40)[1]; n = len(a["items"]); rh = float(a.get("row", 128))
+            self.add(a["choices"], El("choices", x=W / 2, y=y + n * rh / 2, w=880, h=n * rh, items=[str(q) for q in a["items"]], rh=rh, picks=[]), at)
+            for k in range(n): self.sounds.append(("pop", at + 0.14 * k, 0))
+        elif "pick" in a:
+            self.els[a["pick"]].picks.append((at, str(a.get("n", "A")).upper(), a.get("color", "green")))
+            self.sounds.append(("ding" if a.get("color", "green") == "green" else "blip", at, 988 if a.get("color", "green") == "green" else 330))
+        elif "pile" in a:
+            n, hd = int(a.get("count", 20)), int(a.get("heads", 5)); x, y = self.place(a, 40)
+            el = El("pile", x=x, y=y, w=360, h=200, coins=[], r=float(a.get("coin", 22))); rnd = random.Random(5); hs = set(rnd.sample(range(n), hd))
+            for k in range(n):
+                q = El("coin", x=0, y=0); q.px, q.py, q.side = Track(0.0), Track(0.0), Track(1.0 if k in hs else 0.0); q.group = 0; el.coins.append(q)
+            self.add(a["pile"], el, at); self.settle(el, at - 1, x, y, 0)
+        elif "split" in a:
+            el = self.els[a["split"]]; take, hd = int(a["take"]), int(a.get("heads", 0)); x, y = self.place({**a, "slot": a.get("slot", el.y)}, 40)
+            H_ = [q for q in el.coins if q.side.raw(at) > 0.5]; T_ = [q for q in el.coins if q.side.raw(at) <= 0.5]
+            for q in H_[:hd] + T_[:take - hd]: q.group = 1
+            self.settle(el, at, float(a.get("rest_x", el.x)), el.y, 0); self.settle(el, at, x, y, 1); self.sounds.append(("whoosh", at, 0))
+        elif "merge" in a:
+            el = self.els[a["merge"]]
+            for q in el.coins: q.group = 0
+            self.settle(el, at, el.x, el.y, 0); self.sounds.append(("whoosh", at, 0))
+        elif "turn" in a:
+            g = int(a.get("group", 1))
+            for q in self.els[a["turn"]].coins:
+                if q.group == g: q.side.set(at, 1.0 - q.side.raw(at))
+            self.sounds.append(("blip", at, 520))
         elif "text" in a or "math" in a:
             eid = a.get("text") or a.get("math"); val = str(a.get("value", ""))
             size = TEXT_SIZES.get(a.get("size", "m"), 54)
@@ -614,6 +667,57 @@ class Scene:
             self.sounds.append((a["sound"], at, 880))
         else: raise ValueError("unknown action")
 
+    def settle(self, el, at, x, y, group):
+        """Pack the coins of one group into a flat round pile centred on x, y."""
+        cs = [q for q in el.coins if q.group == group]
+        for k, q in enumerate(cs):
+            rad = el.r * 1.95 * math.sqrt(k + 0.4); an = k * 2.39996
+            q.px.set(at, x + rad * math.cos(an)); q.py.set(at, y + rad * math.sin(an) * 0.72)
+
+    def draw_pile(self, c, e, t, A):
+        a = A * e.alpha.at(t)
+        for q in sorted(e.coins, key=lambda q: q.py.at(t, 0.8)):
+            x, y, s = q.px.at(t, 0.8), q.py.at(t, 0.8), q.side.at(t, 0.5); r = e.r; sy = max(0.06, abs(2 * s - 1)) * 0.74
+            for dy, dark in ((5, 0.45), (0, 0)):
+                c.save(); c.translate(x, y + dy); c.scale(r, r * sy); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+                base = worlds.hx("FFC93C") if s > 0.5 else worlds.hx("8FA9CF")
+                c.set_source_rgba(*worlds.mix(base, INK, dark), a); c.fill_preserve(); c.set_source_rgba(*INK, a * 0.8); c.set_line_width(2.5); c.stroke()
+            if sy > 0.4: worlds.word(c, "H" if s > 0.5 else "T", x, y, r * 1.05, INK, a * (1 if s > 0.5 else 0.45), False)
+
+    def draw_link(self, c, e, t, A):
+        p, q = self.els.get(e.src), self.els.get(e.dst)
+        if not p or not q: return
+        g = e.alpha.at(t, 0.6); a = A * min(1, g * 2) * min(p.alpha.at(t), q.alpha.at(t))
+        x0, y0, x1, y1 = p.x, p.y + p.h / 2 + 6, q.x, q.y - q.h / 2 - 6; m = (y0 + y1) / 2
+        c.new_path(); c.move_to(x0, y0)
+        for k in range(1, int(30 * g) + 1):
+            u = k / 30; v = 1 - u
+            c.line_to(v ** 3 * x0 + 3 * v * v * u * x0 + 3 * v * u * u * x1 + u ** 3 * x1, v ** 3 * y0 + 3 * v * v * u * m + 3 * v * u * u * m + u ** 3 * y1)
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*INK, a * 0.7); c.set_line_width(10); c.stroke_preserve(); c.set_source_rgba(*col(e.color), a); c.set_line_width(5); c.stroke()
+
+    def draw_choices(self, c, e, t, A):
+        a0 = A * e.alpha.at(t); y0 = e.y - e.h / 2; now = [q for q in e.picks if t >= q[0]]; born = e.alpha.keys[1][0]
+        for k, s in enumerate(e.items):
+            g = pop((t - born - 0.14 * k) / 0.35); a = a0 * max(0.0, min(1.0, g)); mine = [q for q in now if q[1] == "ABCD"[k]]
+            if now and not mine and now[-1][2] == "green": a *= 0.4
+            cc = col(mine[-1][2]) if mine else None; y = y0 + k * e.rh
+            rrect(c, 100, y + 8, 880, e.rh - 16, 24); c.set_source_rgba(*(worlds.mix(cc, INK, 0.25) if cc else (0.97, 0.96, 0.92)), a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
+            c.new_path(); c.arc(162, y + e.rh / 2, 34, 0, 2 * math.pi); c.set_source_rgba(*COLORS["yellow"], a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.stroke(); worlds.word(c, "ABCD"[k], 162, y + e.rh / 2, 40, INK, a, False)
+            size = 44; font(c, SANS, size, bold=True); tw = c.text_extents(s)[2]
+            if tw > 730: size *= 730 / tw
+            text(c, s, 222, y + e.rh / 2 + size * 0.35, size, (1, 1, 1) if cc else INK, a, face=SANS, bold=True, align="l")
+
+    def draw_world(self, c, t):
+        cur = [q for q in self.worlds if t >= q[0]]
+        if not cur: return False
+        p = ease((t - cur[-1][0]) / 0.6)
+        if p < 1 and len(cur) > 1: worlds.WORLDS[cur[-2][1]](c, t)
+        if p < 1: c.push_group(); worlds.WORLDS[cur[-1][1]](c, t); c.pop_group_to_source(); c.paint_with_alpha(p)
+        else: worlds.WORLDS[cur[-1][1]](c, t)
+        c.new_path()
+        if not self.bold: c.set_source_rgba(0.03, 0.05, 0.12, 0.42); c.paint()   # calmer behind the explanation
+        return True
+
     @staticmethod
     def floor_y(tw, f):
         return tw.y + tw.h / 2 - tw.h * float(f) / tw.floors
@@ -646,11 +750,22 @@ class Scene:
         if self.bold:
             g = cairo.RadialGradient(W / 2, 820, 80, W / 2, 900, 1250)
             g.add_color_stop_rgb(0, 0.085, 0.175, 0.345); g.add_color_stop_rgb(1, *BG); c.set_source(g); c.paint()
-        else: text(c, self.plan.get("title", ""), W / 2, 230, 44, COLORS["dim"], 0.9, italic=True)
+        elif not self.worlds: text(c, self.plan.get("title", ""), W / 2, 230, 44, COLORS["dim"], 0.9, italic=True)
         A = self.stage_alpha(t)
+        for e in self.els.values():
+            if hasattr(e, "trips"):
+                x, y = e.trips[0][2:]; e.moving = 0
+                for at, dur, x1, y1 in e.trips[1:]:
+                    if t < at: break
+                    q = ease((t - at) / dur); x, y = x + (x1 - x) * q, y + (y1 - y) * q; e.moving = 1 if q < 1 else 0
+                e.x, e.y = x, y
         k = {n: tr.at(t, 0.8) for n, tr in self.cam.items()}
         c.save(); c.translate(k["cx"], k["cy"]); c.scale(k["s"], k["s"]); c.translate(-k["x"], -k["y"])
+        if self.worlds:
+            self.draw_world(c, t)
+            if A < 1: c.set_source_rgba(*BG, (1 - A) * 0.94); c.paint()
         self.draw_stage(c, t, A); c.restore()
+        if self.worlds and not self.bold: sticker(c, self.plan.get("title", ""), W / 2, 215, 46, COLORS["white"], 0.95)
         for eid in self.order:
             e = self.els[eid]
             if e.kind == "sticker" and e.alpha.at(t, 0.25) > 0.003: self.draw_sticker(c, e, t, A)
@@ -747,6 +862,7 @@ class Scene:
             if e.kind in ("text", "math"): self.draw_text(c, e, t, A)
             elif e.kind == "tower": self.draw_tower(c, e, t, A)
             elif e.kind == "free_egg": self.draw_free_egg(c, e, t, A)
+            elif e.kind in ("link", "choices", "pile"): getattr(self, "draw_" + e.kind)(c, e, t, A)
             elif e.kind == "arrow": self.draw_arrow(c, e, t, A)
             elif e.kind == "bracket": self.draw_bracket(c, e, t, A)
             else: draw_item(c, e, t, A)

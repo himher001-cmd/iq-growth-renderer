@@ -1,0 +1,392 @@
+"""Illustrated worlds and props for IQ Growth puzzle videos. All original flat drawings, made with cairo.
+
+WORLDS: painted backgrounds, chosen with "world" in the plan (or changed mid video with {"world": "night"}).
+PROPS:  filled items with a dark outline, so they read well on any world.
+"""
+import math, random
+import cairocffi as cairo
+
+W, H = 1080, 1920
+INK = (0.04, 0.05, 0.12)
+TAU = 2 * math.pi
+
+
+def hx(s): return tuple(int(s[i:i + 2], 16) / 255 for i in (0, 2, 4))
+def mix(a, b, p): return tuple(x + (y - x) * p for x, y in zip(a, b))
+
+
+SKIN = {"light": hx("F2C9A5"), "tan": hx("D9A074"), "brown": hx("9C6240"), "dark": hx("6B412B")}
+# look: (skin, hair, shirt, hat)
+LOOKS = {"explorer": ("brown", "2A1B18", "C97B3A", "cap"), "farmer": ("tan", "5A3A22", "4F8A5B", "straw"),
+         "guard": ("light", "3A2A20", "B3423F", "helmet"), "detective": ("dark", "1D1512", "B08D57", "fedora"),
+         "grandpa": ("light", "D9D9DE", "6C7FB5", None), "girl": ("dark", "1D1512", "E0719A", "bun"),
+         "boy": ("tan", "3A2418", "3FA7A0", None), "woman": ("brown", "2A1812", "8C6BC4", "long"),
+         "man": ("light", "7A4A26", "4C86D6", None)}
+
+
+def fill(c, col, a, line=4.5):
+    c.set_source_rgba(*col, a)
+    if line: c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(line); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+    else: c.fill()
+
+
+def oval(c, x, y, rx, ry, rot=0):
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(rx, ry); c.new_path(); c.arc(0, 0, 1, 0, TAU); c.restore()
+
+
+def rr(c, x, y, w, h, r):
+    r = min(r, w / 2, h / 2); c.new_path(); c.new_sub_path()
+    c.arc(x + w - r, y + r, r, -math.pi / 2, 0); c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    c.arc(x + r, y + h - r, r, math.pi / 2, math.pi); c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); c.close_path()
+
+
+def poly(c, pts):
+    c.new_path(); c.move_to(*pts[0])
+    for p in pts[1:]: c.line_to(*p)
+    c.close_path()
+
+
+# ---------- worlds ----------
+def sky(c, *stops):
+    g = cairo.LinearGradient(0, 0, 0, H)
+    for p, col in stops: g.add_color_stop_rgb(p, *hx(col))
+    c.set_source(g); c.paint()
+
+
+def hills(c, y, amp, col, seed):
+    rnd = random.Random(seed); ph = [rnd.uniform(0, TAU) for _ in range(3)]
+    c.new_path(); c.move_to(0, H)
+    for x in range(0, W + 30, 30):
+        c.line_to(x, y - amp * (0.6 * math.sin(x / 210 + ph[0]) + 0.4 * math.sin(x / 95 + ph[1])))
+    c.line_to(W, H); c.close_path(); c.set_source_rgb(*hx(col)); c.fill()
+
+
+def glow(c, x, y, r, col, a):
+    g = cairo.RadialGradient(x, y, 0, x, y, r); g.add_color_stop_rgba(0, *hx(col), a); g.add_color_stop_rgba(1, *hx(col), 0)
+    c.set_source(g); c.rectangle(x - r, y - r, 2 * r, 2 * r); c.fill()
+
+
+def stars(c, t, ymax=900):
+    rnd = random.Random(7)
+    for _ in range(70):
+        x, y, s, p = rnd.uniform(0, W), rnd.uniform(40, ymax), rnd.uniform(1.5, 4), rnd.uniform(0, 6)
+        oval(c, x, y, s, s); c.set_source_rgba(1, 1, 1, 0.35 + 0.35 * math.sin(t * 1.5 + p)); c.fill()
+
+
+def pine(c, x, y, s, col):
+    for k in range(3): poly(c, [(x, y - s * (1 - k * 0.24)), (x - s * (0.18 + 0.08 * k), y - s * (0.52 - k * 0.24)), (x + s * (0.18 + 0.08 * k), y - s * (0.52 - k * 0.24))]); c.set_source_rgb(*hx(col)); c.fill()
+
+
+def w_dusk(c, t):
+    sky(c, (0, "2A2559"), (0.34, "8E4A86"), (0.56, "E98268"), (0.68, "F8B878"), (1, "F8B878"))
+    glow(c, 800, 900, 420, "FFE3A3", 0.65); oval(c, 800, 900, 78, 78); c.set_source_rgb(*hx("FFEFC4")); c.fill()
+    hills(c, 1010, 60, "9A5583", 1); hills(c, 1110, 46, "633D70", 2)
+    for x, s in ((70, 190), (165, 150), (985, 210), (900, 140)): pine(c, x, 1190, s, "43305E")
+    hills(c, 1210, 18, "3A2B57", 3)
+
+
+def w_night(c, t):
+    sky(c, (0, "070B22"), (0.45, "1B2C63"), (0.62, "39549B"), (1, "39549B")); stars(c, t)
+    glow(c, 830, 520, 300, "DDE6FF", 0.35); oval(c, 830, 520, 62, 62); c.set_source_rgb(*hx("F1F4FF")); c.fill()
+    for dx, dy, r in ((-18, -14, 12), (16, 10, 16), (-10, 26, 8)): oval(c, 830 + dx, 520 + dy, r, r); c.set_source_rgba(*hx("C6D0EE"), 0.8); c.fill()
+    hills(c, 1010, 70, "1C2B5C", 4); hills(c, 1130, 40, "14204A", 5)
+    for x, s in ((60, 210), (170, 150), (1010, 200)): pine(c, x, 1200, s, "0E1838")
+    hills(c, 1215, 14, "0B142F", 6)
+
+
+def w_cave(c, t, lit=True):
+    sky(c, (0, "15101F"), (0.5, "33233A"), (1, "120D1A"))
+    fl = 1 + 0.05 * math.sin(t * 7) + 0.03 * math.sin(t * 13)
+    if lit: glow(c, 540, 900, 760 * fl, "E8964A", 0.42); glow(c, 540, 900, 330 * fl, "FFD27A", 0.28)
+    rnd = random.Random(3)
+    for k in range(13):
+        x = k * 90 + rnd.uniform(-20, 20); h = rnd.uniform(110, 300) * (1.2 if k in (0, 1, 11, 12) else 0.55); w_ = rnd.uniform(60, 95)
+        poly(c, [(x - w_, -5), (x + w_, -5), (x + rnd.uniform(-10, 10), h)]); c.set_source_rgb(*hx("1D1524")); c.fill()
+    for sgn, x0 in ((1, 0), (-1, W)):
+        c.new_path(); c.move_to(x0, 200)
+        for y, d in ((420, 120), (640, 60), (860, 130), (1080, 70), (1240, 190)): c.line_to(x0 + sgn * d, y)
+        c.line_to(x0, 1300); c.close_path(); c.set_source_rgb(*hx("1D1524")); c.fill()
+    hills(c, 1230, 16, "241929", 8); hills(c, 1300, 12, "17101C", 9)
+    if not lit: c.rectangle(0, 0, W, H); c.set_source_rgba(0.02, 0.02, 0.07, 0.6); c.fill()
+
+
+def water(c, t, x0, x1, y, col="2F6FA8"):
+    c.rectangle(x0, y, x1 - x0, H - y); c.set_source_rgb(*hx(col)); c.fill()
+    for k in range(9):
+        yy = y + 24 + k * 46; c.new_path()
+        for x in range(int(x0), int(x1) + 12, 12): c.line_to(x, yy + 6 * math.sin(x / 42 + t * 1.6 + k * 1.3))
+        c.set_source_rgba(1, 1, 1, 0.16); c.set_line_width(4); c.stroke()
+
+
+def bank(c, x0, x1, y, top, side):
+    d = 1 if x0 <= 0 else -1; e = x1 if d == 1 else x0
+    c.new_path(); c.move_to(e - d * 340, y); c.curve_to(e - d * 80, y - 14, e, y, e, y + 44); c.curve_to(e, y + 180, e - d * 60, y + 420, e - d * 30, H)
+    c.line_to(0 if d == 1 else W, H); c.line_to(0 if d == 1 else W, y); c.close_path(); c.set_source_rgb(*hx(side)); c.fill()
+    rr(c, min(e, e - d * 400), y - 12, 400, 44, 22); c.set_source_rgb(*hx(top)); c.fill()
+
+
+def w_river(c, t):
+    sky(c, (0, "1D4E6B"), (0.45, "3E8C93"), (0.62, "9CCFA8"), (1, "9CCFA8"))
+    glow(c, 250, 700, 300, "FFF2C0", 0.5); hills(c, 980, 60, "3A7F78", 11); hills(c, 1050, 40, "2B6468", 12)
+    water(c, t, 0, W, 1120, "20587F")
+    bank(c, 0, 335, 1100, "4E9A54", "4A3A2E"); bank(c, 745, W, 1100, "4E9A54", "4A3A2E")
+
+
+def w_bridge(c, t):
+    sky(c, (0, "070B22"), (0.45, "1B2C63"), (0.62, "39549B"), (1, "1A2550")); stars(c, t)
+    oval(c, 860, 470, 54, 54); c.set_source_rgb(*hx("F1F4FF")); c.fill(); hills(c, 1080, 80, "1C2B5C", 4)
+    c.rectangle(0, 1190, W, H); c.set_source_rgb(*hx("0A1130")); c.fill()
+    for x0, x1 in ((0, 330), (750, W)):
+        c.new_path(); c.rectangle(x0, 1100, x1 - x0, H); c.set_source_rgb(*hx("232B4D")); c.fill()
+        c.rectangle(x0, 1088, x1 - x0, 26); c.set_source_rgb(*hx("3F6B5A")); c.fill()
+    for k in range(15):
+        x = 330 + k * 30; y = 1100 + 26 * math.sin(math.pi * (k + 0.5) / 14)
+        rr(c, x - 2, y, 27, 16, 4); c.set_source_rgb(*hx("9A6B43")); c.fill()
+    for dy in (-95, 0):
+        c.new_path(); c.move_to(326, 1100 + dy); c.curve_to(450, 1134 + dy, 630, 1134 + dy, 754, 1100 + dy); c.set_source_rgb(*hx("C79A66")); c.set_line_width(6); c.stroke()
+    for x in (326, 754): rr(c, x - 9, 985, 18, 120, 6); c.set_source_rgb(*hx("7A5232")); c.fill()
+
+
+def w_room(c, t):
+    sky(c, (0, "26365F"), (1, "324879"))
+    for x in range(30, W, 90): c.rectangle(x, 0, 34, 1150); c.set_source_rgba(1, 1, 1, 0.025); c.fill()
+    c.rectangle(0, 1150, W, 26); c.set_source_rgb(*hx("E2C290")); c.fill()
+    c.rectangle(0, 1176, W, H); c.set_source_rgb(*hx("4A2F3B")); c.fill()
+    for k in range(9): c.new_path(); c.move_to(540 + (k - 4) * 150, 1176); c.line_to(540 + (k - 4) * 420, H); c.set_source_rgba(0, 0, 0, 0.2); c.set_line_width(5); c.stroke()
+    oval(c, 540, 1235, 430, 44); c.set_source_rgb(*hx("7C4B62")); c.fill()
+
+
+def w_table(c, t, blind=False):
+    """A player behind a felt table. Things go on the felt, y 900 to 1290."""
+    sky(c, (0, "151E33"), (1, "1C2944")); glow(c, 540, 480, 620, "FFD9A0", 0.2)
+    b = 5 * math.sin(t * 1.3); sk, hair = SKIN["brown"], hx("2A1B18"); shirt = hx("D8893F")
+    c.new_path(); c.move_to(270, 900); c.curve_to(280, 700 + b, 400, 640 + b, 540, 640 + b); c.curve_to(680, 640 + b, 800, 700 + b, 810, 900); c.close_path(); fill(c, shirt, 1)
+    rr(c, 492, 575 + b, 96, 95, 30); fill(c, mix(sk, INK, 0.12), 1)
+    oval(c, 540, 495 + b, 104, 122); fill(c, sk, 1)
+    for d in (-1, 1): oval(c, 540 + d * 104, 505 + b, 18, 27); fill(c, sk, 1)
+    c.new_path(); c.move_to(432, 480 + b); c.curve_to(410, 340 + b, 670, 340 + b, 648, 480 + b); c.curve_to(620, 415 + b, 470, 410 + b, 432, 480 + b); c.close_path(); fill(c, hair, 1)
+    if blind:
+        c.new_path(); c.move_to(434, 465 + b); c.line_to(646, 465 + b); c.line_to(644, 524 + b); c.line_to(436, 524 + b); c.close_path(); fill(c, hx("FFC93C"), 1)
+        poly(c, [(646, 485 + b), (712, 462 + b), (700, 500 + b), (722, 528 + b)]); fill(c, hx("E5AC22"), 1)
+    else:
+        for d in (-1, 1):
+            oval(c, 540 + d * 40, 495 + b, 15, 18); fill(c, (1, 1, 1), 1, 3); oval(c, 540 + d * 40 + 4 * math.sin(t * 0.9), 500 + b, 7, 9); c.set_source_rgb(*INK); c.fill()
+    oval(c, 540, 540 + b, 13, 10); c.set_source_rgba(*mix(sk, INK, 0.25), 1); c.fill()
+    c.new_path(); c.arc(540, 560 + b, 28, 0.25, math.pi - 0.25); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+    poly(c, [(110, 845), (970, 845), (1130, 1340), (-50, 1340)]); fill(c, hx("1F6F78"), 1, 0)
+    poly(c, [(110, 845), (970, 845), (985, 880), (95, 880)]); fill(c, hx("8A5534"), 1, 0)
+    c.rectangle(-10, 1335, W + 20, 60); c.set_source_rgb(*hx("8A5534")); c.fill(); c.rectangle(-10, 1390, W + 20, H); c.set_source_rgb(*hx("121A2E")); c.fill()
+    for d in (-1, 1):
+        c.new_path(); c.move_to(540 + d * 225, 760 + b); c.curve_to(540 + d * 330, 790, 540 + d * 400, 860, 540 + d * 372, 925)
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*INK); c.set_line_width(92); c.stroke_preserve(); c.set_source_rgb(*shirt); c.set_line_width(82); c.stroke()
+        oval(c, 540 + d * 366, 958, 46, 40, d * 0.3); fill(c, sk, 1)
+
+
+WORLDS = {"dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room,
+          "table": w_table, "table-blindfold": lambda c, t: w_table(c, t, True)}
+
+
+# ---------- props: draw(c, x, y, w, h, a, t, value, color, e) centred on x, y ----------
+def p_actor(c, x, y, w, h, a, t, v, col, e):
+    look = LOOKS.get(getattr(e, "look", None) or "man", LOOKS["man"]); sk, hair, shirt, hat = SKIN[look[0]], hx(look[1]), col or hx(look[2]), look[3]
+    walking = getattr(e, "moving", 0); bob = abs(math.sin(t * 9)) * 9 * walking + 2 * math.sin(t * 2 + x); s = h / 300
+    c.save(); c.translate(x, y - bob * s); c.scale(s, s)
+    for d in (-1, 1):
+        sw = 15 * math.sin(t * 9) * d * walking; rr(c, d * 24 - 14 + sw, 82, 28, 64, 12); fill(c, hx("2D3350"), a); oval(c, d * 24 + 4 + sw, 146, 21, 11); fill(c, hx("191C30"), a)
+    c.new_path(); c.move_to(-52, 104); c.curve_to(-58, 10, -40, -22, 0, -22); c.curve_to(40, -22, 58, 10, 52, 104); c.close_path(); fill(c, shirt, a)
+    for d in (-1, 1):
+        c.new_path(); c.move_to(d * 42, 6); c.curve_to(d * 66, 30, d * 64, 54, d * 54, 70); c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgba(*INK, a); c.set_line_width(29); c.stroke_preserve(); c.set_source_rgba(*mix(shirt, INK, 0.1), a); c.set_line_width(21); c.stroke()
+        oval(c, d * 53, 76, 12, 12); fill(c, sk, a)
+    if hat == "long": rr(c, -56, -112, 112, 110, 40); fill(c, hair, a)
+    oval(c, 0, -72, 47, 52); fill(c, sk, a)
+    if hat in (None, "bun", "long", "cap"):
+        c.new_path(); c.move_to(-48, -76); c.curve_to(-54, -146, 54, -146, 48, -76); c.curve_to(28, -104, -22, -106, -48, -76); c.close_path(); fill(c, hair, a)
+    if hat == "bun": oval(c, 0, -138, 24, 22); fill(c, hair, a)
+    if hat == "cap": c.new_path(); c.arc(0, -92, 47, math.pi, TAU); c.close_path(); fill(c, hx("E8B23A"), a); rr(c, 0, -100, 66, 14, 7); fill(c, hx("C9922A"), a); oval(c, 14, -118, 9, 9); fill(c, hx("FFF6C9"), a)
+    if hat == "straw": oval(c, 0, -106, 74, 14); fill(c, hx("E6C26B"), a); c.new_path(); c.arc(0, -108, 38, math.pi, TAU); c.close_path(); fill(c, hx("E6C26B"), a)
+    if hat == "helmet": c.new_path(); c.arc(0, -88, 50, math.pi, TAU); c.close_path(); fill(c, hx("B9C2D3"), a); poly(c, [(-8, -138), (8, -138), (4, -166), (-4, -166)]); fill(c, hx("D9534F"), a)
+    if hat == "fedora": oval(c, 0, -102, 66, 12); fill(c, hx("6B5337"), a); rr(c, -38, -146, 76, 44, 16); fill(c, hx("6B5337"), a); c.rectangle(-38, -114, 76, 10); c.set_source_rgba(*INK, a); c.fill()
+    if v == "blindfold": c.rectangle(-48, -84, 96, 24); fill(c, hx("FFC93C"), a)
+    elif v == "asleep":
+        for d in (-1, 1): c.new_path(); c.arc(d * 18, -72, 8, 0.2, math.pi - 0.2); c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
+    else:
+        for d in (-1, 1): oval(c, d * 18, -70, 5.5, 7.5 if (t + x) % 3.7 > 0.12 else 1); c.set_source_rgba(*INK, a); c.fill()
+    c.new_path(); c.arc(0, -52, 14, 0.3, math.pi - 0.3) if v != "worried" else c.arc(0, -36, 12, math.pi + 0.3, TAU - 0.3); c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
+    c.restore()
+
+
+def p_bottle(c, x, y, w, h, a, t, v, col, e):
+    col = col or hx("4FB286"); k = w / 2
+    rr(c, x - k * 0.34, y - h * 0.5, k * 0.68, h * 0.12, 5); fill(c, hx("B98A5A"), a)
+    c.new_path(); c.move_to(x - k * 0.26, y - h * 0.4); c.line_to(x + k * 0.26, y - h * 0.4); c.line_to(x + k * 0.26, y - h * 0.14); c.curve_to(x + k * 1.1, y - h * 0.02, x + k, y + h * 0.5, x + k * 0.5, y + h * 0.5)
+    c.line_to(x - k * 0.5, y + h * 0.5); c.curve_to(x - k, y + h * 0.5, x - k * 1.1, y - h * 0.02, x - k * 0.26, y - h * 0.14); c.close_path(); fill(c, col, a)
+    oval(c, x - k * 0.38, y + h * 0.16, k * 0.1, h * 0.12, 0.2); c.set_source_rgba(1, 1, 1, a * 0.6); c.fill()
+    if v not in (None, ""): word(c, v, x, y + h * 0.22, min(w * 0.42, 1.5 * w / max(1, len(str(v)))), (1, 1, 1), a)
+
+
+def word(c, s, x, y, size, col, a, outline=True):
+    c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); xb, yb, tw, th, _, _ = c.text_extents(str(s))
+    c.new_path(); c.move_to(x - tw / 2 - xb, y + size * 0.35); c.text_path(str(s))
+    if outline: c.set_source_rgba(*INK, a); c.set_line_width(size * 0.22); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve()
+    c.set_source_rgba(*col, a); c.fill()
+
+
+def p_mouse(c, x, y, w, h, a, t, v, col, e):
+    s = w / 200; asleep = v in ("asleep", 1, "1"); c.save(); c.translate(x, y + (12 * s if asleep else 0)); c.scale(s, s); g = hx("B9C0D0")
+    c.new_path(); c.move_to(-70, 20); c.curve_to(-120, 30, -100, -30, -130, -20); c.set_source_rgba(*hx("E79AAE"), a); c.set_line_width(7); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+    c.new_path(); c.move_to(-76, 42); c.curve_to(-90, -50, 40, -66, 62, -22); c.curve_to(82, -14, 98, 6, 100, 18); c.curve_to(94, 34, 70, 42, 40, 42); c.close_path(); fill(c, g, a)
+    oval(c, 28, -42, 25, 25); fill(c, hx("E79AAE"), a); oval(c, 100, 16, 7, 6); fill(c, hx("E0607E"), a, 3)
+    if asleep:
+        c.new_path(); c.arc(68, 2, 8, 0.2, math.pi - 0.2); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
+        for k in range(3): p = (t * 0.5 + k / 3) % 1; word(c, "z", 80 + 30 * p, -40 - 70 * p, 26 + 16 * p, hx("CFE0FF"), a * (1 - p))
+    else: oval(c, 68, 0, 6, 7); c.set_source_rgba(*INK, a); c.fill()
+    oval(c, -16, 4, 27, 27); fill(c, col or hx("FFC93C"), a)
+    if getattr(e, "tagtext", None): word(c, e.tagtext, -16, 4, 32, (1, 1, 1), a)
+    c.restore()
+
+
+def p_pill(c, x, y, w, h, a, t, v, col, e):
+    """value 'half' shows the left half only, 'split' shows it cut in two."""
+    col = col or hx("E5484D"); c.save(); c.translate(x, y); c.rotate(-0.25); r = h / 2
+    gap = 14 if v == "split" else 0
+    for d in ((-1,) if v == "half" else (-1, 1)):
+        c.new_path(); c.arc(d * (w / 2 - r + gap), 0, r, math.pi / 2, 1.5 * math.pi) if d < 0 else c.arc(w / 2 - r + gap, 0, r, -math.pi / 2, math.pi / 2)
+        c.line_to(d * gap, -r if d < 0 else r); c.line_to(d * gap, r if d < 0 else -r); c.close_path(); fill(c, col, a)
+        rr(c, d * (w * 0.22 + gap) - w * 0.12, -r * 0.6, w * 0.24, r * 0.32, 6); c.set_source_rgba(1, 1, 1, a * 0.5); c.fill()
+    c.restore()
+
+
+def p_torch(c, x, y, w, h, a, t, v, col, e):
+    glow(c, x, y - h * 0.22, h * (1.25 + 0.06 * math.sin(t * 9)), "FFC861", 0.45 * a)
+    poly(c, [(x - w * 0.13, y), (x + w * 0.13, y), (x + w * 0.07, y + h * 0.5), (x - w * 0.07, y + h * 0.5)]); fill(c, hx("8A5534"), a)
+    for sc, cc in ((1, "FF8A3C"), (0.58, "FFE08A")):
+        f = 1 + 0.08 * math.sin(t * 11 + sc); c.new_path(); c.move_to(x, y - h * 0.5 * sc * f); c.curve_to(x + w * 0.5 * sc, y - h * 0.12 * sc, x + w * 0.24 * sc, y + h * 0.05, x, y + h * 0.05)
+        c.curve_to(x - w * 0.24 * sc, y + h * 0.05, x - w * 0.5 * sc, y - h * 0.12 * sc, x, y - h * 0.5 * sc * f); c.close_path(); fill(c, hx(cc), a, 4 if sc == 1 else 0)
+
+
+def p_boat(c, x, y, w, h, a, t, v, col, e):
+    y += 4 * math.sin(t * 2); c.new_path(); c.move_to(x - w / 2, y - h * 0.3); c.line_to(x + w / 2, y - h * 0.3); c.curve_to(x + w * 0.42, y + h * 0.5, x + w * 0.2, y + h * 0.5, x, y + h * 0.5)
+    c.curve_to(x - w * 0.2, y + h * 0.5, x - w * 0.42, y + h * 0.5, x - w / 2, y - h * 0.3); c.close_path(); fill(c, col or hx("A8683C"), a)
+    c.new_path(); c.move_to(x - w * 0.44, y); c.line_to(x + w * 0.44, y); c.set_source_rgba(*INK, a * 0.4); c.set_line_width(4); c.stroke()
+
+
+def beast(c, x, y, w, a, body, ear, wolf):
+    s = w / 200; c.save(); c.translate(x, y); c.scale(s, s)
+    for lx in (-58, -30, 28, 54): rr(c, lx - 9, 34, 18, 52, 7); fill(c, mix(body, INK, 0.15), a)
+    if wolf: c.new_path(); c.move_to(-70, -6); c.curve_to(-120, -20, -128, 30, -112, 52); c.curve_to(-100, 26, -90, 24, -66, 22); c.close_path(); fill(c, body, a)
+    else: oval(c, -80, -6, 14, 10, -0.6); fill(c, body, a)
+    oval(c, -6, 14, 76, 40); fill(c, body, a)
+    if wolf:
+        poly(c, [(46, -52), (56, -92), (72, -58)]); fill(c, ear, a); poly(c, [(74, -58), (94, -92), (96, -50)]); fill(c, ear, a)
+        c.new_path(); c.move_to(40, -20); c.curve_to(40, -70, 90, -74, 100, -40); c.line_to(134, -22); c.curve_to(130, -4, 96, 4, 72, 4); c.curve_to(50, 4, 40, -4, 40, -20); c.close_path(); fill(c, body, a)
+        oval(c, 132, -23, 8, 6); c.set_source_rgba(*INK, a); c.fill(); poly(c, [(108, -4), (118, -6), (113, 10)]); c.set_source_rgba(1, 1, 1, a); c.fill(); oval(c, 88, -38, 6, 6)
+    else:
+        for d in (0, 16): c.new_path(); c.move_to(70 + d, -56); c.curve_to(66 + d, -92, 44 + d, -98, 34 + d, -88); c.set_source_rgba(*INK, a); c.set_line_width(13); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke_preserve(); c.set_source_rgba(*hx("D9C08A"), a); c.set_line_width(6); c.stroke()
+        oval(c, 50, -32, 20, 9, 0.5); fill(c, ear, a); oval(c, 84, -28, 32, 24, 0.45); fill(c, body, a)
+        poly(c, [(92, -8), (106, -4), (94, 22)]); fill(c, body, a); oval(c, 82, -36, 5, 6)
+    c.set_source_rgba(*INK, a); c.fill(); c.restore()
+
+
+def p_cabbage(c, x, y, w, h, a, t, v, col, e):
+    r = w * 0.46; oval(c, x, y, r, r * 0.92); fill(c, hx("6DBF62"), a)
+    for d in (-1, 1): c.new_path(); c.move_to(x, y + r * 0.9); c.curve_to(x + d * r * 1.25, y + r * 0.7, x + d * r * 1.1, y - r * 0.5, x + d * r * 0.55, y - r * 0.55); c.curve_to(x + d * r * 0.7, y + r * 0.1, x + d * r * 0.3, y + r * 0.6, x, y + r * 0.9); c.close_path(); fill(c, hx("93D67F"), a)
+    c.new_path(); c.move_to(x, y + r * 0.8); c.line_to(x, y - r * 0.5)
+    for d in (-1, 1):
+        for k in (0.1, 0.45): c.move_to(x, y + r * (0.5 - k)); c.line_to(x + d * r * 0.34, y + r * (0.2 - k))
+    c.set_source_rgba(*hx("D8F2C8"), a); c.set_line_width(5); c.stroke()
+
+
+def p_bulb(c, x, y, w, h, a, t, v, col, e):
+    on = str(v) in ("1", "on", "1.0")
+    if on: glow(c, x, y - h * 0.1, w * 1.7, "FFD75E", 0.6 * a)
+    c.new_path(); c.arc(x, y - h * 0.12, w * 0.38, 0.72 * math.pi, 2.28 * math.pi); c.line_to(x + w * 0.16, y + h * 0.26); c.line_to(x - w * 0.16, y + h * 0.26); c.close_path(); fill(c, hx("FFE27A") if on else hx("8E99B5"), a)
+    for k in range(3): rr(c, x - w * 0.17, y + h * (0.27 + 0.07 * k), w * 0.34, h * 0.06, 4); fill(c, hx("AEB6C8"), a, 3)
+    c.new_path(); c.move_to(x - w * 0.1, y + h * 0.2); c.line_to(x - w * 0.12, y - h * 0.1); c.line_to(x, y); c.line_to(x + w * 0.12, y - h * 0.1); c.line_to(x + w * 0.1, y + h * 0.2); c.set_source_rgba(*(hx("D9541E") if on else INK), a); c.set_line_width(4); c.stroke()
+
+
+def p_switch(c, x, y, w, h, a, t, v, col, e):
+    on = str(v) in ("1", "on", "1.0"); rr(c, x - w / 2, y - h / 2, w, h, 16); fill(c, hx("EEF1F7"), a)
+    rr(c, x - w * 0.2, y - h * 0.3, w * 0.4, h * 0.6, 10); fill(c, hx("C5CCDC"), a)
+    rr(c, x - w * 0.16, y - h * 0.27 if on else y + h * 0.01, w * 0.32, h * 0.26, 8); fill(c, hx("2ECC71") if on else hx("7D879F"), a)
+
+
+def p_jug(c, x, y, w, h, a, t, v, col, e):
+    f = max(0.0, min(1.0, float(v or 0))); L, R, T, B = x - w * 0.36, x + w * 0.36, y - h * 0.42, y + h * 0.5
+    c.new_path(); c.arc(R + w * 0.04, y - h * 0.05, w * 0.18, -math.pi / 2, math.pi / 2); c.set_source_rgba(*INK, a); c.set_line_width(20); c.stroke_preserve(); c.set_source_rgba(*hx("CFE3F5"), a); c.set_line_width(11); c.stroke()
+    rr(c, L, T, R - L, B - T, 18); c.set_source_rgba(0.82, 0.9, 0.97, a * 0.35); c.fill()
+    if f > 0.005:
+        c.save(); rr(c, L, T, R - L, B - T, 18); c.clip(); top = B - (B - T) * 0.94 * f; c.new_path(); c.move_to(L, B)
+        for k in range(21): c.line_to(L + (R - L) * k / 20, top + 4 * math.sin(k * 0.7 + t * 3))
+        c.line_to(R, B); c.close_path(); c.set_source_rgba(*(col or hx("3D9BE9")), a); c.fill(); c.restore()
+    rr(c, L, T, R - L, B - T, 18); c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke()
+    rr(c, L - 8, T - 12, R - L + 16, 18, 8); fill(c, hx("CFE3F5"), a)
+
+
+def p_scale(c, x, y, w, h, a, t, v, col, e):
+    """value -1 left side heavy, 0 level, 1 right side heavy"""
+    tilt = 0.2 * float(v or 0); m = hx("D7A84A")
+    poly(c, [(x - w * 0.16, y + h * 0.5), (x + w * 0.16, y + h * 0.5), (x + w * 0.03, y - h * 0.3), (x - w * 0.03, y - h * 0.3)]); fill(c, m, a)
+    ax, ay = x, y - h * 0.32; ends = [(ax + d * w * 0.42 * math.cos(tilt), ay + d * w * 0.42 * math.sin(tilt)) for d in (-1, 1)]
+    c.new_path(); c.move_to(*ends[0]); c.line_to(*ends[1]); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*INK, a); c.set_line_width(22); c.stroke_preserve(); c.set_source_rgba(*m, a); c.set_line_width(13); c.stroke()
+    oval(c, ax, ay, 15, 15); fill(c, m, a)
+    e.pans = []
+    for ex, ey in ends:
+        py = ey + h * 0.42; e.pans.append((ex, py))
+        for d in (-1, 1): c.new_path(); c.move_to(ex, ey); c.line_to(ex + d * w * 0.16, py); c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
+        c.new_path(); c.arc(ex, py, w * 0.18, 0, math.pi); c.close_path(); fill(c, m, a)
+
+
+def p_hat(c, x, y, w, h, a, t, v, col, e):
+    col = col or hx("E5484D"); oval(c, x, y + h * 0.36, w * 0.5, h * 0.12); fill(c, col, a); rr(c, x - w * 0.3, y - h * 0.45, w * 0.6, h * 0.8, 14); fill(c, col, a); c.rectangle(x - w * 0.3, y + h * 0.12, w * 0.6, h * 0.14); c.set_source_rgba(*INK, a * 0.6); c.fill()
+
+
+def p_grid(c, x, y, w, h, a, t, v, col, e):
+    n = max(1, int(float(v or 4))); s = w / n; x0, y0 = x - w / 2, y - w / 2
+    c.rectangle(x0, y0, w, w); c.set_source_rgba(*hx("16264A"), a); c.fill()
+    for k in range(n + 1): c.new_path(); c.move_to(x0 + k * s, y0); c.line_to(x0 + k * s, y0 + w); c.move_to(x0, y0 + k * s); c.line_to(x0 + w, y0 + k * s); c.set_source_rgba(1, 1, 1, a); c.set_line_width(6); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
+
+
+def p_trophy(c, x, y, w, h, a, t, v, col, e):
+    g = hx("FFC93C")
+    for d in (-1, 1): c.new_path(); c.arc(x + d * w * 0.3, y - h * 0.24, w * 0.16, 0, TAU); c.set_source_rgba(*INK, a); c.set_line_width(18); c.stroke_preserve(); c.set_source_rgba(*g, a); c.set_line_width(9); c.stroke()
+    c.new_path(); c.move_to(x - w * 0.32, y - h * 0.48); c.line_to(x + w * 0.32, y - h * 0.48); c.curve_to(x + w * 0.32, y + h * 0.02, x + w * 0.12, y + h * 0.1, x, y + h * 0.1); c.curve_to(x - w * 0.12, y + h * 0.1, x - w * 0.32, y + h * 0.02, x - w * 0.32, y - h * 0.48); c.close_path(); fill(c, g, a)
+    rr(c, x - w * 0.06, y + h * 0.08, w * 0.12, h * 0.22, 3); fill(c, g, a); rr(c, x - w * 0.26, y + h * 0.28, w * 0.52, h * 0.2, 8); fill(c, hx("8A5534"), a)
+
+
+def p_snail(c, x, y, w, h, a, t, v, col, e):
+    s = w / 160; c.save(); c.translate(x, y); c.scale(s, s)
+    if v == "up": c.rotate(-math.pi / 2)
+    b = hx("E9C48F"); c.new_path(); c.move_to(-72, 44); c.curve_to(-50, 20, 30, 34, 44, 4); c.curve_to(48, -34, 86, -30, 82, 6); c.curve_to(78, 40, 50, 46, 20, 46); c.close_path(); fill(c, b, a)
+    for d in (56, 76): c.new_path(); c.move_to(d, -18); c.line_to(d + 6, -48); c.set_source_rgba(*INK, a); c.set_line_width(6); c.stroke(); oval(c, d + 6, -50, 7, 7); fill(c, (1, 1, 1), a, 3)
+    oval(c, -10, -4, 44, 42); fill(c, col or hx("D9684F"), a); c.new_path()
+    for k in range(60): an = k * 0.21; r = 36 * (1 - k / 62); (c.move_to if k == 0 else c.line_to)(-10 + r * math.cos(an), -4 + r * math.sin(an))
+    c.set_source_rgba(*INK, a); c.set_line_width(5); c.stroke(); c.restore()
+
+
+def p_well(c, x, y, w, h, a, t, v, col, e):
+    """A cut-open well, value = depth in metres, with a mark for each metre."""
+    n = int(float(v or 10)); x0, y0 = x - w / 2, y - h / 2; c.rectangle(x0, y0, w, h); c.set_source_rgba(*hx("0E1630"), a); c.fill()
+    for d in (0, 1):
+        bx = x0 - 34 if d == 0 else x0 + w
+        c.rectangle(bx, y0 - 6, 34, h + 6); fill(c, hx("8C93A8"), a, 4)
+        for k in range(1, 2 * n): c.new_path(); c.move_to(bx, y0 + h * k / (2 * n)); c.line_to(bx + 34, y0 + h * k / (2 * n)); c.set_source_rgba(*INK, a * 0.5); c.set_line_width(3); c.stroke()
+    c.rectangle(x0, y0 + h - 14, w, 14); c.set_source_rgba(*hx("3D9BE9"), a); c.fill()
+    for k in range(0, n + 1): word(c, str(k), x0 - 66, y0 + h - h * k / n, 28, (1, 1, 1), a * 0.9)
+
+
+def p_note(c, x, y, w, h, a, t, v, col, e):
+    rr(c, x - w / 2, y - h / 2, w, h, 10); fill(c, hx("FFF7E0"), a); word(c, v or "", x, y, min(h * 0.42, 1.5 * w / max(1, len(str(v or "")))), INK, a, False)
+
+
+def p_piece(c, x, y, w, h, a, t, v, col, e):
+    """Solid coin: H is gold, T is silver blue."""
+    tails = str(v or "H").upper().startswith("T"); oval(c, x, y, w * 0.48, w * 0.48); fill(c, col or (hx("7FA6D9") if tails else hx("FFC93C")), a); word(c, "T" if tails else "H", x, y, w * 0.46, INK, a, False)
+
+
+PROPS = {"actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
+         "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
+         "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
+         "cabbage": (120, 120, p_cabbage), "bulb": (170, 230, p_bulb), "switch": (110, 170, p_switch), "jug": (230, 300, p_jug), "scale": (560, 420, p_scale),
+         "hat": (150, 120, p_hat), "grid": (560, 560, p_grid), "trophy": (170, 210, p_trophy), "snail": (150, 100, p_snail), "well": (230, 620, p_well),
+         "note": (300, 110, p_note), "piece": (110, 110, p_piece)}
