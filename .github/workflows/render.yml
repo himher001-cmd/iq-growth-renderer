@@ -25,7 +25,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libcairo2 libsndfile1 fontconfig > /dev/null
-          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf fonts/*.otf ~/.local/share/fonts/ && fc-cache -f
 
       - uses: actions/setup-python@v5
         with:

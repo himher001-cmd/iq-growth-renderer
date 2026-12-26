@@ -15,6 +15,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 import quiz
+import puzzle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "models"))
@@ -109,7 +110,34 @@ def get_visual(job, out_png):
     raise RuntimeError(f"No picture found for '{q}'. Try a simpler Visual subject.")
 
 
+def make_puzzle(job, out):
+    """Puzzle explainer: one narration line per beat, drawn from the visual kit."""
+    import soundfile as sf
+    work = tempfile.mkdtemp(prefix="iqgp_")
+    beats = job.get("beats") or []
+    if len(beats) < 4: raise RuntimeError("The puzzle plan needs at least 4 beats.")
+    wavs, durs = [], []
+    for i, b in enumerate(beats):
+        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w)
+        a, sr = sf.read(w, dtype="float32")
+        import numpy as np
+        idx = np.where(np.abs(a) > 0.01)[0]
+        if len(idx): a = a[max(idx[0] - 1600, 0): idx[-1] + 3200]
+        sf.write(w, a, sr); wavs.append(w); durs.append(len(a) / sr)
+    total = 0.6 + sum(durs) + sum(float(b.get("pause", 0.6)) for b in beats)
+    if total > 89:
+        # Facebook Reels stop at 90 seconds: tighten the pauses, then fail if still too long
+        scale = max(0.3, 1 - (total - 88) / max(1, sum(float(b.get("pause", 0.6)) for b in beats)))
+        for b in beats: b["pause"] = round(float(b.get("pause", 0.6)) * scale, 2)
+        total = 0.6 + sum(durs) + sum(float(b["pause"]) for b in beats)
+        if total > 89.5: raise RuntimeError(f"The puzzle is {total:.0f} seconds; keep it under 88 (Facebook limit is 90).")
+    secs = puzzle.render(job, wavs, durs, out, work)
+    shutil.rmtree(work, ignore_errors=True)
+    return {"seconds": round(secs, 1), "picture": {}}
+
+
 def make(job, out, offline=False):
+    if job.get("kind") == "puzzle": return make_puzzle(job, out)
     work = tempfile.mkdtemp(prefix="iqg_")
     credit = {}
     if offline:

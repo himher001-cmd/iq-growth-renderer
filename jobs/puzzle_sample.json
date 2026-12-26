@@ -1,0 +1,85 @@
+{
+  "id": "PZL-001",
+  "kind": "puzzle",
+  "title": "The Monty Hall puzzle",
+  "beats": [
+    {"say": "You're on a game show. There are three doors.", "pause": 0.5, "do": [
+      {"row": "doors", "slot": "top", "items": [{"type": "door", "label": "1"}, {"type": "door", "label": "2"}, {"type": "door", "label": "3", "hidden": "goat"}]}
+    ]},
+    {"say": "Behind one is a car. Behind the other two, goats.", "pause": 0.6, "do": [
+      {"row": "legend", "slot": "mid", "size": "m", "items": [{"type": "car", "sub": "x 1"}, {"type": "goat", "sub": "x 2"}]}
+    ]},
+    {"say": "You pick door number one.", "pause": 0.5, "do": [
+      {"hide": "legend"},
+      {"highlight": "doors.0", "color": "yellow"},
+      {"text": "pick", "value": "your pick", "under": "doors.0", "color": "yellow", "size": "s"}
+    ]},
+    {"say": "The host knows where the car is. He opens door three. A goat.", "pause": 0.7, "do": [
+      {"open": "doors.2", "reveal": "goat", "at": 1.6}
+    ]},
+    {"say": "Then he asks: do you want to switch to door two?", "pause": 1.4, "do": [
+      {"hide": "pick"},
+      {"arrow": "sw", "from": "doors.0", "to": "doors.1", "label": "switch?", "color": "blue"},
+      {"highlight": "doors.1", "color": "blue", "at": 0.9}
+    ]},
+    {"say": "Most people say it doesn't matter. Two doors left, so it's fifty fifty.", "pause": 0.6, "do": [
+      {"math": "half", "value": "1/2 ?", "slot": "bottom", "size": "l", "at": 2.2}
+    ]},
+    {"say": "But that's wrong. If you switch, you win two out of three times.", "pause": 0.9, "do": [
+      {"strike": "half"},
+      {"hide": "half", "at": 1.0},
+      {"math": "win", "value": "switch wins 2/3", "slot": "bottom", "size": "l", "color": "green", "at": 1.4}
+    ]},
+    {"say": "Follow for more puzzles like this.", "pause": 0.6, "do": [{"follow": true}]},
+    {"say": "Here's why. When you picked, your door had a one in three chance.", "pause": 0.6, "do": [
+      {"clear": true, "at": 0},
+      {"row": "doors", "slot": "top", "at": 0.2, "items": [{"type": "door", "label": "1"}, {"type": "door", "label": "2"}, {"type": "door", "label": "3", "hidden": "goat"}]},
+      {"highlight": "doors.0", "color": "yellow", "at": 0.6},
+      {"bracket": "mine", "over": ["doors.0"], "label": "1/3", "color": "yellow", "at": 1.6}
+    ]},
+    {"say": "So there was a two in three chance the car was behind one of the other two.", "pause": 0.7, "do": [
+      {"bracket": "others", "over": ["doors.1", "doors.2"], "label": "2/3", "color": "blue", "at": 1.0}
+    ]},
+    {"say": "The host never opens the car. He always shows you a goat.", "pause": 0.6, "do": [
+      {"open": "doors.2", "reveal": "goat", "at": 1.6},
+      {"text": "goat", "value": "always a goat", "above": "doors.2", "color": "dim", "size": "s", "at": 2.0}
+    ]},
+    {"say": "So your door is still one in three. But that two in three now sits on door two.", "pause": 0.9, "do": [
+      {"hide": "goat", "at": 1.6},
+      {"move": "others", "over": ["doors.1"], "at": 2.0},
+      {"highlight": "doors.1", "color": "blue", "at": 2.4}
+    ]},
+    {"say": "Let's check every case.", "pause": 0.4, "do": [
+      {"clear": true, "at": 0},
+      {"text": "h1", "value": "where the car is", "slot": 470, "x": 300, "size": "s", "color": "dim"},
+      {"text": "h2", "value": "if you switch", "slot": 470, "x": 820, "size": "s", "color": "dim"}
+    ]},
+    {"say": "Car behind door one. You switch, and you lose.", "pause": 0.6, "do": [
+      {"row": "c1", "slot": 640, "area": "left", "size": "s", "items": [{"type": "door", "hidden": "car"}, {"type": "door"}, {"type": "door", "hidden": "goat"}]},
+      {"open": "c1.0", "at": 0.5},
+      {"open": "c1.2", "at": 0.9},
+      {"text": "r1", "value": "lose", "slot": 640, "x": 820, "size": "l", "color": "red", "at": 1.6}
+    ]},
+    {"say": "Car behind door two. He opens three. You switch, and you win.", "pause": 0.6, "do": [
+      {"row": "c2", "slot": 900, "area": "left", "size": "s", "items": [{"type": "door"}, {"type": "door", "hidden": "car"}, {"type": "door", "hidden": "goat"}]},
+      {"open": "c2.1", "at": 0.5},
+      {"open": "c2.2", "at": 0.9},
+      {"text": "r2", "value": "win", "slot": 900, "x": 820, "size": "l", "color": "green", "at": 2.4}
+    ]},
+    {"say": "Car behind door three. He opens two. You switch, and you win.", "pause": 0.8, "do": [
+      {"row": "c3", "slot": 1160, "area": "left", "size": "s", "items": [{"type": "door"}, {"type": "door", "hidden": "goat"}, {"type": "door", "hidden": "car"}]},
+      {"open": "c3.2", "at": 0.5},
+      {"open": "c3.1", "at": 0.9},
+      {"text": "r3", "value": "win", "slot": 1160, "x": 820, "size": "l", "color": "green", "at": 2.4}
+    ]},
+    {"say": "Two wins out of three. Switching doubles your chances.", "pause": 0.9, "do": [
+      {"math": "sum", "value": "switch 2/3 > stay 1/3", "slot": "bottom", "size": "l", "color": "green", "boxed": true}
+    ]},
+    {"say": "Would you have switched? Tell me in the comments.", "pause": 1.6, "do": [
+      {"clear": true, "at": 0},
+      {"text": "q1", "value": "Would you", "slot": 820, "size": "xl"},
+      {"text": "q2", "value": "have switched?", "slot": 950, "size": "xl"},
+      {"text": "q3", "value": "tell me in the comments", "slot": "mid", "size": "m", "color": "yellow", "at": 0.8}
+    ]}
+  ]
+}
