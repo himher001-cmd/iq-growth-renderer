@@ -167,7 +167,9 @@ def get_visual(job, work, out_png):
     pe = lambda query, n: [lambda: pexels(query, n)] if has("PEXELS_API_KEY") else []
     rounds = [px(q, kinds, 5) + px(named, kinds, 4) + (pe(q, 4) if photo else []) + [lambda: commons(named, 4)],
               px(named, other, 6) + pe(named, 5) + [lambda: commons(named, 12), lambda: commons(q, 6)]]
-    seen, notes = set(), []
+    seen, notes = set(vis.get("avoid") or []), []   # pictures from versions the owner rejected are never used again
+    ask = about(job)
+    if vis.get("note"): ask["subject"] += ". The owner rejected an earlier video for this reason, so avoid a picture with the same problem: " + str(vis["note"])[:300]
     for sources in rounds:
         found = []
         for src in sources:
@@ -183,7 +185,7 @@ def get_visual(job, work, out_png):
             except Exception as e: print("picture skipped:", type(e).__name__); continue
             cands.append(c); files.append(f)
         if not files: continue
-        v = ask_checker({**about(job), "mode": "pick", "count": len(files), "image": jpeg64(sheet(files))})
+        v = ask_checker({**ask, "mode": "pick", "count": len(files), "image": jpeg64(sheet(files))})
         print("picture check:", json.dumps(v))
         n = int(v["verdict"])
         if 1 <= n <= len(files):
