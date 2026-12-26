@@ -6,6 +6,7 @@ RULES FOR BOTH
 - Keep every fact, number and the answer exactly as given. Do not add new facts or statistics, and never claim what viewers answered or how many got it right.
 - Tell it as a little story where one fits: use a world, characters and props so each puzzle looks different from the last. A pure number puzzle may stay on the plain screen.
 - Draw something in almost every beat. Colours: yellow for the first instinct or the question, green for correct, red for wrong, blue for the alternative.
+- Sticker heights including outline: s 60 px, m 85, l 115, xl 160, xxl 330, and a `sub` adds about 60 more below. An item's `label` needs 60 px above it and its `sub` 60 px below it. Leave at least 30 px of clear space between any two things that share the screen, and hide the old one first when a new one takes its place.
 - Things must not overlap. Check the y position and height of everything on screen at the same time. Hide or clear old things before placing new ones in the same place.
 - Write numbers in "say" as words a narrator would say. On screen use digits.
 - Never use dashes in any text. Use commas or full stops.
