@@ -54,6 +54,8 @@ jobs:
           JOB: ${{ inputs.job }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
           TTS_VOICE: ${{ vars.TTS_VOICE || 'af_heart' }}
         run: |
           printf '%s' "$JOB" > job.json
@@ -99,4 +101,5 @@ jobs:
           SECRET="${SECRET#"${SECRET%%[![:space:]]*}"}"; SECRET="${SECRET%"${SECRET##*[![:space:]]}"}"
           curl -sS -X POST "$URL" -H "X-IQG-Secret: $SECRET" \
             --form-string "id=$ID" --form-string "status=failed" \
+            --form-string "reason=$(cat reason.txt 2>/dev/null || true)" \
             --form-string "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

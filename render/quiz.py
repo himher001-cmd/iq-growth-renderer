@@ -8,6 +8,7 @@ import numpy as np
 
 W, H, FPS = 1080, 1920, 30
 FONT = "Poppins"
+SAFE = 830  # text lower on the screen stays clear of the like and share buttons
 NAVY1, NAVY2 = (0.04, 0.11, 0.24), (0.07, 0.22, 0.40)
 YEL = (1.0, 0.79, 0.24)
 GREEN = (0.18, 0.80, 0.44)
@@ -185,15 +186,15 @@ class Quiz:
         self.fact_lines = []
         size = 56
         for f in self.j.get("fact_lines", []):
-            size = min(size, fit_size(c, f, 56, 980, 40))
+            size = min(size, fit_size(c, f, 56, SAFE, 40))
         self.fact_size = size
         for f in self.j.get("fact_lines", []):
-            self.fact_lines += wrap(c, f, size, 980)
+            self.fact_lines += wrap(c, f, size, SAFE)
         b = self.j.get("bonus", {})
         accent = ACCENTS.get(b.get("color", "YEL"), YEL)
         self.bonus_runs = parse_runs(b.get("text", ""), accent)
         self.bonus_size = 80
-        while self.bonus_size > 44 and runs_width(c, self.bonus_runs, self.bonus_size) > 980: self.bonus_size -= 4
+        while self.bonus_size > 40 and runs_width(c, self.bonus_runs, self.bonus_size) > SAFE: self.bonus_size -= 4
         self.bonus_sub = b.get("sub", "")
         self.bonus_blue = b.get("color") == "BLUE"
         self.title = self.j.get("reveal_title", self.opts[self.ans]).upper()
@@ -283,18 +284,18 @@ class Quiz:
                 text(c, self.title, W / 2, 1450, self.title_size, YEL, k)
         elif t < self.t_outro:
             r = t - self.t_fact
-            text(c, self.title, W / 2, 260, min(96, self.title_size), YEL)
-            self.pic.draw(c, W / 2, 680, 600, 1.0, t)
-            y = 1130
+            text(c, self.title, W / 2, 330, fit_size(c, self.title, min(96, self.title_size), 900, 50), YEL)
+            self.pic.draw(c, W / 2, 725, 600, 1.0, t)
+            y = 1155
             for i, ln in enumerate(self.fact_lines):
                 text(c, ln, W / 2, y + i * self.fact_size * 1.35, self.fact_size, WHITE, ease((r - 0.3 - i * 0.9) / 0.5))
             if t > tb:
                 k = pop((t - tb) / 0.5)
-                yb = 1130 + len(self.fact_lines) * self.fact_size * 1.35 + 150
+                yb = 1155 + len(self.fact_lines) * self.fact_size * 1.35 + 150
                 c.save(); c.translate(W / 2, yb); s = max(k, 0.01); c.scale(s, s)
                 text_runs(c, self.bonus_runs, 0, 0, self.bonus_size, clamp(k)); c.restore()
                 if self.bonus_sub:
-                    text(c, self.bonus_sub, W / 2, yb + 90, fit_size(c, self.bonus_sub, 44, 980), WHITE, 0.75 * ease((t - tb - 0.6) / 0.5))
+                    text(c, self.bonus_sub, W / 2, yb + 90, fit_size(c, self.bonus_sub, 44, SAFE), WHITE, 0.75 * ease((t - tb - 0.6) / 0.5))
         else:
             r = t - self.t_outro
             k = pop(r / 0.5)

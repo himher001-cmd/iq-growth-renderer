@@ -5,13 +5,15 @@
 Free by default:
   - narration: Kokoro, an open-source voice model that runs on the GitHub machine
   - cartoons: Pixabay illustrations (free key: PIXABAY_API_KEY)
-  - photos: Pixabay photos, or Pexels if PEXELS_API_KEY is set (optional)
+  - every picture is looked at by Claude before use, and the finished screen is looked at again.
+    Nothing passes, no video. See get_visual and final_check.
+  - photos: Pixabay and Wikimedia Commons, or Pexels if PEXELS_API_KEY is set (optional)
 Optional paid cartoons: set VISUAL_ENGINE=openai and OPENAI_API_KEY.
 --offline skips the online steps and uses jobs/test_visual.png.
 """
-import json, os, sys, base64, subprocess, shutil, tempfile
+import json, os, sys, base64, subprocess, shutil, tempfile, io, re, time
 import requests
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
 import quiz
@@ -24,6 +26,11 @@ SPEED = float(os.environ.get("TTS_SPEED", "1.05"))
 CARTOON_STYLE = ("Cute flat vector cartoon illustration of {subject}. Bold clean shapes, friendly expression, "
                  "bright colours, centred, whole subject visible, no text, transparent background.")
 _kokoro = None
+UA = "IQGrowthRenderer/1.0 (https://github.com/himher001-cmd/iq-growth-renderer)"
+
+
+class Problem(RuntimeError):
+    """A reason worth showing the owner on Telegram."""
 
 
 def tts(text, out_wav, speed=None):
@@ -41,34 +48,51 @@ def tts(text, out_wav, speed=None):
 
 
 def square_png(img_bytes, out_png, keep_alpha=False):
-    tmp = out_png + ".src"; open(tmp, "wb").write(img_bytes)
-    im = Image.open(tmp)
-    im = im.convert("RGBA") if keep_alpha else im.convert("RGB")
-    s = min(im.size); l, t = (im.width - s) // 2, (im.height - s) // 2
-    im.crop((l, t, l + s, t + s)).resize((900, 900), Image.LANCZOS).save(out_png)
-    os.remove(tmp)
+    im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
+    if keep_alpha: tile = im
+    elif im.getchannel("A").getextrema()[0] < 250:
+        # Cutout: trim the empty edges, then place the whole subject on a light tile.
+        # (Dropping the transparency instead leaves black areas and smears.)
+        im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox() or (0, 0, *im.size))
+        side = int(max(im.size) * 1.12)
+        tile = Image.new("RGBA", (side, side), (226, 238, 255, 255))
+        tile.alpha_composite(im, ((side - im.width) // 2, (side - im.height) // 2))
+        tile = tile.convert("RGB")
+    else: tile = im.convert("RGB")
+    s = min(tile.size); l, t = (tile.width - s) // 2, (tile.height - s) // 2
+    tile.crop((l, t, l + s, t + s)).resize((900, 900), Image.LANCZOS).save(out_png)
 
 
-def pixabay(query, out_png, kind="illustration"):
+# ---------- finding pictures: every source returns several candidates, never just the first hit ----------
+def pixabay(query, kind, n=6):
     r = requests.get("https://pixabay.com/api/", params={"key": os.environ["PIXABAY_API_KEY"], "q": query[:100],
-                     "image_type": kind, "safesearch": "true", "per_page": 10, "order": "popular"}, timeout=60)
+                     "image_type": kind, "safesearch": "true", "per_page": 20, "order": "popular"}, timeout=60)
     r.raise_for_status()
-    hits = r.json().get("hits", [])
-    if not hits: return None
-    h = hits[0]
-    square_png(requests.get(h.get("largeImageURL") or h["webformatURL"], timeout=120).content, out_png)
-    return {"source": "Pixabay", "by": h.get("user", ""), "url": h.get("pageURL", "")}
+    return [{"img": h.get("largeImageURL") or h["webformatURL"], "source": "Pixabay", "by": h.get("user", ""),
+             "url": h.get("pageURL", "")} for h in r.json().get("hits", [])[:n]]
 
 
-def pexels(query, out_png):
-    r = requests.get("https://api.pexels.com/v1/search", params={"query": query, "per_page": 5, "orientation": "square"},
+def pexels(query, n=6):
+    r = requests.get("https://api.pexels.com/v1/search", params={"query": query, "per_page": n, "orientation": "square"},
                      headers={"Authorization": os.environ["PEXELS_API_KEY"]}, timeout=60)
     r.raise_for_status()
-    photos = r.json().get("photos", [])
-    if not photos: return None
-    p = photos[0]
-    square_png(requests.get(p["src"]["large2x"], timeout=120).content, out_png)
-    return {"source": "Pexels", "by": p.get("photographer", ""), "url": p.get("url", "")}
+    return [{"img": p["src"]["large2x"], "source": "Pexels", "by": p.get("photographer", ""), "url": p.get("url", "")}
+            for p in r.json().get("photos", [])]
+
+
+def commons(query, n=6):
+    """Wikimedia Commons, public domain and CC0 only, so no credit line is needed. Good for rare animals and space."""
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers={"User-Agent": UA}, timeout=60, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 30,
+        "gsrsearch": query + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 960})
+    r.raise_for_status()
+    out = []
+    for p in sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+        i = (p.get("imageinfo") or [{}])[0]
+        lic = i.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "").lower()
+        if min(i.get("width", 0), i.get("height", 0)) < 500 or not (lic.startswith("public domain") or lic.startswith("cc0")): continue
+        out.append({"img": i.get("thumburl") or i["url"], "source": "Wikimedia Commons", "by": lic, "url": i.get("descriptionurl", "")})
+    return out[:n]
 
 
 def openai_cartoon(subject, out_png):
@@ -88,26 +112,96 @@ def simple_query(text):
     return " ".join(words) or text
 
 
-def get_visual(job, out_png):
-    vis = job.get("visual", {})
-    subject = vis.get("subject") or vis.get("query") or job["options"][int(job["answer_index"])]
-    q = simple_query(vis.get("query") or subject)
+def ask_checker(payload):
+    """Claude looks at the picture (through n8n, which holds the key). No answer means no video."""
+    url = re.sub(r"[\s`\"'<>]", "", os.environ.get("N8N_WEBHOOK_URL", ""))
+    if not url.startswith("https://"): url = "https://thegospelscene.app.n8n.cloud/webhook/iqg-render"
+    url = url.replace("iqg-render", "iqg-check")
+    err = ""
+    for wait in (0, 10, 30):
+        time.sleep(wait)
+        try:
+            r = requests.post(url, json=payload, headers={"X-IQG-Secret": os.environ.get("WEBHOOK_SECRET", "").strip()}, timeout=180)
+            if r.ok and isinstance(r.json(), dict) and "verdict" in r.json(): return r.json()
+            err = f"HTTP {r.status_code}"
+        except Exception as e: err = type(e).__name__
+    raise Problem(f"The picture checker did not answer ({err}), so no video was made.")
+
+
+def jpeg64(im, q=85):
+    b = io.BytesIO(); im.convert("RGB").save(b, "JPEG", quality=q); return base64.b64encode(b.getvalue()).decode()
+
+
+def about(job):
+    return {"id": job["id"], "question": job["question"].replace("*", ""), "answer": job["options"][int(job["answer_index"])],
+            "subject": job["visual"].get("subject") or job["visual"].get("query") or ""}
+
+
+def sheet(files):
+    """Numbered grid of the candidates, each cropped exactly as the video would show it."""
+    cell, cols = 380, 4
+    rows = -(-len(files) // cols)
+    s = Image.new("RGB", (cols * cell, rows * cell), "white"); d = ImageDraw.Draw(s)
+    font = ImageFont.truetype(os.path.join(ROOT, "fonts", "Poppins-Bold.ttf"), 44)
+    for i, f in enumerate(files):
+        x, y = (i % cols) * cell, (i // cols) * cell
+        s.paste(Image.open(f).convert("RGB").resize((cell - 12, cell - 12), Image.LANCZOS), (x + 6, y + 6))
+        d.rectangle((x + 6, y + 6, x + 78, y + 66), fill="black"); d.text((x + 14, y + 6), str(i + 1), fill="white", font=font)
+    return s
+
+
+def get_visual(job, work, out_png):
+    vis = job.setdefault("visual", {})
+    answer = job["options"][int(job["answer_index"])]
+    subject = vis.get("subject") or vis.get("query") or answer
+    vis["subject"] = subject
+    q = simple_query(subject)
+    named = q if answer.lower() in ("true", "false") else answer
     has = lambda k: bool(os.environ.get(k, "").strip())
-    tries = []
-    if vis.get("type") == "photo":
-        if has("PEXELS_API_KEY"): tries.append(lambda: pexels(q, out_png))
-        if has("PIXABAY_API_KEY"): tries.append(lambda: pixabay(q, out_png, "photo"))
-    elif os.environ.get("VISUAL_ENGINE") == "openai" and has("OPENAI_API_KEY"):
-        tries.append(lambda: openai_cartoon(subject, out_png))
-    if not tries or vis.get("type") != "photo":
-        if has("PIXABAY_API_KEY"):
-            tries += [lambda: pixabay(q, out_png, "illustration"), lambda: pixabay(q, out_png, "vector")]
-        if has("PEXELS_API_KEY"): tries.append(lambda: pexels(q, out_png))
-    if not tries: raise RuntimeError("No picture service key is set. Add PIXABAY_API_KEY in the GitHub secrets.")
-    for t in tries:
-        got = t()
-        if got: return got
-    raise RuntimeError(f"No picture found for '{q}'. Try a simpler Visual subject.")
+    if not (has("PIXABAY_API_KEY") or has("PEXELS_API_KEY")):
+        raise Problem("No picture service key is set. Add PIXABAY_API_KEY in the GitHub secrets.")
+    photo = vis.get("type") == "photo"
+    kinds = ["photo"] if photo else ["illustration", "vector"]
+    other = ["illustration"] if photo else ["photo"]
+    px = lambda query, kk, n: [(lambda k=k: pixabay(query, k, n)) for k in kk] if has("PIXABAY_API_KEY") else []
+    pe = lambda query, n: [lambda: pexels(query, n)] if has("PEXELS_API_KEY") else []
+    rounds = [px(q, kinds, 5) + px(named, kinds, 4) + (pe(q, 4) if photo else []) + [lambda: commons(named, 4)],
+              px(named, other, 6) + pe(named, 5) + [lambda: commons(named, 12), lambda: commons(q, 6)]]
+    seen, notes = set(), []
+    for sources in rounds:
+        found = []
+        for src in sources:
+            try: found += [c for c in src()]
+            except Exception as e: print("source skipped:", type(e).__name__)
+        cands, files = [], []
+        for c in found:
+            if c["url"] in seen or len(files) == 12: continue
+            seen.add(c["url"]); f = os.path.join(work, f"cand{len(seen)}.png")
+            try:
+                r = requests.get(c["img"], headers={"User-Agent": UA}, timeout=120); r.raise_for_status()
+                square_png(r.content, f)
+            except Exception as e: print("picture skipped:", type(e).__name__); continue
+            cands.append(c); files.append(f)
+        if not files: continue
+        v = ask_checker({**about(job), "mode": "pick", "count": len(files), "image": jpeg64(sheet(files))})
+        print("picture check:", json.dumps(v))
+        n = int(v["verdict"])
+        if 1 <= n <= len(files):
+            shutil.copy(files[n - 1], out_png)
+            c = cands[n - 1]
+            return {"source": c["source"], "by": c["by"], "url": c["url"], "shows": str(v.get("shows", ""))[:160]}
+        notes.append(str(v.get("reason", ""))[:160])
+    raise Problem(f"No picture clearly showed '{subject}', so no video was made. " + " ".join(notes[-1:]))
+
+
+def final_check(job, work):
+    """Look at the finished reveal screen, exactly as viewers will see it."""
+    q = quiz.Quiz(job, work); f = os.path.join(work, "final.png")
+    q.frame(q.t_outro - 0.15).write_to_png(f)
+    v = ask_checker({**about(job), "mode": "final", "title": q.title, "image": jpeg64(Image.open(f).resize((720, 1280), Image.LANCZOS))})
+    print("final check:", json.dumps(v))
+    if str(v["verdict"]).lower() != "pass":
+        raise Problem("The finished video did not pass the last check: " + str(v.get("reason", ""))[:250])
 
 
 def make_puzzle(job, out):
@@ -144,9 +238,10 @@ def make(job, out, offline=False):
         test = os.path.join(ROOT, "jobs", "test_visual.png")
         if os.path.exists(test): shutil.copy(test, os.path.join(work, "visual.png"))
     else:
+        credit = get_visual(job, work, os.path.join(work, "visual.png"))
         for key, line in job.get("voice", {}).items():
             if line: tts(line, os.path.join(work, f"voice_{key}.wav"))
-        credit = get_visual(job, os.path.join(work, "visual.png"))
+        final_check(job, work)
     secs = quiz.render(job, work, out)
     shutil.rmtree(work, ignore_errors=True)
     return {"seconds": round(secs, 1), "picture": credit}
@@ -154,7 +249,9 @@ def make(job, out, offline=False):
 
 if __name__ == "__main__":
     job = json.load(open(sys.argv[1]))
-    info = make(job, sys.argv[2], offline="--offline" in sys.argv)
+    try: info = make(job, sys.argv[2], offline="--offline" in sys.argv)
+    except Problem as e:
+        open("reason.txt", "w").write(str(e)); print("STOPPED:", e); sys.exit(1)
     print(json.dumps(info))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
