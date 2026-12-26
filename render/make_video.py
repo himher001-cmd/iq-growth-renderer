@@ -269,6 +269,8 @@ if __name__ == "__main__":
     try: info = make(job, sys.argv[2], offline="--offline" in sys.argv)
     except Problem as e:
         open("reason.txt", "w").write(str(e)); print("STOPPED:", e); sys.exit(1)
+    except Exception as e:
+        open("reason.txt", "w").write(f"The renderer had a technical problem ({type(e).__name__}: {str(e)[:120]}).") ; raise
     print(json.dumps(info))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:

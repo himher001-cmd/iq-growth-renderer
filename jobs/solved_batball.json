@@ -1,0 +1,397 @@
+{
+ "id": "PZL-003S",
+ "kind": "puzzle",
+ "style": "bold",
+ "title": "The bat and ball",
+ "answer": "5 cents (the bat is $1.05).",
+ "hook": {
+  "title": [
+   "BAT AND BALL",
+   "$1.10 TOTAL"
+  ],
+  "sub": "how much is the ball?"
+ },
+ "hook_beats": 1,
+ "follow_text": "New puzzles every day",
+ "beats": [
+  {
+   "say": "A bat and a ball cost one dollar ten together.",
+   "pause": 0.3,
+   "do": [
+    {
+     "row": "p",
+     "slot": "top",
+     "size": "m",
+     "area": "full",
+     "items": [
+      {
+       "type": "bat"
+      },
+      {
+       "type": "ball"
+      }
+     ],
+     "at": -0.6
+    },
+    {
+     "sticker": "a",
+     "value": "$1.10",
+     "x": 540,
+     "slot": 1050,
+     "color": "white",
+     "size": "xl",
+     "at": -0.3
+    }
+   ]
+  },
+  {
+   "say": "The bat costs exactly one dollar more than the ball.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "a",
+     "at": 0
+    },
+    {
+     "sticker": "b",
+     "value": "BAT = BALL + $1.00",
+     "x": 540,
+     "slot": 1050,
+     "color": "white",
+     "size": "m",
+     "at": 0.2
+    },
+    {
+     "highlight": "p.0",
+     "color": "blue",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Add the two prices, and you get one dollar ten.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "b",
+     "at": 0
+    },
+    {
+     "unhighlight": "p.0",
+     "at": 0
+    },
+    {
+     "highlight": "p",
+     "color": "blue",
+     "at": 0.3
+    },
+    {
+     "sticker": "c",
+     "value": "BAT + BALL = $1.10",
+     "x": 540,
+     "slot": 1050,
+     "color": "white",
+     "size": "m",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Both facts must be true at once.",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "b2",
+     "value": "BAT = BALL + $1.00",
+     "x": 540,
+     "slot": 1200,
+     "color": "white",
+     "size": "m",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "So how much does the ball cost?",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "c",
+     "at": 0
+    },
+    {
+     "hide": "b2",
+     "at": 0
+    },
+    {
+     "unhighlight": "p",
+     "at": 0
+    },
+    {
+     "highlight": "p.1",
+     "color": "yellow",
+     "at": 0.3
+    },
+    {
+     "sticker": "q",
+     "value": "BALL = ?",
+     "x": 540,
+     "slot": 1100,
+     "color": "yellow",
+     "size": "xl",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Pause, and think it through.",
+   "pause": 2.2,
+   "do": [
+    {
+     "hide": "q",
+     "at": 0
+    },
+    {
+     "unhighlight": "p.1",
+     "at": 0
+    },
+    {
+     "countdown": 3,
+     "x": 540,
+     "y": 1050,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "The tempting answer is ten cents, because one ten minus a dollar is ten.",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "t",
+     "value": "10 CENTS?",
+     "x": 540,
+     "slot": 1050,
+     "color": "yellow",
+     "size": "xl",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "But check it. A ten cent ball makes the bat one dollar ten.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "t",
+     "at": 0
+    },
+    {
+     "row": "tg",
+     "slot": 880,
+     "size": "s",
+     "area": "full",
+     "items": [
+      {
+       "type": "tag",
+       "value": "$1.10",
+       "color": "red"
+      },
+      {
+       "type": "tag",
+       "value": "$0.10",
+       "color": "red"
+      }
+     ],
+     "at": 0.4
+    },
+    {
+     "sticker": "k",
+     "value": "CHECK IT",
+     "x": 540,
+     "slot": 1100,
+     "color": "white",
+     "size": "m",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "Together that is one dollar twenty. Too much.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "k",
+     "at": 0
+    },
+    {
+     "sticker": "e",
+     "value": "$1.20",
+     "x": 540,
+     "slot": 1100,
+     "color": "red",
+     "size": "xl",
+     "at": 0.4
+    },
+    {
+     "mark": "p.1",
+     "as": "cross",
+     "at": 0.8
+    },
+    {
+     "sticker": "e2",
+     "value": "TOO MUCH",
+     "x": 540,
+     "slot": 1240,
+     "color": "red",
+     "size": "m",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "Let's solve it properly. Ball plus bat is one dollar ten.",
+   "pause": 0.3,
+   "do": [
+    {
+     "clear": true,
+     "at": 0
+    },
+    {
+     "row": "p",
+     "slot": "top",
+     "size": "m",
+     "area": "full",
+     "items": [
+      {
+       "type": "bat"
+      },
+      {
+       "type": "ball"
+      }
+     ],
+     "at": 0.5
+    },
+    {
+     "math": "m1",
+     "value": "ball + bat = $1.10",
+     "slot": 900,
+     "size": "m",
+     "at": 1
+    }
+   ]
+  },
+  {
+   "say": "And the bat is the ball plus one dollar.",
+   "pause": 0.3,
+   "do": [
+    {
+     "math": "m2",
+     "value": "bat = ball + $1.00",
+     "slot": 1040,
+     "size": "m",
+     "at": 0.4
+    },
+    {
+     "highlight": "p.0",
+     "color": "blue",
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "say": "Two balls plus a dollar make one dollar ten.",
+   "pause": 0.3,
+   "do": [
+    {
+     "unhighlight": "p.0",
+     "at": 0
+    },
+    {
+     "math": "m3",
+     "value": "2 balls + $1.00 = $1.10",
+     "slot": 1180,
+     "size": "m",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Take away the dollar, and two balls cost ten cents.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "m1",
+     "at": 0
+    },
+    {
+     "hide": "m2",
+     "at": 0
+    },
+    {
+     "hide": "m3",
+     "at": 0
+    },
+    {
+     "math": "m4",
+     "value": "2 balls = $0.10",
+     "slot": 1000,
+     "size": "l",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "One ball is half of that. The answer is five cents.",
+   "pause": 0.5,
+   "do": [
+    {
+     "hide": "m4",
+     "at": 0
+    },
+    {
+     "row": "tg2",
+     "slot": 880,
+     "size": "s",
+     "area": "full",
+     "items": [
+      {
+       "type": "tag",
+       "value": "$1.05",
+       "color": "green"
+      },
+      {
+       "type": "tag",
+       "value": "$0.05",
+       "color": "green"
+      }
+     ],
+     "at": 0.3
+    },
+    {
+     "sticker": "z",
+     "value": "5 CENTS",
+     "x": 540,
+     "slot": 1080,
+     "color": "green",
+     "size": "xl",
+     "at": 0.5
+    },
+    {
+     "mark": "p.1",
+     "as": "check",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "Did you get it? Tell me below, and follow for more puzzles.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

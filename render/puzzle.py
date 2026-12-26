@@ -997,7 +997,7 @@ def make_audio(scene, wavs, out_wav, sr=44100):
             seg = (np.sin(2 * np.pi * (95 * kk - 150 * kk ** 2)) * np.exp(-kk * 20) * 0.075).astype(np.float32); out[s:s + len(seg)] += seg[: n - s]
     for kind, at, f in scene.sounds:
         s = int(at * sr)
-        if s >= n: continue
+        if s >= n or s < 0: continue   # things already on screen at the start make no sound
         if kind in ("crack", "thud", "fall", "pop", "tick", "tock"):
             rng = np.random.default_rng(s); d = {"crack": .22, "thud": .16, "fall": .3, "pop": .12, "tick": .04, "tock": .16}[kind]
             kk = np.arange(int(d * sr)) / sr
