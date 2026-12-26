@@ -1,0 +1,343 @@
+{
+ "id": "PZL-008A",
+ "kind": "puzzle",
+ "style": "bold",
+ "title": "Two eggs, one hundred floors",
+ "hook": {
+  "title": [
+   "2 EGGS",
+   "100 FLOORS"
+  ],
+  "sub": "fewest drops?"
+ },
+ "hook_beats": 2,
+ "follow_text": "Answer drops tomorrow",
+ "beats": [
+  {
+   "say": "You have two eggs, and a tower with one hundred floors.",
+   "pause": 0.15,
+   "do": [
+    {
+     "tower": "t",
+     "at": -0.6,
+     "top": 640,
+     "bottom": 1240
+    },
+    {
+     "zoom": "t",
+     "floor": 88,
+     "scale": 1.7,
+     "at": -0.9
+    },
+    {
+     "egg": "e1",
+     "tower": "t",
+     "spot": 1,
+     "at": -0.6
+    },
+    {
+     "egg": "e2",
+     "tower": "t",
+     "spot": 2,
+     "at": -0.6
+    },
+    {
+     "lift": "e1",
+     "floor": 100,
+     "dur": 0.1,
+     "at": -0.5
+    },
+    {
+     "zoom": "out",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "say": "Somewhere up there is the highest floor an egg can survive.",
+   "pause": 0.15,
+   "do": [
+    {
+     "level": "t",
+     "floor": 20,
+     "label": "?",
+     "at": 0.2
+    },
+    {
+     "level": "t",
+     "floor": 85,
+     "label": "?",
+     "at": 0.9
+    },
+    {
+     "level": "t",
+     "floor": 63,
+     "label": "highest safe floor",
+     "at": 1.7
+    }
+   ]
+  },
+  {
+   "say": "Drop it from any higher, and it breaks.",
+   "pause": 0.35,
+   "do": [
+    {
+     "drop": "e1",
+     "breaks": true,
+     "at": 0.5
+    },
+    {
+     "fill": "t",
+     "from": 63,
+     "to": 100,
+     "color": "red",
+     "at": 1.1
+    },
+    {
+     "sticker": "brk",
+     "value": "BREAKS",
+     "x": 730,
+     "slot": 745,
+     "color": "red",
+     "size": "l",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "That floor or lower, it's fine, and you can use it again.",
+   "pause": 0.25,
+   "do": [
+    {
+     "lift": "e2",
+     "floor": 40,
+     "at": 0.0,
+     "dur": 0.5
+    },
+    {
+     "drop": "e2",
+     "at": 0.8
+    },
+    {
+     "fill": "t",
+     "from": 0,
+     "to": 63,
+     "color": "green",
+     "at": 1.0
+    },
+    {
+     "sticker": "ok",
+     "value": "SURVIVES",
+     "x": 730,
+     "slot": 1040,
+     "color": "green",
+     "size": "l",
+     "at": 1.1
+    }
+   ]
+  },
+  {
+   "say": "With only one egg, you'd have to go up one floor at a time.",
+   "pause": 0.1,
+   "do": [
+    {
+     "hide": "brk",
+     "at": 0
+    },
+    {
+     "hide": "ok",
+     "at": 0
+    },
+    {
+     "unfill": "t",
+     "at": 0
+    },
+    {
+     "dim": "e2",
+     "at": 0.1
+    },
+    {
+     "egg": "e1",
+     "tower": "t",
+     "spot": 1,
+     "at": 0.1
+    },
+    {
+     "lift": "e1",
+     "floor": 3,
+     "at": 0.4,
+     "dur": 0.4
+    },
+    {
+     "sticker": "n",
+     "value": "1",
+     "sub": "drops",
+     "x": 730,
+     "slot": 700,
+     "size": "xl",
+     "at": 0.8
+    },
+    {
+     "count": "n",
+     "from": 1,
+     "to": 100,
+     "dur": 3.6,
+     "at": 1.0
+    },
+    {
+     "fill": "t",
+     "from": 0,
+     "to": 100,
+     "color": "green",
+     "dur": 3.6,
+     "at": 1.0
+    },
+    {
+     "lift": "e1",
+     "floor": 100,
+     "dur": 3.6,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "say": "That could take one hundred drops!",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "wow",
+     "value": "TOO SLOW",
+     "x": 730,
+     "slot": 930,
+     "color": "red",
+     "size": "m",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "But you've got two eggs.",
+   "pause": 0.15,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "hide": "wow",
+     "at": 0
+    },
+    {
+     "hide": "n",
+     "at": 0
+    },
+    {
+     "unfill": "t",
+     "at": 0
+    },
+    {
+     "undim": "e2",
+     "at": 0.2
+    },
+    {
+     "lift": "e1",
+     "floor": 4,
+     "dur": 0.7,
+     "at": 0.1
+    },
+    {
+     "sticker": "two",
+     "value": "2 EGGS",
+     "x": 730,
+     "slot": 740,
+     "color": "yellow",
+     "size": "l",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "So what's the fewest drops that always finds the floor?",
+   "pause": 0.4,
+   "do": [
+    {
+     "hide": "two",
+     "at": 0
+    },
+    {
+     "sticker": "q1",
+     "value": "FEWEST DROPS",
+     "x": 730,
+     "slot": 600,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.3
+    },
+    {
+     "sticker": "q2",
+     "value": "?",
+     "x": 730,
+     "slot": 800,
+     "size": "xxl",
+     "at": 0.8
+    },
+    {
+     "level": "t",
+     "floor": 30,
+     "label": null,
+     "at": 0.4
+    },
+    {
+     "level": "t",
+     "floor": 77,
+     "label": null,
+     "at": 1.2
+    },
+    {
+     "level": "t",
+     "floor": 46,
+     "label": null,
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "say": "Comment your number, now!",
+   "pause": 2.0,
+   "do": [
+    {
+     "sticker": "cta",
+     "value": "COMMENT YOUR NUMBER",
+     "x": 540,
+     "slot": 360,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.1
+    },
+    {
+     "hide": "q1",
+     "at": 0.0
+    },
+    {
+     "hide": "q2",
+     "at": 0.0
+    },
+    {
+     "countdown": 3,
+     "x": 730,
+     "y": 900,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Follow, because the answer drops tomorrow.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

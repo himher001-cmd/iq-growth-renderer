@@ -26,7 +26,8 @@ TEXT_SIZES = {"s": 40, "m": 54, "l": 78, "xl": 110}
 ITEM_SIZE = {"door": (200, 330), "car": (200, 110), "goat": (190, 150), "coin": (150, 150), "die": (140, 140),
              "card": (130, 190), "person": (120, 190), "cup": (150, 170), "ball": (90, 90), "box": (190, 130),
              "number": (130, 130), "dot": (50, 50), "check": (100, 100), "cross": (100, 100), "blank": (120, 120),
-             "gift": (160, 160), "key": (170, 90), "cake": (180, 150)}
+             "gift": (160, 160), "key": (170, 90), "cake": (180, 150),
+             "egg": (90, 120), "bat": (90, 260), "tag": (210, 110), "machine": (150, 150), "earth": (420, 420), "lake": (420, 420)}
 SCALE = {"xs": 0.45, "s": 0.65, "m": 1.0, "l": 1.25}
 FADE = 0.45
 
@@ -296,6 +297,17 @@ def draw_item(c, e, t, A):
         c.new_path(); c.arc(x, y, w * 0.4, 0, 2 * math.pi); c.set_source_rgba(*(ccol or COLORS["white"]), a); c.fill()
     elif k in ("check", "cross"):
         mark_draw(c, k, x, y, w, a)
+    elif k == "egg": draw_egg(c, x, y, w * 0.95, a, color=ccol)
+    elif k == "bat": draw_bat(c, x, y, h, ccol or COLORS["orange"], a)
+    elif k == "machine": draw_machine(c, x, y, w, ccol or COLORS["white"], a, t)
+    elif k == "earth": draw_earth(c, x, y, w, a, float(val or 0))
+    elif k == "lake": draw_lake(c, x, y, w, a, float(val or 0))
+    elif k == "tag":
+        cc = ccol or COLORS["yellow"]; c.new_path(); c.move_to(x - w / 2, y); c.line_to(x - w * 0.36, y - h / 2)
+        c.line_to(x + w / 2, y - h / 2); c.line_to(x + w / 2, y + h / 2); c.line_to(x - w * 0.36, y + h / 2); c.close_path()
+        c.set_source_rgba(*cc, a * 0.15); c.fill_preserve(); c.set_source_rgba(*cc, a); c.set_line_width(4); c.stroke()
+        c.new_path(); c.arc(x - w * 0.34, y, 6, 0, 2 * math.pi); c.stroke()
+        text(c, str(val or "?"), x + w * 0.07, y + h * 0.17, h * 0.48, cc, a)
     elif k != "blank":
         draw_content(c, k, val, x, y, w, ccol, a)
     if k not in ("door", "cup", "person") and getattr(e, "label", None):
@@ -324,13 +336,121 @@ def mark_draw(c, kind, x, y, s, a):
     c.stroke()
 
 
+# ---------- bigger pieces and the Challenge look ----------
+INK = (0.015, 0.03, 0.075)
+
+
+def pop(x):
+    """0 to 1 with a small overshoot."""
+    x = max(0.0, min(1.0, x)); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+
+
+def sticker(c, s, x, y, size, color, a=1.0, scale=1.0, face=SANS):
+    """Bold word with a dark outline, centred on x, y. Shrinks to stay on screen."""
+    if a <= 0.003 or not s: return 0
+    font(c, face, size, bold=True); tw = c.text_extents(s)[2]
+    room = 2 * min(x, W - x) - 90
+    if tw > room > 50: size *= room / tw
+    font(c, face, size, bold=True); xb, yb, tw, th, _, _ = c.text_extents(s)
+    c.save(); c.translate(x, y); c.scale(scale, scale); c.new_path()
+    c.move_to(-tw / 2 - xb, size * 0.35); c.text_path(s); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.set_source_rgba(*INK, a); c.set_line_width(size * 0.24); c.stroke_preserve()
+    c.set_source_rgba(*color, a); c.fill(); c.restore()
+    return tw
+
+
+def draw_egg(c, x, y, w, a, tilt=0.0, color=None):
+    h = w * 1.3; c.save(); c.translate(x, y); c.rotate(tilt); c.new_path()
+    c.move_to(0, -h / 2); c.curve_to(w * 0.36, -h / 2, w / 2, 0, w / 2, h * 0.14)
+    c.curve_to(w / 2, h * 0.38, w * 0.28, h / 2, 0, h / 2); c.curve_to(-w * 0.28, h / 2, -w / 2, h * 0.38, -w / 2, h * 0.14)
+    c.curve_to(-w / 2, 0, -w * 0.36, -h / 2, 0, -h / 2); c.close_path()
+    c.set_source_rgba(*(color or (0.98, 0.94, 0.85)), a); c.fill_preserve()
+    c.set_source_rgba(*INK, a); c.set_line_width(max(3, w * 0.05)); c.stroke()
+    c.save(); c.translate(-w * 0.17, -h * 0.14); c.rotate(0.35); c.scale(w * 0.08, h * 0.13); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgba(1, 1, 1, a * 0.8); c.fill(); c.restore()
+
+
+def draw_splat(c, x, y, w, a, p):
+    """A broken egg on the ground at y; p goes 0 to 1 as it spreads."""
+    c.save(); c.translate(x, y); s = 0.5 + 0.5 * p; c.scale(s, s)
+    c.save(); c.scale(w * 0.85, w * 0.2); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgba(0.96, 0.96, 0.98, a * 0.9); c.fill()
+    c.save(); c.translate(0, -w * 0.08); c.scale(w * 0.3, w * 0.2); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+    c.set_source_rgba(*COLORS["yellow"], a); c.fill()
+    for d in (-1, 1):
+        c.save(); c.translate(d * w * 0.62, -w * 0.16); c.rotate(d * 0.5); c.new_path()
+        c.move_to(-w * 0.24, -w * 0.06)
+        for k, px in enumerate((-0.12, 0.0, 0.12, 0.24)): c.line_to(w * px, -w * (0.17 if k % 2 == 0 else 0.05))
+        c.curve_to(w * 0.24, w * 0.24, -w * 0.24, w * 0.24, -w * 0.24, -w * 0.06); c.close_path()
+        c.set_source_rgba(0.98, 0.94, 0.85, a); c.fill_preserve(); c.set_source_rgba(*INK, a); c.set_line_width(3); c.stroke(); c.restore()
+    c.restore()
+
+
+def draw_bat(c, x, y, h, color, a):
+    c.save(); c.translate(x, y); c.rotate(0.12); c.new_path()
+    w = h * 0.17
+    c.move_to(-w * 0.22, h * 0.46); c.curve_to(-w * 0.22, h * 0.1, -w * 0.5, -h * 0.05, -w * 0.5, -h * 0.4)
+    c.curve_to(-w * 0.5, -h * 0.51, w * 0.5, -h * 0.51, w * 0.5, -h * 0.4)
+    c.curve_to(w * 0.5, -h * 0.05, w * 0.22, h * 0.1, w * 0.22, h * 0.46); c.close_path()
+    c.set_source_rgba(*color, a * 0.25); c.fill_preserve(); c.set_source_rgba(*color, a); c.set_line_width(4); c.stroke()
+    rrect(c, -w * 0.38, h * 0.46, w * 0.76, h * 0.035, 4); c.stroke(); c.restore()
+
+
+def draw_machine(c, x, y, w, color, a, t):
+    rrect(c, x - w * 0.45, y - w * 0.3, w * 0.9, w * 0.7, 12); c.set_source_rgba(*PANEL, a); c.fill_preserve()
+    c.set_source_rgba(*color, a); c.set_line_width(4); c.stroke()
+    c.save(); c.translate(x, y + w * 0.03); c.rotate(t * 1.6); c.new_path()
+    for k in range(16):
+        r = w * (0.2 if k % 2 == 0 else 0.15); an = k * math.pi / 8
+        c.line_to(r * math.cos(an - 0.13), r * math.sin(an - 0.13)); c.line_to(r * math.cos(an + 0.13), r * math.sin(an + 0.13))
+    c.close_path(); c.stroke(); c.new_path(); c.arc(0, 0, w * 0.06, 0, 2 * math.pi); c.stroke(); c.restore()
+    rrect(c, x + w * 0.12, y - w * 0.47, w * 0.14, w * 0.17, 4); c.stroke()
+
+
+def draw_earth(c, x, y, w, a, gap):
+    """Earth with a rope; gap 0 = tight on the ground, 1 = clearly floating."""
+    r = w * 0.38; c.new_path(); c.arc(x, y, r, 0, 2 * math.pi)
+    c.set_source_rgba(*COLORS["blue"], a * 0.3); c.fill_preserve(); c.set_source_rgba(*COLORS["blue"], a); c.set_line_width(4); c.stroke()
+    c.save(); c.new_path(); c.arc(x, y, r - 2, 0, 2 * math.pi); c.clip()
+    for ox, oy, rx, ry in ((-0.45, -0.35, 0.38, 0.3), (-0.2, 0.35, 0.2, 0.36), (0.45, -0.2, 0.34, 0.42), (0.6, 0.5, 0.2, 0.14)):
+        c.save(); c.translate(x + ox * r, y + oy * r); c.rotate(ox); c.scale(rx * r, ry * r); c.new_path(); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore()
+        c.set_source_rgba(*COLORS["green"], a * 0.55); c.fill()
+    c.restore()
+    c.new_path(); c.arc(x, y, r + 7 + gap * w * 0.09, 0, 2 * math.pi)
+    c.set_source_rgba(*COLORS["yellow"], a); c.set_line_width(7); c.set_dash([16, 8]); c.stroke(); c.set_dash([])
+
+
+def draw_lake(c, x, y, w, a, cover):
+    """Lake with lily pads covering a share of it (0 to 1)."""
+    r = w * 0.45; c.new_path(); c.arc(x, y, r, 0, 2 * math.pi)
+    c.set_source_rgba(*COLORS["blue"], a * 0.28); c.fill_preserve(); c.set_source_rgba(*COLORS["blue"], a); c.set_line_width(5); c.stroke()
+    if cover <= 0: return
+    c.save(); c.new_path(); c.arc(x, y, r - 3, 0, 2 * math.pi); c.clip()
+    # area covered from the left edge: solve for the chord that cuts off that share
+    lo, hi = -1.0, 1.0
+    for _ in range(30):
+        m = (lo + hi) / 2; share = (math.asin(m) + m * math.sqrt(1 - m * m)) / math.pi + 0.5
+        lo, hi = (m, hi) if share < cover else (lo, m)
+    edge = x + lo * r; c.rectangle(x - r, y - r, edge - (x - r), 2 * r); c.set_source_rgba(*COLORS["green"], a * 0.45); c.fill()
+    c.rectangle(x - r, y - r, edge - (x - r), 2 * r); c.clip(); st = w * 0.115
+    for i in range(9):
+        for j in range(9):
+            px = x - r + (i + (0.5 if j % 2 else 0)) * st; py = y - r + j * st
+            c.new_path(); c.move_to(px, py); c.arc(px, py, st * 0.42, 0.35, 2 * math.pi - 0.1); c.close_path()
+            c.set_source_rgba(*COLORS["green"], a); c.fill()
+    c.restore()
+
+
 # ---------- the scene ----------
 class Scene:
     def __init__(self, plan, voice_durs):
         self.plan = plan; self.els = {}; self.order = []; self.groups = {}
         self.sounds = []; self.follow = []; self.clears = []
         beats = plan["beats"]
-        self.L, t = [], 0.6
+        self.bold = plan.get("style") == "bold"
+        self.cam = {"x": Track(W / 2), "y": Track(H / 2), "s": Track(1.0), "cx": Track(W / 2), "cy": Track(H / 2)}
+        self.counts = []; self.skipped = []
+        self.L, t = [], (0.25 if self.bold else 0.6)
         for b, d in zip(beats, voice_durs):
             self.L.append(t); t += d + float(b.get("pause", 0.6))
         self.durs = voice_durs
@@ -339,7 +459,8 @@ class Scene:
             for j, act in enumerate(b.get("do", [])):
                 at = self.L[i] + float(act.get("at", 0.3 + 0.35 * j))
                 try: self.apply(act, at, i)
-                except Exception as ex: print(f"skipped action in beat {i + 1}: {act} ({ex})", file=sys.stderr)
+                except Exception as ex:
+                    self.skipped.append(i + 1); print(f"skipped action in beat {i + 1}: {act} ({ex!r})", file=sys.stderr)
 
     def add(self, eid, el, at):
         if eid in self.els:  # re-used id: fade the old one out and keep drawing it until then
@@ -441,9 +562,61 @@ class Scene:
         elif "move" in a:
             e = self.els[a["move"]]; e.over.set(at, list(a["over"]))
         elif "follow" in a:
-            self.follow.append((self.L[beat] - 0.15, self.L[beat] + self.durs[beat] + 0.35))
+            last = beat == len(self.L) - 1  # as the final beat, the card stays until the end
+            self.follow.append((self.L[beat] - 0.15, self.end + 2 if last else self.L[beat] + self.durs[beat] + 0.35))
+        elif "sticker" in a:
+            size = {"s": 50, "m": 68, "l": 96, "xl": 150, "xxl": 260}.get(a.get("size", "m"), 68)
+            x, y = self.place(a, size)
+            el = El("sticker", x=x, y=y, w=300, h=size, size=size, color=a.get("color", "white"), born=at, sub=a.get("sub"))
+            el.value = Track(str(a.get("value", ""))); self.add(a["sticker"], el, at); self.sounds.append(("pop", at, 620))
+        elif "count" in a:
+            e = self.els[a["count"]]; frm = float(a.get("from", e.value.raw(at) or 0)); dur = float(a.get("dur", 1.5))
+            e.count = getattr(e, "count", []) + [(at, dur, frm, float(a["to"]))]
+            for k in range(min(14, int(abs(float(a["to"]) - frm)))): self.sounds.append(("tick", at + dur * k / 14, 1100))
+        elif "zoom" in a:
+            z = a["zoom"]
+            if z in ("out", None, False): vals = dict(x=W / 2, y=H / 2, s=1.0, cx=W / 2, cy=H / 2)
+            else:
+                if isinstance(z, (list, tuple)): zx, zy = float(z[0]), float(z[1])
+                else: zx, zy = self.anchor(self.ids(z)[0])[:2]
+                if "floor" in a: zy = self.floor_y(self.els[z], a["floor"])
+                vals = dict(x=zx, y=zy, s=max(0.6, min(2.6, float(a.get("scale", 1.6)))), cx=W / 2, cy=820)
+            for k, v in vals.items(): self.cam[k].set(at, v)
+        elif "tower" in a and "egg" not in a:
+            top, bot = float(a.get("top", 520)), float(a.get("bottom", 1230))
+            el = El("tower", x=float(a.get("x", 300)), y=(top + bot) / 2, w=float(a.get("width", 170)), h=bot - top,
+                    floors=int(a.get("floors", 100)), fills=[], levels=[])
+            self.add(a["tower"], el, at)
+        elif "fill" in a:
+            self.els[a["fill"]].fills.append((at, float(a.get("dur", 0.7)), float(a["from"]), float(a["to"]), a.get("color", "green")))
+        elif "unfill" in a:
+            e = self.els[a["unfill"]]; e.fills.append((at, 0.3, None, None, None)); e.levels.append((at, None, None, None))
+        elif "level" in a:
+            self.els[a["level"]].levels.append((at, float(a["floor"]), a.get("label"), a.get("color", "yellow")))
+        elif "egg" in a:
+            tw = self.els[a["tower"]]; k = int(a.get("spot", 1))
+            gx = tw.x + tw.w / 2 + 75 + 100 * (k - 1); gy = tw.y + tw.h / 2 - 42
+            el = El("free_egg", x=gx, y=gy, w=70, h=92, tower=a["tower"], spot=k, ground=gy, moves=[(-1e9, 0.01, gx, gy, "go")], broke=None)
+            self.add(a["egg"], el, at)
+        elif "lift" in a:
+            e = self.els[a["lift"]]; tw = self.els[e.tower]
+            e.moves.append((at, float(a.get("dur", 0.6)), tw.x + tw.w / 2 + 75 + 100 * (e.spot - 1), self.floor_y(tw, a["floor"]) - 20, "go"))
+        elif "drop" in a:
+            e = self.els[a["drop"]]; dist = max(20, e.ground - e.moves[-1][3]); dur = 0.22 + 0.38 * math.sqrt(dist / 700)
+            e.moves.append((at, dur, e.moves[-1][2], e.ground, "fall"))
+            self.sounds.append(("fall", at, 0))
+            if a.get("breaks"): e.broke = at + dur; self.sounds.append(("crack", at + dur, 0))
+            else: self.sounds.append(("thud", at + dur, 0))
+        elif "countdown" in a:
+            n = int(a["countdown"]); self.counts.append((at, n, float(a.get("x", 540)), float(a.get("y", 900))))
+            for k in range(n): self.sounds.append(("tock", at + k, 760 + 60 * k))
         elif "sound" in a:
             self.sounds.append((a["sound"], at, 880))
+        else: raise ValueError("unknown action")
+
+    @staticmethod
+    def floor_y(tw, f):
+        return tw.y + tw.h / 2 - tw.h * float(f) / tw.floors
 
     def place(self, a, size):
         if "under" in a or "above" in a:
@@ -470,19 +643,114 @@ class Scene:
 
     def draw(self, c, t):
         c.set_source_rgb(*BG); c.paint()
-        text(c, self.plan.get("title", ""), W / 2, 230, 44, COLORS["dim"], 0.9, italic=True)
+        if self.bold:
+            g = cairo.RadialGradient(W / 2, 820, 80, W / 2, 900, 1250)
+            g.add_color_stop_rgb(0, 0.085, 0.175, 0.345); g.add_color_stop_rgb(1, *BG); c.set_source(g); c.paint()
+        else: text(c, self.plan.get("title", ""), W / 2, 230, 44, COLORS["dim"], 0.9, italic=True)
         A = self.stage_alpha(t)
+        k = {n: tr.at(t, 0.8) for n, tr in self.cam.items()}
+        c.save(); c.translate(k["cx"], k["cy"]); c.scale(k["s"], k["s"]); c.translate(-k["x"], -k["y"])
+        self.draw_stage(c, t, A); c.restore()
+        for eid in self.order:
+            e = self.els[eid]
+            if e.kind == "sticker" and e.alpha.at(t, 0.25) > 0.003: self.draw_sticker(c, e, t, A)
+        for at, n, x, y in self.counts:
+            if at <= t < at + n:
+                k_ = int(t - at); f = t - at - k_
+                sticker(c, str(n - k_), x, y, 330, COLORS["yellow"], A * (1 - ease((f - 0.75) / 0.25)), 0.6 + 0.4 * pop(f / 0.3))
+        if self.bold: self.draw_hook(c, t, A)
+        fa = self.follow_alpha(t)
+        if fa > 0: draw_follow(c, fa, self.plan.get("follow_text"), self.bold)
+        if self.bold: self.word_caption(c, t)
+        else: self.caption(c, t)
+
+    def draw_hook(self, c, t, A):
+        hk = self.plan.get("hook") or {}
+        n = int(self.plan.get("hook_beats", 2)); end = self.L[n] if n < len(self.L) else self.end
+        a = A * (1 - ease((t - end + 0.35) / 0.35))
+        if a <= 0.003: return
+        lines = [str(x) for x in (hk.get("title") if isinstance(hk.get("title"), list) else [hk.get("title", "")])]
+        y = 235
+        for ln in lines[:2]: sticker(c, ln, W / 2, y, 104, COLORS["yellow"], a); y += 118
+        if hk.get("sub"): sticker(c, str(hk["sub"]), W / 2, y - 6, 58, COLORS["white"], a)
+
+    def draw_sticker(self, c, e, t, A):
+        a = A * e.alpha.at(t, 0.25); v = str(e.value.raw(t))
+        for at, dur, frm, to in getattr(e, "count", []):
+            if t >= at: v = str(int(round(frm + (to - frm) * ease((t - at) / dur))))
+        sc = 0.5 + 0.5 * pop((t - e.born) / 0.32)
+        e.w = sticker(c, v, e.x, e.y, e.size, col(e.color), a, sc)
+        if e.sub: sticker(c, str(e.sub), e.x, e.y + e.size * 0.5 + 44, 44, COLORS["white"], a)
+
+    def draw_tower(self, c, e, t, A):
+        a = A * e.alpha.at(t) * e.dim.at(t); x0 = e.x - e.w / 2; top = e.y - e.h / 2; bot = e.y + e.h / 2; n = e.floors
+        c.new_path(); c.move_to(40, bot + 16); c.line_to(W - 40, bot + 16); c.set_source_rgba(*COLORS["dim"], a * 0.5); c.set_line_width(4); c.stroke()
+        c.rectangle(x0, top, e.w, e.h); c.set_source_rgba(*PANEL, a); c.fill()
+        for j, (at, dur, f0, f1, cc) in enumerate(e.fills):
+            if t < at or cc is None: continue
+            gone = min([1.0] + [1 - ease((t - q[0]) / 0.3) for q in e.fills[j + 1:] if q[4] is None and t >= q[0]])
+            p = ease((t - at) / dur); y0, y1 = self.floor_y(e, f0), self.floor_y(e, f0 + (f1 - f0) * p)
+            c.rectangle(x0, min(y0, y1), e.w, abs(y1 - y0)); c.set_source_rgba(*col(cc), a * gone * 0.85); c.fill()
+        c.set_line_width(1.5)
+        for f in range(1, n):
+            big = f % max(1, n // 10) == 0; y = self.floor_y(e, f)
+            c.new_path(); c.move_to(x0, y); c.line_to(x0 + e.w, y); c.set_source_rgba(*(COLORS["white"] if big else INK), a * (0.35 if big else 0.55)); c.stroke()
+        for f in range(max(1, n // 10), n + 1, max(1, n // 10)):
+            text(c, str(f), x0 - 18, self.floor_y(e, f) + 10, 28, COLORS["dim"], a, face=SANS, bold=True, align="r")
+        c.rectangle(x0, top, e.w, e.h); c.set_source_rgba(*COLORS["white"], a); c.set_line_width(5); c.stroke()
+        rrect(c, x0 - 14, top - 20, e.w + 28, 22, 6); c.set_source_rgba(*COLORS["white"], a); c.fill()
+        rrect(c, x0 - 14, bot - 2, e.w + 28, 20, 6); c.fill()
+        cur = None
+        for i, lv in enumerate(e.levels):
+            if t >= lv[0]: cur = (i, lv)
+        if cur and cur[1][1] is not None:
+            i, (at, f, lab, cc) = cur; prev = e.levels[i - 1][1] if i and e.levels[i - 1][1] is not None else f
+            f = prev + (f - prev) * ease((t - at) / 0.5); y = self.floor_y(e, f); la = a * ease((t - at) / 0.25)
+            c.new_path(); c.move_to(x0 - 8, y); c.line_to(x0 + e.w + 34, y); c.set_source_rgba(*col(cc), la); c.set_line_width(8); c.stroke()
+            if lab: text(c, str(lab), x0 + e.w + 48, y + 14, 42, col(cc), la, face=SANS, bold=True, align="l")
+
+    def draw_free_egg(self, c, e, t, A):
+        a = A * e.alpha.at(t) * e.dim.at(t); x, y = e.moves[0][2], e.moves[0][3]; tilt = 0.0
+        for at, dur, x1, y1, mode in e.moves:
+            if t < at: break
+            p = max(0.0, min(1.0, (t - at) / dur))
+            if mode == "fall":
+                y = y + (y1 - y) * p * p; tilt = 0.5 * math.sin(p * 3)
+                since = t - at - dur
+                if 0 < since < 0.35 and e.broke is None: y -= 26 * math.sin(math.pi * since / 0.35)
+            else: q = ease(p); x, y = x + (x1 - x) * q, y + (y1 - y) * q
+        if e.broke is not None and t >= e.broke: draw_splat(c, x, e.ground + 50, e.w, a, ease((t - e.broke) / 0.2))
+        else: draw_egg(c, x, y, e.w, a, tilt)
+
+    def word_caption(self, c, t):
+        """One or two words at a time, big, in the middle of the lower half."""
+        for i, b in enumerate(self.plan["beats"]):
+            s, d = self.L[i], self.durs[i]
+            if not (s - 0.02 <= t <= s + d + 0.12): continue
+            words = b["say"].split(); chunks, k = [], 0
+            while k < len(words):
+                w2 = " ".join(words[k:k + 2]); stop = words[k][-1] in ".,?!:"
+                if k + 1 < len(words) and len(w2) <= 13 and not stop: chunks.append(w2); k += 2
+                else: chunks.append(words[k]); k += 1
+            wt = [len(x) + 2 + (3 if x[-1] in ".,?!:" else 0) for x in chunks]; tot = sum(wt); u = s
+            for x, ww in zip(chunks, wt):
+                e = u + d * ww / tot
+                if t < e or x is chunks[-1]:
+                    sticker(c, x.rstrip(".,:"), W / 2, 1400, 84, (1, 1, 1), 1.0, 0.86 + 0.14 * pop((t - u) / 0.14)); return
+                u = e
+
+    def draw_stage(self, c, t, A):
         for eid in self.order:
             e = self.els[eid]
             if e.alpha.at(t) <= 0.003: continue
+            if e.kind == "sticker": continue
             if e.kind in ("text", "math"): self.draw_text(c, e, t, A)
+            elif e.kind == "tower": self.draw_tower(c, e, t, A)
+            elif e.kind == "free_egg": self.draw_free_egg(c, e, t, A)
             elif e.kind == "arrow": self.draw_arrow(c, e, t, A)
             elif e.kind == "bracket": self.draw_bracket(c, e, t, A)
             else: draw_item(c, e, t, A)
             self.draw_strike(c, e, t, A)
-        fa = self.follow_alpha(t)
-        if fa > 0: draw_follow(c, fa)
-        self.caption(c, t)
 
     def draw_text(self, c, e, t, A):
         a = A * e.alpha.at(t) * e.dim.at(t); color = col(e.color)
@@ -559,6 +827,7 @@ class Scene:
         beats = self.plan["beats"]
         for i, b in enumerate(beats):
             s = self.L[i]; e = s + self.durs[i] + float(b.get("pause", 0.6)) * 0.85
+            if i + 1 < len(beats): e = min(e, self.L[i + 1] - 0.36)  # gone before the next line appears
             if s - 0.1 <= t <= e + 0.25:
                 a = min(ease((t - s + 0.1) / 0.25), 1 - ease((t - e) / 0.25))
                 words = b["say"].split(); rows, cur = [], ""
@@ -572,7 +841,7 @@ class Scene:
                     text(c, r, W / 2, 1640 + k * 60, 46, COLORS["white"], a * 0.9)
 
 
-def draw_follow(c, a):
+def draw_follow(c, a, line=None, bold=False):
     s = 300 * (0.9 + 0.1 * a); x, y = W / 2, 760
     c.save(); c.translate(x - s / 2, y - s / 2); c.scale(s / 200, s / 200)
     c.new_path(); c.arc(100, 100, 100, 0, 2 * math.pi); c.set_source_rgba(0.043, 0.118, 0.247, a); c.fill()
@@ -585,7 +854,8 @@ def draw_follow(c, a):
     c.move_to(100 - tw / 2 - xb, 121); c.set_source_rgba(1, 1, 1, a); c.show_text("IQ")
     c.restore()
     text(c, "IQ Growth", W / 2, 1010, 64, COLORS["white"], a, face=SANS, bold=True)
-    text(c, "follow for more puzzles", W / 2, 1090, 46, COLORS["yellow"], a, italic=True)
+    if bold: sticker(c, line or "Follow for the answer", W / 2, 1120, 62, COLORS["yellow"], a)
+    else: text(c, line or "follow for more puzzles", W / 2, 1090, 46, COLORS["yellow"], a, italic=True)
 
 
 def make_audio(scene, wavs, out_wav, sr=44100):
@@ -598,10 +868,23 @@ def make_audio(scene, wavs, out_wav, sr=44100):
     for f in (110.0, 164.81, 220.0, 277.18):
         pad += np.sin(2 * np.pi * f * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * tt + f))
     out += pad * 0.012 * np.minimum(1, tt / 2) * np.minimum(1, (scene.end - tt).clip(0) / 2)
+    if scene.bold:  # a soft pulse keeps the Challenge videos moving
+        for b in range(int(scene.end / 0.56)):
+            s = int(b * 0.56 * sr); kk = np.arange(int(0.2 * sr)) / sr
+            seg = (np.sin(2 * np.pi * (95 * kk - 150 * kk ** 2)) * np.exp(-kk * 20) * 0.075).astype(np.float32); out[s:s + len(seg)] += seg[: n - s]
     for kind, at, f in scene.sounds:
         s = int(at * sr)
         if s >= n: continue
-        if kind == "whoosh":
+        if kind in ("crack", "thud", "fall", "pop", "tick", "tock"):
+            rng = np.random.default_rng(s); d = {"crack": .22, "thud": .16, "fall": .3, "pop": .12, "tick": .04, "tock": .16}[kind]
+            kk = np.arange(int(d * sr)) / sr
+            if kind == "crack": seg = rng.standard_normal(len(kk)) * np.exp(-kk * 28) * 0.16 + np.sin(2 * np.pi * 180 * kk) * np.exp(-kk * 30) * 0.2
+            elif kind == "thud": seg = np.sin(2 * np.pi * 120 * kk) * np.exp(-kk * 26) * 0.25
+            elif kind == "fall": seg = np.sin(2 * np.pi * (900 * kk - 1100 * kk ** 2)) * np.sin(np.pi * kk / d) * 0.05
+            elif kind == "pop": seg = np.sin(2 * np.pi * (420 * kk + 2600 * kk ** 2)) * np.exp(-kk * 30) * 0.14
+            else: seg = np.sin(2 * np.pi * f * kk) * np.exp(-kk * (90 if kind == "tick" else 24)) * (0.05 if kind == "tick" else 0.17)
+            seg = seg.astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
+        elif kind == "whoosh":
             m = int(0.6 * sr); rng = np.random.default_rng(s)
             nz = np.convolve(rng.standard_normal(m).astype(np.float32), np.ones(60) / 60, "same")
             seg = nz * np.sin(np.linspace(0, np.pi, m)) ** 2 * 0.08; out[s:s + m] += seg[: n - s]
@@ -615,6 +898,7 @@ def make_audio(scene, wavs, out_wav, sr=44100):
 
 def render(plan, wavs, durs, out, work):
     scene = Scene(plan, durs)
+    if len(scene.skipped) > 3: raise RuntimeError(f"{len(scene.skipped)} drawing steps in the plan could not be used")
     audio = os.path.join(work, "audio.wav"); make_audio(scene, wavs, audio)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",

@@ -26,14 +26,14 @@ CARTOON_STYLE = ("Cute flat vector cartoon illustration of {subject}. Bold clean
 _kokoro = None
 
 
-def tts(text, out_wav):
+def tts(text, out_wav, speed=None):
     """Narration with Kokoro (free, runs locally)."""
     global _kokoro
     from kokoro_onnx import Kokoro
     import soundfile as sf
     if _kokoro is None:
         _kokoro = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
-    samples, sr = _kokoro.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+    samples, sr = _kokoro.create(text, voice=VOICE, speed=speed or SPEED, lang="en-us")
     raw = out_wav + ".raw.wav"
     sf.write(raw, samples, sr)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ac", "1", "-ar", "44100", out_wav], check=True)
@@ -118,7 +118,7 @@ def make_puzzle(job, out):
     if len(beats) < 4: raise RuntimeError("The puzzle plan needs at least 4 beats.")
     wavs, durs = [], []
     for i, b in enumerate(beats):
-        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w)
+        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w, 1.16 if job.get("style") == "bold" else None)
         a, sr = sf.read(w, dtype="float32")
         import numpy as np
         idx = np.where(np.abs(a) > 0.01)[0]

@@ -10,7 +10,7 @@ A puzzle job is JSON:
 - One beat = one spoken sentence (6 to 18 words). Its actions start when the sentence starts.
 - `pause` = seconds of silence after the sentence (0.4 to 1.6). Use about 1.4 after the big question so viewers can think.
 - Each action may have `"at"`: seconds after the sentence starts. Without it, actions in a beat start 0.3 s, 0.65 s, 1.0 s... apart.
-- The whole video must stay under 85 seconds: about 14 to 20 beats.
+- An explainer must stay under 85 seconds: about 12 to 18 beats. A challenge is 25 to 32 seconds: 8 to 10 beats.
 
 ## Screen
 
@@ -39,6 +39,12 @@ A door is tall (about 330 px at size m), so a door row in `top` fills down to ab
 | arrow | `{"arrow": "a1", "from": "doors.0", "to": "doors.1", "label": "switch?", "color": "blue"}` | Curved arrow under two items. |
 | bracket | `{"bracket": "b1", "over": ["doors.1", "doors.2"], "label": "2/3", "color": "blue"}` | Brace under (or `"below": false` above) items, with a label (fractions allowed). |
 | move | `{"move": "b1", "over": ["doors.1"]}` | Slides a bracket to new items. |
+| sticker | `{"sticker": "s1", "value": "BREAKS", "x": 730, "slot": 700, "color": "red", "size": "l"}` | Bold word with a dark outline that pops in. Sizes: s, m, l, xl, xxl. Optional `sub` (small word under it). The main way to put words on a challenge. |
+| count | `{"count": "s1", "from": 1, "to": 100, "dur": 3}` | Makes a sticker's number run up or down. |
+| zoom | `{"zoom": "doors.1", "scale": 1.5}` then `{"zoom": "out"}` | Moves the camera in on an item, a tower (add `"floor"`) or a point [x, y]; stickers and captions stay still. Always zoom out again. |
+| countdown | `{"countdown": 3, "x": 540, "y": 1100}` | Big 3, 2, 1, about 330 px tall. Takes that many seconds, so the beat needs a pause of about 2. |
+| tower | `{"tower": "t", "floors": 100, "x": 300, "top": 640, "bottom": 1240}` | Tall building with numbered floors. `fill` colours floors: `{"fill": "t", "from": 63, "to": 100, "color": "red"}`; `unfill` clears; `level` puts a labelled line at a floor: `{"level": "t", "floor": 63, "label": "highest safe floor"}`. |
+| egg | `{"egg": "e1", "tower": "t", "spot": 1}` | An egg beside a tower. `{"lift": "e1", "floor": 50}` raises it, `{"drop": "e1", "breaks": true}` drops it. |
 | follow | `{"follow": true}` | The whole beat becomes the IQ Growth "follow for more puzzles" card. Use once, right after the twist. |
 
 Re-using an id replaces the old element (it fades out).
@@ -47,7 +53,8 @@ Re-using an id replaces the old element (it fades out).
 
 door (`label`, `hidden`), cup (`label`, `hidden`), car, goat, gift, key, cake, ball, coin (`value` H or T), die (`value` 1-6),
 card (`value` text like "A" or "7", `"faceup": false` to start face down), person (`color`), box (`value` text or maths), number (`value`),
-dot, check, cross, blank (empty space). Any item can have `label` (above), `sub` (small text below) and `color`.
+egg, bat, machine (its gear turns), tag (price tag, `value` like "$1.10"), earth (globe with a rope round it, `value` 0 = rope tight, 1 = rope floating; change it with `set`),
+lake (lily pads cover a share of it, `value` 0 to 1; change it with `set`), dot, check, cross, blank (empty space). earth and lake are big (420 px), so give them a row of their own. Any item can have `label` (above), `sub` (small text below) and `color`.
 
 ## Colours
 
@@ -62,3 +69,16 @@ white, dim, yellow (the viewer's choice), blue (the alternative), green (correct
 5. `follow` beat.
 6. Explain why, step by step, with highlights, brackets and maths. Show every case when it helps.
 7. End with a short summary line, then a question for the comments.
+
+## The two parts of every puzzle
+
+Each puzzle is two videos. The **challenge** posts first and never gives the answer. The **explainer** posts exactly 24 hours later.
+
+### Challenge look (`"style": "bold"`)
+
+- Extra keys: `"hook": {"title": ["2 EGGS", "100 FLOORS"], "sub": "fewest drops?"}` (1 or 2 lines, at most 12 characters each), `"hook_beats": 2`, `"follow_text": "Answer drops tomorrow"`.
+- The hook fills y 180 to 490 for the first 2 beats, so draw between y 560 and 1290 then. After that y 260 to 1290 is free.
+- Captions appear word by word at y 1400. Put nothing below y 1300.
+- Use stickers for words, not `text`. Keep x between 200 and 800 for stickers so phone buttons do not cover them.
+- The first beat's drawing must already be there when the video starts: give its actions negative times such as `"at": -0.6`.
+- Pauses are short: 0.1 to 0.4, except the countdown beat (about 2).
