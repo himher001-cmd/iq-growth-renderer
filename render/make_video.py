@@ -214,7 +214,7 @@ def puzzle_check(job, durs):
         sc.draw(c, sc.L[i] + dur * 0.93); surf.flush()
         im = Image.frombuffer("RGBA", (puzzle.W, puzzle.H), bytes(surf.get_data()), "raw", "BGRA", 0, 1).convert("RGB").resize((292, 519), Image.LANCZOS)
         x, y = (i % cols) * 300, (i // cols) * 533; s.paste(im, (x + 4, y + 7)); d.rectangle((x + 4, y + 7, x + 46, y + 41), fill="black"); d.text((x + 9, y + 5), str(i + 1), fill="white", font=font)
-    v = ask_checker({"id": job["id"], "mode": "puzzle", "part": "explainer" if job["id"].endswith("B") else "challenge", "title": job.get("title", ""),
+    v = ask_checker({"id": job["id"], "mode": "puzzle", "part": {"B": "explainer", "S": "complete video"}.get(job["id"][-1], "challenge"), "title": job.get("title", ""),
                      "answer": job.get("answer", ""), "lines": "\n".join(lines), "image": jpeg64(s, 88)})
     print("puzzle check:", json.dumps(v))
     if str(v["verdict"]).lower() != "pass": raise Problem("The puzzle video did not pass the check: " + str(v.get("reason", ""))[:300])

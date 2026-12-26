@@ -1,0 +1,271 @@
+{
+ "id": "PZL-020S",
+ "kind": "puzzle",
+ "style": "bold",
+ "title": "The snail in the well",
+ "world": "dusk",
+ "answer": "Day 8.",
+ "hook": {
+  "title": [
+   "1 SNAIL",
+   "10 METRES"
+  ],
+  "sub": "which day is it out?"
+ },
+ "hook_beats": 1,
+ "follow_text": "New puzzles every day",
+ "beats": [
+  {
+   "say": "A snail sits at the bottom of a ten metre well.",
+   "pause": 0.15,
+   "do": [
+    {
+     "put": "w",
+     "type": "well",
+     "x": 340,
+     "slot": 930,
+     "value": 10,
+     "at": -0.8
+    },
+    {
+     "put": "s",
+     "type": "snail",
+     "value": "up",
+     "x": 340,
+     "slot": 1205,
+     "size": "s",
+     "at": -0.8
+    }
+   ]
+  },
+  {
+   "say": "Each day, it climbs three metres.",
+   "pause": 0.2,
+   "do": [
+    {
+     "sticker": "d",
+     "value": "DAY",
+     "x": 740,
+     "slot": 700,
+     "color": "green",
+     "size": "l",
+     "at": 0.1,
+     "sub": "up 3 metres"
+    },
+    {
+     "go": "s",
+     "x": 340,
+     "slot": 1019,
+     "dur": 1.2,
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Each night, it slips back two.",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "n",
+     "value": "NIGHT",
+     "x": 740,
+     "slot": 940,
+     "color": "blue",
+     "size": "l",
+     "at": 0.1,
+     "sub": "down 2 metres"
+    },
+    {
+     "go": "s",
+     "x": 340,
+     "slot": 1143,
+     "dur": 1.0,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "say": "So on which day does it get out?",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "q",
+     "value": "WHICH DAY?",
+     "x": 740,
+     "slot": 1170,
+     "color": "yellow",
+     "size": "m",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Pause, and lock in your answer.",
+   "pause": 2.2,
+   "do": [
+    {
+     "hide": "d",
+     "at": 0
+    },
+    {
+     "hide": "n",
+     "at": 0
+    },
+    {
+     "hide": "q",
+     "at": 0
+    },
+    {
+     "countdown": 3,
+     "x": 740,
+     "y": 900,
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "The tempting answer is day ten, because it gains one metre a day.",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "t",
+     "value": "DAY 10?",
+     "x": 740,
+     "slot": 760,
+     "color": "yellow",
+     "size": "l",
+     "at": 0.8
+    },
+    {
+     "sticker": "t2",
+     "value": "1 METRE A DAY",
+     "x": 740,
+     "slot": 880,
+     "color": "white",
+     "size": "s",
+     "at": 2.2
+    }
+   ]
+  },
+  {
+   "say": "But that misses something.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "t2",
+     "at": 0
+    },
+    {
+     "sticker": "t",
+     "value": "NOT DAY 10",
+     "x": 740,
+     "slot": 760,
+     "color": "red",
+     "size": "m",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "say": "After seven days and nights, it really is at seven metres.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "t",
+     "at": 0
+    },
+    {
+     "go": "s",
+     "x": 340,
+     "slot": 771,
+     "dur": 1.8,
+     "at": 0.3
+    },
+    {
+     "sticker": "a",
+     "value": "7 DAYS",
+     "x": 740,
+     "slot": 700,
+     "color": "white",
+     "size": "l",
+     "at": 0.5,
+     "sub": "7 metres up"
+    }
+   ]
+  },
+  {
+   "say": "On day eight, it climbs three more.",
+   "pause": 0.3,
+   "do": [
+    {
+     "sticker": "b",
+     "value": "DAY 8",
+     "x": 740,
+     "slot": 920,
+     "color": "yellow",
+     "size": "l",
+     "at": 0.1,
+     "sub": "up 3 metres"
+    },
+    {
+     "go": "s",
+     "x": 340,
+     "slot": 575,
+     "dur": 1.4,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "say": "Seven plus three is ten. It's out, so it never slips back.",
+   "pause": 0.4,
+   "do": [
+    {
+     "sticker": "c",
+     "value": "7 + 3 = 10",
+     "x": 740,
+     "slot": 1140,
+     "color": "green",
+     "size": "l",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "The answer is day eight.",
+   "pause": 0.5,
+   "do": [
+    {
+     "hide": "a",
+     "at": 0
+    },
+    {
+     "hide": "b",
+     "at": 0
+    },
+    {
+     "hide": "c",
+     "at": 0
+    },
+    {
+     "sticker": "z",
+     "value": "DAY 8",
+     "x": 740,
+     "slot": 860,
+     "color": "green",
+     "size": "xl",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "Did you get it? Tell me below, and follow for more puzzles.",
+   "pause": 0.7,
+   "do": [
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

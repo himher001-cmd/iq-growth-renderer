@@ -764,6 +764,9 @@ class Scene:
                     q = ease((t - at) / dur); x, y = x + (x1 - x) * q, y + (y1 - y) * q; e.moving = 1 if q < 1 else 0
                 e.x, e.y = x, y
         k = {n: tr.at(t, 0.8) for n, tr in self.cam.items()}
+        if self.worlds and k["s"] >= 1:   # never let the camera see past the edge of a painted world
+            k["x"] = min(max(k["x"], k["cx"] / k["s"]), W - (W - k["cx"]) / k["s"])
+            k["y"] = min(max(k["y"], k["cy"] / k["s"]), H - (H - k["cy"]) / k["s"])
         c.save(); c.translate(k["cx"], k["cy"]); c.scale(k["s"], k["s"]); c.translate(-k["x"], -k["y"])
         if self.worlds:
             self.draw_world(c, t)

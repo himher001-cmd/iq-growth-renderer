@@ -305,7 +305,7 @@ class Quiz:
             text(c, "before you scroll", W / 2, 1030, 68, WHITE, ease((r - 0.6) / 0.4))
             k2 = ease((r - 1.0) / 0.5)
             rrect(c, W / 2 - 330, 1200, 660, 130, 65); c.set_source_rgba(*YEL, k2); c.fill()
-            text(c, "Follow for 2 a day", W / 2, 1285, 58, DARK, k2)
+            text(c, "Follow for daily quizzes", W / 2, 1284, fit_size(c, "Follow for daily quizzes", 58, 590), DARK, k2)
         self.surf.flush()
         return self.surf
 
