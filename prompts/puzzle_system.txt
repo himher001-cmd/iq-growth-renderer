@@ -106,7 +106,7 @@ Set `"world"` at the top level of a plan to paint a scene instead of the plain n
 
 - `dusk`: hills at sunset. `night`: moonlit hills. Characters stand with their centre at y 1070 (size m).
 - `cave`: torch-lit cave, `cave-dark`: the same with the light gone. Characters at y 1070.
-- `river`: grass banks on the left (x 0 to 335) and right (x 745 to 1080), water between. Things on a bank stand with their feet at y 1100 (an actor at size s has its centre at 1000, animals at size s at 1050). A boat floats at y 1150 and moves between x 400 and x 680.
+- `river`: grass banks on the left (x 0 to 335) and right (x 745 to 1080), water between. Things on a bank stand with their feet at y 1100 (an actor at size s has its centre at 1000, animals at size s at 1050). The banks are narrow, so use size s for the person and xs for animals and cabbage, spread out so none overlap. A boat floats at y 1150 and moves between x 400 and x 680.
 - `bridge`: night, a rope bridge from x 330 to x 750 between two cliffs. Feet at y 1100, so an actor at size s has its centre at 1000.
 - `room`: a room with a floor and rug, for suspects, switches and doors. Characters at y 1070.
 - `table`: a player behind a card table, `table-blindfold`: the same player blindfolded. Their head is at y 370 to 620, so keep words above y 340. Things go on the felt, y 900 to 1300.

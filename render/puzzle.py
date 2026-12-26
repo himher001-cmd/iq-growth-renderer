@@ -692,7 +692,7 @@ class Scene:
         p, q = self.els.get(e.src), self.els.get(e.dst)
         if not p or not q: return
         g = e.alpha.at(t, 0.6); a = A * min(1, g * 2) * min(p.alpha.at(t), q.alpha.at(t))
-        x0, y0, x1, y1 = p.x, p.y + p.h / 2 + 6, q.x, q.y - q.h / 2 - 6; m = (y0 + y1) / 2
+        x0, y0, x1, y1 = p.x, p.y + p.h / 2 + (64 if getattr(p, 'sub', None) else 6), q.x, q.y - q.h / 2 - 6; m = (y0 + y1) / 2
         c.new_path(); c.move_to(x0, y0)
         for k in range(1, int(30 * g) + 1):
             u = k / 30; v = 1 - u
