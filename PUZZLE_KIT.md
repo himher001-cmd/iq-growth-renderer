@@ -113,4 +113,4 @@ Each puzzle is two videos. The **challenge** posts first and never gives the ans
 
 A job with a `"cast"` is a story. `render/story.py` turns each line into staging, close-ups, speech bubbles and a voice per character, so the script only says who speaks and what happens. The keys and rules are in `prompts/story_system.txt`, and `jobs/story_cake.json` is a full example.
 
-Props made for stories: birthday (cake), stool, shade (lights out), bubble, party, umbrella, necklace, book, painting, clock, sundial, cat, coin, coins. Worlds: kitchen, museum, library, train, train-tunnel. Any beat in any video may also set `"voice"` (a Kokoro voice), and `"caption": false` hides the captions for that line.
+Props made for stories: birthday (cake), stool, shade (lights out), bubble, party, umbrella, necklace, book, painting, clock, sundial, cat, oldcoin, coins. Worlds: kitchen, museum, library, train, train-tunnel. Any beat in any video may also set `"voice"` (a Kokoro voice), and `"caption": false` hides the captions for that line.

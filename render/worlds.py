@@ -593,7 +593,7 @@ def p_cat(c, x, y, w, h, a, t, v, col, e):
     oval(c, x, y - h * 0.12, 6, 4); c.set_source_rgba(*hx("E0607E"), a); c.fill()
 
 
-PROPS = {"coin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
+PROPS = {"oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
          "clock": (200, 200, p_clock), "sundial": (200, 240, p_sundial), "cat": (190, 200, p_cat), "birthday": (240, 220, p_birthday), "stool": (320, 190, p_stool), "shade": (40, 40, p_shade), "bubble": (600, 160, p_bubble), "bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),

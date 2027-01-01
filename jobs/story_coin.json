@@ -113,7 +113,7 @@
    "do": [
     {
      "put": "big",
-     "type": "coin",
+     "type": "oldcoin",
      "value": "44 BC",
      "x": 540,
      "slot": 690,
@@ -149,7 +149,7 @@
    "say": "Cheer up, Rosa. Sam's plain little coin is the real treasure!",
    "finale": {
     "item": {
-     "type": "coin",
+     "type": "oldcoin",
      "size": 0.9
     },
     "party": true
