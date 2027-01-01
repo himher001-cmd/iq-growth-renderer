@@ -1,0 +1,162 @@
+{
+ "id": "PZL-031S",
+ "kind": "puzzle",
+ "style": "bold",
+ "title": "Detective Ivy and the oldest coin",
+ "world": "museum",
+ "cast": [
+  {
+   "id": "sam",
+   "look": "explorer",
+   "color": "green"
+  },
+  {
+   "id": "rosa",
+   "look": "woman",
+   "color": "pink"
+  },
+  {
+   "id": "tom",
+   "look": "grandpa",
+   "color": "blue"
+  }
+ ],
+ "answer": "Rosa. Nobody living in 44 BC could have called it BC, because that way of counting years was invented centuries later.",
+ "hook": {
+  "title": [
+   "ONE COIN",
+   "IS FAKE"
+  ],
+  "sub": "can you spot it?"
+ },
+ "hook_beats": 2,
+ "follow_text": "New puzzles every day",
+ "beats": [
+  {
+   "say": "Three people want to sell their old coins to the museum.",
+   "stage": {
+    "item": {
+     "type": "coins"
+    }
+   }
+  },
+  {
+   "say": "But one of these coins is a fake.",
+   "pause": 0.35
+  },
+  {
+   "say": "Detective Ivy meets the three sellers.",
+   "enter": "all"
+  },
+  {
+   "say": "Tell me about your coin, please.",
+   "by": "ivy"
+  },
+  {
+   "say": "Mine has no date on it at all. I know how that sounds.",
+   "by": "sam"
+  },
+  {
+   "say": "Mine is Roman. The year on it is forty four BC.",
+   "bubble": "Mine is Roman. The year on it is 44 BC.",
+   "by": "rosa"
+  },
+  {
+   "say": "Mine is so worn, you can hardly see the face.",
+   "by": "tom"
+  },
+  {
+   "say": "Sam looks at the floor. His hands are shaking.",
+   "focus": "sam",
+   "do": [
+    {
+     "set": "sam",
+     "value": "worried",
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "say": "So whose coin is fake, and how does Ivy know?",
+   "countdown": true,
+   "do": [
+    {
+     "set": "sam",
+     "value": null,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Not Sam. Plenty of old coins have no date.",
+   "focus": "sam"
+  },
+  {
+   "say": "Not Tom. Old coins often wear smooth.",
+   "focus": "tom"
+  },
+  {
+   "say": "It is Rosa's coin.",
+   "accuse": "rosa"
+  },
+  {
+   "say": "Her coin says forty four BC. BC means before Christ.",
+   "replay": {
+    "who": "rosa",
+    "text": "The year on it is 44 BC",
+    "color": "red",
+    "at": 0.4
+   }
+  },
+  {
+   "say": "So it would have to be made before Christ was born.",
+   "do": [
+    {
+     "put": "big",
+     "type": "coin",
+     "value": "44 BC",
+     "x": 540,
+     "slot": 690,
+     "size": 1.7,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "But back then, nobody knew he was coming.",
+   "pause": 0.35
+  },
+  {
+   "say": "People only started counting years that way centuries later.",
+   "pause": 0.5
+  },
+  {
+   "say": "Rosa, who sold you this coin?",
+   "by": "ivy",
+   "calm": true,
+   "do": [
+    {
+     "hide": "big",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "A man at the market. Oh no, he fooled me!",
+   "by": "rosa"
+  },
+  {
+   "say": "Cheer up, Rosa. Sam's plain little coin is the real treasure!",
+   "finale": {
+    "item": {
+     "type": "coin",
+     "size": 0.9
+    },
+    "party": true
+   }
+  },
+  {
+   "say": "Case closed. Did you catch it? Follow for Ivy's next case."
+  }
+ ]
+}

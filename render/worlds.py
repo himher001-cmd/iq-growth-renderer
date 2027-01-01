@@ -538,6 +538,27 @@ def p_necklace(c, x, y, w, h, a, t, v, col, e):
     c.set_source_rgba(1, 1, 1, a); c.set_line_width(5); c.stroke()
 
 
+def old_coin(c, x, y, r, a, v=None, worn=False):
+    """An old gold coin with a head on it. v = words stamped under the head; worn = the face is almost gone."""
+    oval(c, x, y, r, r); fill(c, hx("D9A62E"), a, 6); oval(c, x, y, r * 0.84, r * 0.84); c.set_source_rgba(*hx("B98618"), a); c.set_line_width(max(3, r * 0.05)); c.stroke()
+    k = a * (0.22 if worn else 1); up = r * (0.16 if v else 0); z = 0.8 if v else 1.0; c.set_source_rgba(*hx("8A5F0C"), k)
+    oval(c, x, y - up - r * 0.16 * z, r * 0.25 * z, r * 0.29 * z); c.fill()
+    c.new_path(); c.move_to(x - r * 0.42 * z, y - up + r * 0.56 * z); c.curve_to(x - r * 0.36 * z, y - up + r * 0.12 * z, x + r * 0.36 * z, y - up + r * 0.12 * z, x + r * 0.42 * z, y - up + r * 0.56 * z); c.close_path(); c.fill()
+    if v: word(c, v, x, y + r * 0.5, r * 0.36, INK, a, False)
+    c.new_path(); c.arc(x, y, r * 0.7, math.pi * 1.1, math.pi * 1.4); c.set_source_rgba(1, 1, 1, a * 0.55); c.set_line_width(max(3, r * 0.07)); c.stroke()
+
+
+def p_coin(c, x, y, w, h, a, t, v, col, e):
+    """One old coin. value = words stamped on it (like 44 BC), or "worn" for a face rubbed smooth."""
+    old_coin(c, x, y, w * 0.48, a, None if v in (None, "worn") else v, v == "worn")
+
+
+def p_coins(c, x, y, w, h, a, t, v, col, e):
+    """Three old coins standing on a velvet tray, the last one worn smooth."""
+    rr(c, x - w / 2, y + h * 0.26, w, h * 0.24, 12); fill(c, hx("4A2340"), a)
+    for k in range(3): old_coin(c, x + (k - 1) * w * 0.31, y - h * 0.06, w * 0.15, a, None, k == 2)
+
+
 def p_book(c, x, y, w, h, a, t, v, col, e):
     """A closed book standing up. value = a short word on the cover."""
     rr(c, x - w * 0.42, y - h * 0.48, w * 0.88, h * 0.96, 8); fill(c, hx("F4EEDD"), a); rr(c, x - w * 0.5, y - h * 0.5, w * 0.92, h, 10); fill(c, col or hx("B3423F"), a)
@@ -572,7 +593,7 @@ def p_cat(c, x, y, w, h, a, t, v, col, e):
     oval(c, x, y - h * 0.12, 6, 4); c.set_source_rgba(*hx("E0607E"), a); c.fill()
 
 
-PROPS = {"party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
+PROPS = {"coin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
          "clock": (200, 200, p_clock), "sundial": (200, 240, p_sundial), "cat": (190, 200, p_cat), "birthday": (240, 220, p_birthday), "stool": (320, 190, p_stool), "shade": (40, 40, p_shade), "bubble": (600, 160, p_bubble), "bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
