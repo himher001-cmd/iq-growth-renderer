@@ -44,6 +44,10 @@
     {
      "sound": "sting",
      "at": 1.9
+    },
+    {
+     "world": "train-outside",
+     "at": 2.4
     }
    ]
   },
@@ -162,9 +166,9 @@
      "put": "sack",
      "type": "sack",
      "value": "shut",
-     "x": 895,
-     "slot": 1165,
-     "size": 0.78,
+     "x": 948,
+     "slot": 1122,
+     "size": 0.54,
      "at": 0.15
     }
    ]
@@ -437,8 +441,8 @@
      "type": "jewelbox",
      "value": "shut",
      "x": 655,
-     "slot": 1142,
-     "size": 0.62,
+     "slot": 1106,
+     "size": 0.6,
      "at": 0.3
     }
    ]
@@ -1533,16 +1537,16 @@
     {
      "put": "helm",
      "type": "helmet",
-     "x": 745,
-     "slot": 1120,
+     "x": 722,
+     "slot": 1128,
      "at": 0.9
     },
     {
      "put": "nk",
      "type": "bluestar",
-     "x": 655,
-     "slot": 1168,
-     "size": 0.42,
+     "x": 645,
+     "slot": 1120,
+     "size": 0.4,
      "at": 1.5
     },
     {

@@ -716,7 +716,8 @@ class Scene:
         cur = [q for q in self.worlds if t >= q[0]]
         if not cur: return False
         p = ease((t - cur[-1][0]) / 0.6)
-        if p < 1 and len(cur) > 1: worlds.WORLDS[cur[-2][1]](c, t)
+        if p < 1 and len(cur) > 1: worlds.START = cur[-2][0]; worlds.WORLDS[cur[-2][1]](c, t)
+        worlds.START = cur[-1][0]
         if p < 1: c.push_group(); worlds.WORLDS[cur[-1][1]](c, t); c.pop_group_to_source(); c.paint_with_alpha(p)
         else: worlds.WORLDS[cur[-1][1]](c, t)
         c.new_path()

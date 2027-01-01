@@ -43,12 +43,12 @@ def away(*ids, at=0.0): return [{"hide": i, "at": at} for i in ("panel", *ids)]
 
 
 # ---- cold open ----
-N("A priceless necklace just vanished from a locked box.", *show("bb", "jewelbox", "shut", 3.0, -0.8), {"set": "bb", "value": "empty", "at": 1.9}, {"sound": "sting", "at": 1.9}, pause=0.5)
+N("A priceless necklace just vanished from a locked box.", *show("bb", "jewelbox", "shut", 3.0, -0.8), {"set": "bb", "value": "empty", "at": 1.9}, {"sound": "sting", "at": 1.9}, {"world": "train-outside", "at": 2.4}, pause=0.5)
 N("Nobody got on this train. And nobody got off.", *away("bb"), pause=0.45)
 N("So the thief is still on board.", {"sound": "boom", "at": 1.0}, pause=0.8, mood="tense")
 N("One hour earlier.", {"sticker": "t1", "value": "THE NIGHT TRAIN", "x": 540, "slot": 330, "size": "l", "color": "yellow", "at": 0}, {"sticker": "t2", "value": "PART 1", "x": 540, "slot": 440, "size": "m", "at": 0.3}, pause=1.1)
 # ---- the box ----
-N("Detective Ivy was on her way home.", {"hide": "t1", "at": 0}, {"hide": "t2", "at": 0}, {"world": "night-train", "at": 0}, sit("ivy", 0.1), sit("rosa", 0.1), sit("tom", 0.1), sit("gus", 0.1), {"put": "sack", "type": "sack", "value": "shut", "x": 895, "slot": 1165, "size": 0.78, "at": 0.15})
+N("Detective Ivy was on her way home.", {"hide": "t1", "at": 0}, {"hide": "t2", "at": 0}, {"world": "night-train", "at": 0}, sit("ivy", 0.1), sit("rosa", 0.1), sit("tom", 0.1), sit("gus", 0.1), {"put": "sack", "type": "sack", "value": "shut", "x": 948, "slot": 1122, "size": 0.54, "at": 0.15})
 N("Next to her sat Rosa, who worked for a museum.", on="rosa")
 S("rosa", "Would you like to see something special?")
 N("It was called the Blue Star.", *show("bb", "jewelbox", "full", 3.2, 0.0), {"sound": "ding", "at": 0.4}, pause=0.6)
@@ -56,7 +56,7 @@ S("rosa", "They say it's the finest blue diamond in the world.", *away("bb"))
 S("ivy", "It's beautiful. Is it safe in there?")
 S("rosa", "Very. I wrapped it so tight in wool, it can't move at all.")
 N("She locked the box. There is only one key, and it went into her pocket.", *show("bb", "jewelbox", "full", 3.2, 0.0), {"set": "bb", "value": "shut", "at": 0.45}, {"sound": "thud", "at": 0.7}, pause=0.4)
-N("Then she gave the box to Tom, the guard.", *away("bb"), {"put": "box", "type": "jewelbox", "value": "shut", "x": 655, "slot": 1142, "size": 0.62, "at": 0.3}, on="tom")
+N("Then she gave the box to Tom, the guard.", *away("bb"), {"put": "box", "type": "jewelbox", "value": "shut", "x": 655, "slot": 1106, "size": 0.6, "at": 0.3}, on="tom")
 S("tom", "Both doors are locked, madam. Nobody gets in or out.")
 N("In the corner sat Gus, a farmer. He was hugging a very big bag.", on="gus")
 S("ivy", "That looks heavy. Can I help you with it?")
@@ -96,7 +96,7 @@ N("If it can't move, it can't rattle.", {"put": "bubble", "type": "bubble", "val
 N("Tom made that up, because he knew the box was already empty.", on="tom")
 S("ivy", "You borrowed the key while Rosa was asleep.", {"undim": "gus", "at": 0}, {"undim": "sack", "at": 0})
 S("tom", "I did. But I'm not a thief! I was trying to save it!", face="worried")
-N("He took off his helmet. And there it was.", sit("tom", 0.9, look="guard-bare"), {"put": "helm", "type": "helmet", "x": 745, "slot": 1120, "at": 0.9}, {"put": "nk", "type": "bluestar", "x": 655, "slot": 1168, "size": 0.42, "at": 1.5}, {"hide": "box", "at": 0.9}, {"sound": "ding", "at": 1.6}, on="tom", pause=0.7)
+N("He took off his helmet. And there it was.", sit("tom", 0.9, look="guard-bare"), {"put": "helm", "type": "helmet", "x": 722, "slot": 1128, "at": 0.9}, {"put": "nk", "type": "bluestar", "x": 645, "slot": 1120, "size": 0.4, "at": 1.5}, {"hide": "box", "at": 0.9}, {"sound": "ding", "at": 1.6}, on="tom", pause=0.7)
 S("ivy", "Save it? From who?", bubble="Save it? From who?")
 S("tom", "I don't know! This letter came this morning.", {"hide": "nk", "at": 0}, {"hide": "helm", "at": 0})
 N("Someone will take the Blue Star tonight. Hide it.", *show("lt", "letter", "Someone will take\nthe Blue Star tonight.\nHide it.", 1.0, 0.0), caption=False, pause=0.9, mood="tense")
