@@ -982,20 +982,50 @@ def draw_follow(c, a, line=None, bold=False):
     else: text(c, line or "follow for more puzzles", W / 2, 1090, 46, COLORS["yellow"], a, italic=True)
 
 
+def drama_score(scene, out, sr):
+    """Quiet mystery music for longer stories: slow minor chords, a sparse music box, train wheels, and a heartbeat on lines marked "mood": "tense"."""
+    n = len(out); tt = np.arange(n) / sr; rng = np.random.default_rng(3); bar = 4.8
+    chords = [(110, 164.81, 220, 261.63), (87.31, 174.61, 220, 261.63), (73.42, 146.83, 220, 293.66), (82.41, 164.81, 207.65, 246.94)]
+    music = np.zeros(n, np.float32)
+    for b in range(int(scene.end / bar) + 1):
+        s = int(b * bar * sr); m = min(int((bar + 1.2) * sr), n - s)
+        if m <= 0: break
+        kk = np.arange(m) / sr; env = np.minimum(1, kk / 1.3) * np.clip((bar + 1.2 - kk) / 1.2, 0, 1); ch = chords[b % 4]
+        for ff in ch: music[s:s + m] += ((np.sin(2 * np.pi * ff * kk) + 0.5 * np.sin(2 * np.pi * ff * 1.004 * kk) + 0.2 * np.sin(4 * np.pi * ff * kk)) * env * 0.011).astype(np.float32)
+        for q in range(4):   # music box
+            if rng.random() < 0.62:
+                ss = s + int((q * bar / 4 + 0.02) * sr); k2 = np.arange(int(1.6 * sr)) / sr; ff = ch[int(rng.integers(1, 4))] * 4
+                seg = ((np.sin(2 * np.pi * ff * k2) + 0.3 * np.sin(2 * np.pi * ff * 2.76 * k2)) * np.exp(-k2 * 4.2) * 0.016).astype(np.float32); music[ss:ss + len(seg)] += seg[: max(0, n - ss)]
+    out += music * np.minimum(1, tt / 1.0) * np.clip((scene.end - tt) / 2.0, 0, 1)
+    noise = np.convolve(rng.standard_normal(n).astype(np.float32), np.ones(220) / 220, "same"); out += noise * 0.05 * np.clip((scene.end - tt) / 2.0, 0, 1)
+    for b in range(int(scene.end / 1.5)):   # wheels on the rails
+        for d in (0, 0.17):
+            s = int((b * 1.5 + d) * sr); kk = np.arange(int(0.09 * sr)) / sr; seg = (np.sin(2 * np.pi * 150 * kk) * np.exp(-kk * 55) * 0.045).astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
+    for i, b in enumerate(scene.plan["beats"]):
+        if b.get("mood") != "tense": continue
+        t0, t1 = scene.L[i], scene.L[i] + scene.durs[i] + float(b.get("pause", 0.6)); u = math.ceil(t0 / 0.95) * 0.95
+        while u < t1:
+            for d, g in ((0, 0.2), (0.2, 0.13)):
+                s = int((u + d) * sr); kk = np.arange(int(0.22 * sr)) / sr; seg = (np.sin(2 * np.pi * 58 * kk) * np.exp(-kk * 17) * g).astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
+            u += 0.95
+
+
 def make_audio(scene, wavs, out_wav, sr=44100):
     n = int(scene.end * sr) + sr; out = np.zeros(n, np.float32)
     for i, w in enumerate(wavs):
         a, r = sf.read(w, dtype="float32")
         if a.ndim > 1: a = a.mean(axis=1)
         s = int(scene.L[i] * sr); out[s:s + len(a)] += a[: max(0, n - s)] * 0.95
-    tt = np.arange(n) / sr; pad = np.zeros(n, np.float32)
-    for f in (110.0, 164.81, 220.0, 277.18):
-        pad += np.sin(2 * np.pi * f * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * tt + f))
-    out += pad * 0.012 * np.minimum(1, tt / 2) * np.minimum(1, (scene.end - tt).clip(0) / 2)
-    if scene.bold:  # a soft pulse keeps the Challenge videos moving
-        for b in range(int(scene.end / 0.56)):
-            s = int(b * 0.56 * sr); kk = np.arange(int(0.2 * sr)) / sr
-            seg = (np.sin(2 * np.pi * (95 * kk - 150 * kk ** 2)) * np.exp(-kk * 20) * 0.075).astype(np.float32); out[s:s + len(seg)] += seg[: n - s]
+    if scene.plan.get("score") == "drama": drama_score(scene, out, sr)
+    else:
+        tt = np.arange(n) / sr; pad = np.zeros(n, np.float32)
+        for f in (110.0, 164.81, 220.0, 277.18):
+            pad += np.sin(2 * np.pi * f * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.07 * tt + f))
+        out += pad * 0.012 * np.minimum(1, tt / 2) * np.minimum(1, (scene.end - tt).clip(0) / 2)
+        if scene.bold:  # a soft pulse keeps the Challenge videos moving
+            for b in range(int(scene.end / 0.56)):
+                s = int(b * 0.56 * sr); kk = np.arange(int(0.2 * sr)) / sr
+                seg = (np.sin(2 * np.pi * (95 * kk - 150 * kk ** 2)) * np.exp(-kk * 20) * 0.075).astype(np.float32); out[s:s + len(seg)] += seg[: n - s]
     for kind, at, f in scene.sounds:
         s = int(at * sr)
         if s >= n or s < 0: continue   # things already on screen at the start make no sound
@@ -1007,6 +1037,14 @@ def make_audio(scene, wavs, out_wav, sr=44100):
             elif kind == "fall": seg = np.sin(2 * np.pi * (900 * kk - 1100 * kk ** 2)) * np.sin(np.pi * kk / d) * 0.05
             elif kind == "pop": seg = np.sin(2 * np.pi * (420 * kk + 2600 * kk ** 2)) * np.exp(-kk * 30) * 0.14
             else: seg = np.sin(2 * np.pi * f * kk) * np.exp(-kk * (90 if kind == "tick" else 24)) * (0.05 if kind == "tick" else 0.17)
+            seg = seg.astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
+        elif kind in ("meow", "sting", "boom"):
+            d = {"meow": .55, "sting": 2.2, "boom": 1.1}[kind]; kk = np.arange(int(d * sr)) / sr
+            if kind == "meow":
+                fr = 620 + 330 * np.sin(np.pi * np.minimum(1, kk / 0.5)) - 120 * kk; ph = 2 * np.pi * np.cumsum(fr) / sr
+                seg = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * np.sin(np.pi * kk / d) ** 0.7 * 0.1
+            elif kind == "sting": seg = sum(np.sin(2 * np.pi * ff * kk + 0.6 * np.sin(2 * np.pi * 5 * kk)) for ff in (220, 261.63, 311.13, 440)) * np.exp(-kk * 1.9) * np.minimum(1, kk / 0.02) * 0.045
+            else: seg = np.sin(2 * np.pi * (70 * kk - 14 * kk ** 2)) * np.exp(-kk * 4) * 0.34
             seg = seg.astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
         elif kind == "whoosh":
             m = int(0.6 * sr); rng = np.random.default_rng(s)

@@ -22,7 +22,7 @@ LOOKS = {"explorer": ("brown", "2A1B18", "C97B3A", "cap"), "farmer": ("tan", "5A
          "grandpa": ("light", "D9D9DE", "6C7FB5", None), "girl": ("dark", "1D1512", "E0719A", "bun"),
          "boy": ("tan", "3A2418", "3FA7A0", None), "woman": ("brown", "2A1812", "8C6BC4", "long"),
          "man": ("light", "7A4A26", "4C86D6", None),
-         "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
+         "guard-bare": ("light", "3A2A20", "B3423F", None), "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
 
 
 def fill(c, col, a, line=4.5):
@@ -256,7 +256,60 @@ def w_table(c, t, blind=False):
         oval(c, 540 + d * 366, 958, 46, 40, d * 0.3); fill(c, sk, 1)
 
 
-WORLDS = {"dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
+SEATS = (150, 415, 655, 895)   # where people sit in the night train
+
+
+def snow(c, t, x0, y0, x1, y1, n, speed=90, drift=-260, size=5):
+    w, h = x1 - x0, y1 - y0; rnd = random.Random(21)
+    for _ in range(n):
+        z, px, py, sw = rnd.uniform(0.45, 1.25), rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(0, 6)
+        x = x0 + (px + drift * z * t + 14 * math.sin(t * 1.4 + sw)) % w; y = y0 + (py + speed * (0.6 + 0.5 * z) * t) % h
+        oval(c, x, y, size * z, size * z); c.set_source_rgba(1, 1, 1, 0.4 + 0.35 * z); c.fill()
+
+
+def w_nighttrain(c, t, tunnel=False):
+    """A cosy carriage at night with four seats. Snow outside, or a black tunnel."""
+    sky(c, (0, "24343B"), (1, "35505A")); c.rectangle(0, 760, W, 400); c.set_source_rgb(*hx("5B3A2E")); c.fill(); c.rectangle(0, 752, W, 16); c.set_source_rgb(*hx("C9962F")); c.fill()
+    for x in range(0, W, 180): rr(c, x + 20, 800, 140, 320, 10); c.set_source_rgba(0, 0, 0, 0.16); c.fill()
+    for x0 in (60, 400, 740):
+        rr(c, x0, 420, 280, 290, 26); fill(c, hx("C9A06A"), 1); c.save(); rr(c, x0 + 20, 440, 240, 250, 16); c.clip()
+        if tunnel:
+            c.set_source_rgb(0.02, 0.025, 0.05); c.paint(); x = (x0 * 1.3 - t * 1100) % 1500 - 200; rr(c, x, 540, 110, 12, 6); c.set_source_rgba(1, 0.8, 0.45, 0.8); c.fill()
+        else:
+            sky(c, (0, "0A1230"), (0.3, "1D2F66"), (0.4, "35508F")); c.new_path(); c.move_to(0, H)
+            for x in range(0, W + 20, 20): c.line_to(x, 640 + 22 * math.sin((x + t * 90) / 120))
+            c.line_to(W, H); c.close_path(); c.set_source_rgb(*hx("C9D6F0")); c.fill()
+            for k in range(5): pine(c, (k * 270 - t * 200) % 1350 - 120, 690, 130, "14234A")
+            snow(c, t, x0, 430, x0 + 280, 700, 26)
+        c.restore()
+        for d in (0, 1):   # curtains
+            xx = x0 + 8 if d == 0 else x0 + 222; rr(c, xx, 412, 50, 306, 14); fill(c, hx("9C3B46"), 1, 3)
+    for x in (370, 710): glow(c, x, 470, 190, "FFD58A", 0.5); rr(c, x - 15, 450, 30, 44, 10); fill(c, hx("FFE7B0"), 1, 4); rr(c, x - 6, 494, 12, 26, 4); fill(c, hx("C9962F"), 1, 3)
+    c.rectangle(0, 330, W, 14); c.set_source_rgb(*hx("C9962F")); c.fill()
+    boards(c, 1150, "3A2530", "8A5534")
+    for x in SEATS:
+        rr(c, x - 112, 868, 224, 300, 38); fill(c, hx("8E2F3C"), 1, 5); rr(c, x - 88, 892, 176, 170, 26); c.set_source_rgba(1, 1, 1, 0.07); c.fill()
+        rr(c, x - 118, 1122, 236, 62, 22); fill(c, hx("A83A48"), 1, 5)
+        for d in (-1, 1): rr(c, x + d * 88 - 9, 1184, 18, 46, 5); fill(c, hx("2A1A1E"), 1, 3)
+
+
+def w_trainoutside(c, t):
+    """The night train crossing a snowy valley, seen from outside."""
+    sky(c, (0, "060A1E"), (0.4, "162654"), (0.62, "33508F"), (1, "33508F")); stars(c, t); glow(c, 800, 690, 300, "DDE6FF", 0.35); oval(c, 800, 690, 64, 64); c.set_source_rgb(*hx("F1F4FF")); c.fill()
+    hills(c, 980, 90, "24376E", 4); hills(c, 1090, 50, "1A2A58", 5)
+    for x, s in ((60, 230), (200, 160), (930, 190), (1030, 250)): pine(c, x, 1120, s, "0F1B40")
+    c.rectangle(0, 1130, W, 20); c.set_source_rgb(*hx("2B2438")); c.fill()
+    for k in range(13): x = (k * 100 - t * 0) ; c.rectangle(x, 1150, 26, 190); c.set_source_rgb(*hx("231D30")); c.fill()
+    off = 8 * math.sin(t * 5) * 0.2; x0 = -260 + 46 * t % 30
+    for k in range(3):
+        x = x0 + k * 430; rr(c, x, 965 + off, 412, 138, 22); fill(c, hx("8E2F3C"), 1, 5); c.rectangle(x + 8, 1058 + off, 396, 12); c.set_source_rgb(*hx("E8B23A")); c.fill()
+        for j in range(4): rr(c, x + 30 + j * 92, 990 + off, 66, 52, 8); fill(c, hx("FFDF8E"), 1, 4); glow(c, x + 63 + j * 92, 1016 + off, 90, "FFD27A", 0.25)
+        for j in (70, 130, 290, 350): oval(c, x + j, 1112, 23, 23); fill(c, hx("3A3F57"), 1, 4); an = t * 9; c.new_path(); c.move_to(x + j - 15 * math.cos(an), 1112 - 15 * math.sin(an)); c.line_to(x + j + 15 * math.cos(an), 1112 + 15 * math.sin(an)); c.set_source_rgb(*hx("B9C2D3")); c.set_line_width(5); c.stroke()
+    c.rectangle(0, 1340, W, H); c.set_source_rgb(*hx("DCE6F8")); c.fill(); hills(c, 1330, 26, "DCE6F8", 9); hills(c, 1440, 20, "BFCDE8", 10)
+    snow(c, t, 0, 0, W, 1500, 110, 190, -380, 6)
+
+
+WORLDS = {"night-train": w_nighttrain, "night-tunnel": lambda c, t: w_nighttrain(c, t, True), "train-outside": w_trainoutside, "dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
           "table": w_table, "table-blindfold": lambda c, t: w_table(c, t, True)}
 
 
@@ -267,6 +320,7 @@ def p_actor(c, x, y, w, h, a, t, v, col, e):
     c.save(); c.translate(x, y - bob * s); c.scale(s, s)
     for d in (-1, 1):
         sw = 15 * math.sin(t * 9) * d * walking; rr(c, d * 24 - 14 + sw, 82, 28, 64, 12); fill(c, hx("2D3350"), a); oval(c, d * 24 + 4 + sw, 146, 21, 11); fill(c, hx("191C30"), a)
+    if getattr(e, "tagtext", None) == "sit": c.translate(0, 26)
     c.new_path(); c.move_to(-52, 104); c.curve_to(-58, 10, -40, -22, 0, -22); c.curve_to(40, -22, 58, 10, 52, 104); c.close_path(); fill(c, shirt, a)
     for d in (-1, 1):
         c.new_path(); c.move_to(d * 42, 6); c.curve_to(d * 66, 30, d * 64, 54, d * 54, 70); c.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -593,7 +647,83 @@ def p_cat(c, x, y, w, h, a, t, v, col, e):
     oval(c, x, y - h * 0.12, 6, 4); c.set_source_rgba(*hx("E0607E"), a); c.fill()
 
 
-PROPS = {"oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
+def p_panel(c, x, y, w, h, a, t, v, col, e):
+    """A dark close-up backdrop over everything, so one thing can fill the screen."""
+    c.rectangle(-300, -300, W + 600, H + 600); c.set_source_rgba(*hx("10162C"), a); c.fill()
+    g = cairo.RadialGradient(W / 2, 860, 60, W / 2, 860, 760); g.add_color_stop_rgba(0, *hx("4A5A93"), a * 0.85); g.add_color_stop_rgba(1, *hx("10162C"), 0); c.set_source(g); c.rectangle(-300, -300, W + 600, H + 600); c.fill()
+
+
+def star_gem(c, x, y, r, a, t, fog=0.0):
+    """The Blue Star: a big cut stone. fog 0 to 1 = breath on the glass."""
+    pts = [(-0.62, -0.62), (0.62, -0.62), (1, -0.18), (0, 1), (-1, -0.18)]; P = [(x + r * px, y + r * py) for px, py in pts]; poly(c, P); fill(c, hx("2F7BE0"), a, max(3, r * 0.05))
+    for tri, cc in ((((-0.62, -0.62), (-0.3, -0.18), (-1, -0.18)), "6FB2FF"), (((-0.62, -0.62), (0, -0.62), (-0.3, -0.18)), "A9D3FF"), (((0, -0.62), (0.3, -0.18), (-0.3, -0.18)), "7CBBFF"), (((0, -0.62), (0.62, -0.62), (0.3, -0.18)), "C7E4FF"), (((0.62, -0.62), (1, -0.18), (0.3, -0.18)), "4E97F2"), (((-1, -0.18), (-0.3, -0.18), (0, 1)), "3A86E8"), (((-0.3, -0.18), (0.3, -0.18), (0, 1)), "5FA6F8"), (((0.3, -0.18), (1, -0.18), (0, 1)), "2566C4")):
+        poly(c, [(x + r * px, y + r * py) for px, py in tri]); c.set_source_rgba(*hx(cc), a); c.fill_preserve(); c.set_source_rgba(1, 1, 1, 0.25 * a); c.set_line_width(max(1.5, r * 0.012)); c.stroke()
+    if fog > 0.01:
+        c.save(); poly(c, P); c.clip(); g = cairo.RadialGradient(x, y - r * 0.05, r * 0.1, x, y - r * 0.05, r * 1.15); g.add_color_stop_rgba(0, 0.93, 0.96, 1, 0.95 * fog * a); g.add_color_stop_rgba(1, 0.88, 0.92, 1, 0.66 * fog * a); c.set_source(g); c.paint(); c.restore()
+    k = (1 - fog) * max(0, math.sin(t * 2.6)) ** 5
+    for d in range(4): an = d * math.pi / 2; c.new_path(); c.move_to(x + r * 0.5, y - r * 0.45); c.line_to(x + r * (0.5 + 0.4 * k * math.cos(an)), y + r * (-0.45 + 0.4 * k * math.sin(an))); c.set_source_rgba(1, 1, 1, a); c.set_line_width(max(3, r * 0.04)); c.stroke()
+
+
+def p_gem(c, x, y, w, h, a, t, v, col, e):
+    """The stone filling the screen. value 0 = clear, 1 = foggy."""
+    try: f = float(v or 0)
+    except (TypeError, ValueError): f = 0.0
+    star_gem(c, x, y, w * 0.48, a, t, f)
+
+
+def p_bluestar(c, x, y, w, h, a, t, v, col, e):
+    """The Blue Star on its gold chain."""
+    c.new_path(); c.move_to(x - w * 0.42, y - h * 0.48); c.curve_to(x - w * 0.36, y + h * 0.04, x - w * 0.1, y + h * 0.1, x, y + h * 0.1); c.curve_to(x + w * 0.1, y + h * 0.1, x + w * 0.36, y + h * 0.04, x + w * 0.42, y - h * 0.48)
+    c.set_source_rgba(*INK, a); c.set_line_width(w * 0.055); c.stroke_preserve(); c.set_source_rgba(*hx("F2C94C"), a); c.set_line_width(w * 0.03); c.stroke(); star_gem(c, x, y + h * 0.26, w * 0.17, a, t)
+
+
+def p_jewelbox(c, x, y, w, h, a, t, v, col, e):
+    """A wooden jewel box. value: shut, full (open, necklace in white wool), empty (open, wool only)."""
+    wood, gold = hx("7A4526"), hx("F2C94C"); op = v in ("full", "empty")
+    if op:
+        rr(c, x - w * 0.5, y - h * 0.5, w, h * 0.5, w * 0.05); fill(c, mix(wood, INK, 0.2), a, w * 0.014); rr(c, x - w * 0.44, y - h * 0.44, w * 0.88, h * 0.4, w * 0.04); fill(c, hx("4A2340"), a, 0)
+        for k in range(9): oval(c, x + (k - 4) * w * 0.1, y + h * 0.03 - (k % 2) * h * 0.045, w * 0.085, h * 0.1); c.set_source_rgba(*hx("F3F0E8" if k % 2 else "E3DED2"), a); c.fill()
+        if v == "full":
+            c.new_path(); c.arc(x, y - h * 0.17, w * 0.15, 0.1, math.pi - 0.1); c.set_source_rgba(*INK, a); c.set_line_width(w * 0.034); c.stroke_preserve(); c.set_source_rgba(*gold, a); c.set_line_width(w * 0.02); c.stroke(); star_gem(c, x, y + h * 0.0, w * 0.095, a, t)
+            for k in (-1, 1): oval(c, x + k * w * 0.17, y + h * 0.04, w * 0.08, h * 0.08); c.set_source_rgba(*hx("F8F6F0"), a); c.fill()
+    else: rr(c, x - w * 0.5, y - h * 0.2, w, h * 0.34, w * 0.1); fill(c, mix(wood, (1, 1, 1), 0.08), a, w * 0.014)
+    rr(c, x - w * 0.5, y + h * 0.06, w, h * 0.44, w * 0.04); fill(c, wood, a, w * 0.014)
+    for d in (-1, 1): rr(c, x + d * w * 0.4 - w * 0.03, y + h * 0.06, w * 0.06, h * 0.44, 3); c.set_source_rgba(*gold, a); c.fill()
+    rr(c, x - w * 0.07, y + h * 0.1, w * 0.14, h * 0.2, w * 0.02); fill(c, gold, a, w * 0.01); oval(c, x, y + h * 0.17, w * 0.018, w * 0.018); c.set_source_rgba(*INK, a); c.fill(); c.rectangle(x - w * 0.007, y + h * 0.17, w * 0.014, h * 0.08); c.fill()
+
+
+def p_letter(c, x, y, w, h, a, t, v, col, e):
+    """Handwriting on old paper. value = lines, a new line with \\n."""
+    c.save(); c.translate(x, y); c.rotate(-0.025); rr(c, -w / 2 + 10, -h / 2 + 14, w, h, 8); c.set_source_rgba(0, 0, 0, 0.35 * a); c.fill(); rr(c, -w / 2, -h / 2, w, h, 8); fill(c, col or hx("F6EBCF"), a, 5)
+    lines = str(v or "").split("\n"); size = min(74, h * 0.72 / len(lines)); c.select_font_face("Latin Modern Roman", cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_NORMAL)
+    while True:
+        c.set_font_size(size); tw = max(c.text_extents(q)[2] for q in lines)
+        if tw <= w * 0.86 or size < 20: break
+        size -= 2
+    lh = size * 1.32; y0 = -lh * (len(lines) - 1) / 2 + size * 0.3
+    for k, q in enumerate(lines): c.new_path(); c.move_to(-tw / 2, y0 + k * lh); c.text_path(q); c.set_source_rgba(*hx("27408B"), a); c.fill_preserve(); c.set_line_width(size * 0.028); c.stroke()
+    c.restore()
+
+
+def p_sack(c, x, y, w, h, a, t, v, col, e):
+    """A farmer's big bag. value: shut, wiggle, or cat (Biscuit looks out)."""
+    b = hx("B58A55"); sh = 5 * math.sin(t * 22) if v == "wiggle" else 0; x += sh
+    if v == "cat": p_cat(c, x, y - h * 0.34, w * 0.72, h * 0.8, a, t, None, None, e)
+    c.new_path(); c.move_to(x - w * 0.34, y - h * 0.22); c.curve_to(x - w * 0.6, y + h * 0.1, x - w * 0.52, y + h * 0.5, x - w * 0.36, y + h * 0.5); c.line_to(x + w * 0.36, y + h * 0.5); c.curve_to(x + w * 0.52, y + h * 0.5, x + w * 0.6, y + h * 0.1, x + w * 0.34, y - h * 0.22); c.close_path(); fill(c, b, a)
+    if v != "cat": poly(c, [(x - w * 0.34, y - h * 0.5), (x + w * 0.34, y - h * 0.5), (x + w * 0.2, y - h * 0.24), (x - w * 0.2, y - h * 0.24)]); fill(c, b, a)
+    rr(c, x - w * (0.36 if v == "cat" else 0.24), y - h * 0.28, w * (0.72 if v == "cat" else 0.48), h * 0.09, 8); fill(c, hx("8A5534"), a); rr(c, x - w * 0.16, y + h * 0.06, w * 0.34, h * 0.24, 5); fill(c, hx("C8705A"), a, 3)
+
+
+def p_eyes(c, x, y, w, h, a, t, v, col, e):
+    """Two small glowing eyes in the dark."""
+    for d in (-1, 1): oval(c, x + d * w * 0.24, y, w * 0.13, h * 0.3); c.set_source_rgba(*hx("C8F26B"), a); c.fill(); oval(c, x + d * w * 0.24, y, w * 0.04, h * 0.24); c.set_source_rgba(*INK, a); c.fill()
+
+
+def p_helmet(c, x, y, w, h, a, t, v, col, e):
+    c.new_path(); c.arc(x, y + h * 0.3, w * 0.48, math.pi, TAU); c.close_path(); fill(c, hx("B9C2D3"), a); poly(c, [(x - w * 0.07, y - h * 0.3), (x + w * 0.07, y - h * 0.3), (x + w * 0.04, y - h * 0.62), (x - w * 0.04, y - h * 0.62)]); fill(c, hx("D9534F"), a)
+
+
+PROPS = {"panel": (40, 40, p_panel), "gem": (600, 600, p_gem), "bluestar": (300, 300, p_bluestar), "jewelbox": (200, 170, p_jewelbox), "letter": (860, 520, p_letter), "sack": (190, 210, p_sack), "eyes": (70, 40, p_eyes), "helmet": (116, 74, p_helmet), "oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
          "clock": (200, 200, p_clock), "sundial": (200, 240, p_sundial), "cat": (190, 200, p_cat), "birthday": (240, 220, p_birthday), "stool": (320, 190, p_stool), "shade": (40, 40, p_shade), "bubble": (600, 160, p_bubble), "bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
