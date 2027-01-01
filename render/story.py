@@ -57,6 +57,7 @@ def expand(job):
         first = -0.8 if i == 0 else 0.0
         if talking and not finale: do.append({"set": talking, "value": None, "at": 0}); talking = None
         if lamp: do.append({"hide": "dark", "at": 0}); lamp = False
+        if b.get("world"): do.append({"world": b["world"], "at": 0.2})   # the train goes into a tunnel, night falls
         st = b.get("stage")
         if st:   # Ivy next to the thing that will go missing
             do.append(person(who["ivy"], 250, first)); here.add("ivy"); staged = True
