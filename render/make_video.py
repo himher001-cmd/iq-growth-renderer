@@ -208,7 +208,7 @@ def final_check(job, work):
 
 MYSTERY = (". This one is a short detective story with speech bubbles. Viewers are MEANT to hear or see the clue before the countdown, so a suspect saying or showing it "
            "is right and is not giving the answer away. Fail it if the narrator names the culprit or points at the clue before the countdown, if the clue is never clearly heard or seen "
-           "before the countdown, if the explanation does not prove the named person wrong, or if another suspect's line is just as impossible. Lines in a bubble have no caption, which is normal. "
+           "before the countdown, if the explanation does not prove the named person wrong, or if another suspect's line is just as impossible. One innocent person is MEANT to look guilty before the countdown, which is fine. Lines in a bubble have no caption, which is normal. "
            "Close-ups may cut people at the sides of the screen, and the same people standing together at the end is the happy ending")
 
 

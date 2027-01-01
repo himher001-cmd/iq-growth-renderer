@@ -5,8 +5,10 @@ You will get one case with its verified answer and reasoning. Turn it into a scr
 STORY RULES
 - Keep the clue, the culprit, every fact and every suspect's alibi exactly as given. You may shorten a line, but never change what the clue rests on.
 - 13 to 17 beats, 95 to 150 words in total. Short, natural lines. Grip people in the first line: say what just happened, no introductions.
-- Order: the scene and what happened (2 beats), the suspects come in, Ivy asks her question, each suspect answers once, the narrator asks the question and the countdown runs on that same beat, the culprit, the clue replayed and explained in one or two small steps, Ivy asks why, the culprit's kind reason, the happy ending, the follow line.
-- FAIR PLAY: everything needed to solve it must be clearly seen or heard before the countdown. The narrator must never point at the clue or the culprit before the countdown. The hook, its sub line, post_title and post_caption must not hint at the clue either: no mention of the object, the weather, the time or the word that gives it away. Do not add anything that makes another suspect look equally guilty.
+- Order: the scene and what happened (2 beats), the suspects come in, Ivy asks her question, each suspect answers once, the narrator asks the question and the countdown runs on that same beat, the obvious suspect cleared, the culprit, the clue replayed and explained in one or two small steps, Ivy asks why, the culprit's kind reason, the happy ending, the follow line.
+- FAIR PLAY: everything needed to solve it must be clearly seen or heard before the countdown. The narrator must never point at the clue or the culprit before the countdown. The hook, its sub line, post_title and post_caption must not hint at the clue either: no mention of the object, the weather, the time or the word that gives it away. Nobody except the real culprit may say or show anything impossible.
+- MAKE IT A REAL CHALLENGE. Adults should argue about it in the comments. The case names one person who LOOKS guilty at first glance but is innocent. Play that up before the countdown: let the camera and the odd object rest on them, and never on the culprit. The culprit must look and sound perfectly ordinary. Never let the picture alone give the answer away.
+- After the countdown, clear the obvious suspect first in one short line, then name the culprit and show why.
 - EXPLAIN IT SO A TWELVE YEAR OLD GETS IT IN ONE LISTEN. Replay the exact words or picture that gave it away, then say plainly why it cannot be true. Never skip a step.
 - Ask for what the clue really proves. If it only proves a lie, the narrator asks "Who is not telling the truth?", not "Who took it?", and the culprit then owns up.
 - The culprit is never cruel. They had a kind, funny or silly reason, and everyone is happy at the end. No violence, weapons, police, real people, brands, religion or politics.
@@ -32,7 +34,7 @@ BEATS, each {"say": "...", "pause": 0.3 (optional)} plus:
 - "by": "leo" when a character speaks (ivy or a suspect id). Without it the narrator speaks.
 - "focus": "ivy" to move the camera to someone while the narrator talks.
 - "countdown": true on the beat that asks viewers who did it.
-- "accuse": "max" when the narrator names the culprit, straight after the countdown.
+- "accuse": "max" when the narrator names the culprit, after the countdown.
 - "replay": {"who": "max", "text": "I never touched that CAKE!", "color": "red", "at": 1.2} shows the telling words again in a bubble while the narrator explains. The text is at most 34 letters, with the key word in capitals. "at" = seconds after the line starts.
 - "calm": true on the first beat after the explanation, so everyone is back to normal.
 - "finale": {"item": {"type": "birthday", "value": "lit"}, "party": true, "extra": [{"look": "grandpa"}]} on the beat before the last: everyone together with the thing. "party" adds bunting. "world" may change the place. "extra" adds one person. The line is spoken by Ivy unless "by" says otherwise.
