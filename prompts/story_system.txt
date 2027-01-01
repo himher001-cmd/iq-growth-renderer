@@ -5,9 +5,10 @@ You will get one case with its verified answer and reasoning. Turn it into a scr
 STORY RULES
 - Keep the clue, the culprit, every fact and every suspect's alibi exactly as given. You may shorten a line, but never change what the clue rests on.
 - 13 to 17 beats, 95 to 150 words in total. Short, natural lines. Grip people in the first line: say what just happened, no introductions.
-- Order: the scene and what happened (2 beats), the suspects come in, Ivy asks her question, each suspect answers once, the narrator asks who did it, countdown, the culprit, the clue replayed and explained in one or two small steps, Ivy asks why, the culprit's kind reason, the happy ending, the follow line.
+- Order: the scene and what happened (2 beats), the suspects come in, Ivy asks her question, each suspect answers once, the narrator asks the question and the countdown runs on that same beat, the culprit, the clue replayed and explained in one or two small steps, Ivy asks why, the culprit's kind reason, the happy ending, the follow line.
 - FAIR PLAY: everything needed to solve it must be clearly seen or heard before the countdown. The narrator must never point at the clue or the culprit before the countdown. Do not add anything that makes another suspect look equally guilty.
 - EXPLAIN IT SO A TWELVE YEAR OLD GETS IT IN ONE LISTEN. Replay the exact words or picture that gave it away, then say plainly why it cannot be true. Never skip a step.
+- Ask for what the clue really proves. If it only proves a lie, the narrator asks "Who is not telling the truth?", not "Who took it?", and the culprit then owns up.
 - The culprit is never cruel. They had a kind, funny or silly reason, and everyone is happy at the end. No violence, weapons, police, real people, brands, religion or politics.
 - Never mention tomorrow, yesterday or another video's answer. The last line asks whether they caught it and says to follow for Ivy's next case. Vary the wording.
 - Spoken lines by a character: at most 13 words and 70 letters, so they fit a speech bubble. Narrator lines: 4 to 14 words.
