@@ -1,0 +1,125 @@
+{
+ "kind": "puzzle",
+ "style": "bold",
+ "hook_beats": 2,
+ "follow_text": "New puzzles every day",
+ "id": "PZL-026S",
+ "title": "Detective Ivy and the missing cake",
+ "world": "kitchen",
+ "answer": "Max. Ivy only said something was missing, but Max said cake.",
+ "hook": {
+  "title": [
+   "WHO TOOK",
+   "THE CAKE?"
+  ],
+  "sub": "one of them slips up"
+ },
+ "cast": [
+  {
+   "id": "nina",
+   "look": "girl"
+  },
+  {
+   "id": "leo",
+   "look": "boy",
+   "color": "orange"
+  },
+  {
+   "id": "max",
+   "look": "man"
+  }
+ ],
+ "beats": [
+  {
+   "say": "The lights went out for just ten seconds.",
+   "stage": {
+    "item": {
+     "type": "birthday"
+    }
+   },
+   "blackout": true,
+   "pause": 0.35
+  },
+  {
+   "say": "When they came back, the cake was gone.",
+   "gone": true,
+   "pause": 0.35
+  },
+  {
+   "say": "Only Detective Ivy saw it happen. Three people were in the house.",
+   "enter": "all"
+  },
+  {
+   "say": "Something is missing from this kitchen. Where were you?",
+   "by": "ivy"
+  },
+  {
+   "say": "I was upstairs, fast asleep.",
+   "by": "nina"
+  },
+  {
+   "say": "I was in the garage, fixing my bike.",
+   "by": "leo"
+  },
+  {
+   "say": "I was reading in my room. I never touched that cake!",
+   "by": "max"
+  },
+  {
+   "say": "Ivy smiled. One of them just gave it away.",
+   "focus": "ivy"
+  },
+  {
+   "say": "Who was it, and how does she know?",
+   "countdown": true
+  },
+  {
+   "say": "It was Max.",
+   "accuse": "max"
+  },
+  {
+   "say": "Listen again. Ivy only said something was missing.",
+   "replay": {
+    "who": "ivy",
+    "text": "SOMETHING is missing..."
+   }
+  },
+  {
+   "say": "She never said it was a cake. But Max did.",
+   "replay": {
+    "who": "max",
+    "text": "I never touched that CAKE!",
+    "color": "red",
+    "at": 1.2
+   },
+   "pause": 0.45
+  },
+  {
+   "say": "Alright, Max. Where is it?",
+   "by": "ivy",
+   "calm": true
+  },
+  {
+   "say": "Okay, okay! I just needed a spot to light the candles.",
+   "by": "max"
+  },
+  {
+   "say": "Happy birthday, Grandpa!",
+   "finale": {
+    "world": "kitchen-party",
+    "item": {
+     "type": "birthday",
+     "value": "lit"
+    },
+    "extra": [
+     {
+      "look": "grandpa"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Case closed. Did you catch the slip? Follow for Ivy's next case."
+  }
+ ]
+}

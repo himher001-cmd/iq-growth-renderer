@@ -527,7 +527,8 @@ class Scene:
             kind = a.get("type", "blank"); sc = SCALE.get(a.get("size", "m"), 1.0) if isinstance(a.get("size", "m"), str) else float(a["size"])
             w, h = (d * sc for d in ITEM_SIZE.get(kind, (120, 120))); w = float(a.get("w", w)); x, y = self.place(a, 40)
             self.add(a["put"], El(kind, x=x, y=y, w=w, h=h, label=a.get("label"), sub=a.get("sub"), value=a.get("value"), reveal=a.get("hidden"),
-                                  color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge")), at)
+                                  color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge"), tail=a.get("tail")), at)
+            if kind == "shade": self.sounds += [("thud", at, 0), ("thud", at + 0.09, 0), ("whoosh", at, 0)]
         elif "go" in a:
             refs = a["go"] if isinstance(a["go"], list) else [a["go"]]
             for eid in [q for ref in refs for q in self.ids(ref)]:
@@ -848,7 +849,7 @@ class Scene:
         """One or two words at a time, big, in the middle of the lower half."""
         for i, b in enumerate(self.plan["beats"]):
             s, d = self.L[i], self.durs[i]
-            if not (s - 0.02 <= t <= s + d + 0.12): continue
+            if not (s - 0.02 <= t <= s + d + 0.12) or b.get("caption") is False: continue   # a speech bubble already shows these words
             words = b["say"].split(); chunks, k = [], 0
             while k < len(words):
                 w2 = " ".join(words[k:k + 2]); stop = words[k][-1] in ".,?!:"
@@ -858,7 +859,7 @@ class Scene:
             for x, ww in zip(chunks, wt):
                 e = u + d * ww / tot
                 if t < e or x is chunks[-1]:
-                    sticker(c, x.rstrip(".,:"), W / 2, 1400, 84, (1, 1, 1), 1.0, 0.86 + 0.14 * pop((t - u) / 0.14)); return
+                    sticker(c, x.rstrip(".,:"), W / 2, float(self.plan.get("caption_y", 1400)), 84, (1, 1, 1), 1.0, 0.86 + 0.14 * pop((t - u) / 0.14)); return
                 u = e
 
     def draw_stage(self, c, t, A):

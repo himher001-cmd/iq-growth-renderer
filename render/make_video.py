@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
 import quiz
-import puzzle
+import puzzle, story
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "models"))
@@ -33,14 +33,14 @@ class Problem(RuntimeError):
     """A reason worth showing the owner on Telegram."""
 
 
-def tts(text, out_wav, speed=None):
+def tts(text, out_wav, speed=None, voice=None):
     """Narration with Kokoro (free, runs locally)."""
     global _kokoro
     from kokoro_onnx import Kokoro
     import soundfile as sf
     if _kokoro is None:
         _kokoro = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
-    samples, sr = _kokoro.create(text, voice=VOICE, speed=speed or SPEED, lang="en-us")
+    samples, sr = _kokoro.create(text, voice=voice or VOICE, speed=speed or SPEED, lang="en-us")
     raw = out_wav + ".raw.wav"
     sf.write(raw, samples, sr)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ac", "1", "-ar", "44100", out_wav], check=True)
@@ -216,7 +216,7 @@ def puzzle_check(job, durs):
         sc.draw(c, sc.L[i] + dur * 0.93); surf.flush()
         im = Image.frombuffer("RGBA", (puzzle.W, puzzle.H), bytes(surf.get_data()), "raw", "BGRA", 0, 1).convert("RGB").resize((292, 519), Image.LANCZOS)
         x, y = (i % cols) * 300, (i // cols) * 533; s.paste(im, (x + 4, y + 7)); d.rectangle((x + 4, y + 7, x + 46, y + 41), fill="black"); d.text((x + 9, y + 5), str(i + 1), fill="white", font=font)
-    v = ask_checker({"id": job["id"], "mode": "puzzle", "part": {"B": "explainer", "S": "complete video"}.get(job["id"][-1], "challenge"), "title": job.get("title", ""),
+    v = ask_checker({"id": job["id"], "mode": "puzzle", "part": "mini mystery" if job.get("cast") else {"B": "explainer", "S": "complete video"}.get(job["id"][-1], "challenge"), "title": job.get("title", ""),
                      "answer": job.get("answer", ""), "lines": "\n".join(lines), "image": jpeg64(s, 88)})
     print("puzzle check:", json.dumps(v))
     if str(v["verdict"]).lower() != "pass": raise Problem("The puzzle video did not pass the check: " + str(v.get("reason", ""))[:300])
@@ -226,11 +226,11 @@ def make_puzzle(job, out):
     """Puzzle explainer: one narration line per beat, drawn from the visual kit."""
     import soundfile as sf
     work = tempfile.mkdtemp(prefix="iqgp_")
-    beats = job.get("beats") or []
+    job = story.expand(job); beats = job.get("beats") or []
     if len(beats) < 4: raise RuntimeError("The puzzle plan needs at least 4 beats.")
     wavs, durs = [], []
     for i, b in enumerate(beats):
-        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w, 1.16 if job.get("style") == "bold" else None)
+        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w, b.get("speed") or (1.16 if job.get("style") == "bold" else None), b.get("voice"))
         a, sr = sf.read(w, dtype="float32")
         import numpy as np
         idx = np.where(np.abs(a) > 0.01)[0]

@@ -108,3 +108,9 @@ Each puzzle is two videos. The **challenge** posts first and never gives the ans
 - Use stickers for words, not `text`. Keep x between 200 and 800 for stickers so phone buttons do not cover them.
 - The first beat's drawing must already be there when the video starts: give its actions negative times such as `"at": -0.6`.
 - Pauses are short: 0.1 to 0.4, except the countdown beat (about 2).
+
+## Mini mysteries (Detective Ivy)
+
+A job with a `"cast"` is a story. `render/story.py` turns each line into staging, close-ups, speech bubbles and a voice per character, so the script only says who speaks and what happens. The keys and rules are in `prompts/story_system.txt`, and `jobs/story_cake.json` is a full example.
+
+Props made for stories: birthday (cake), stool, shade (lights out), bubble, party, umbrella, necklace, book, painting, clock, sundial, cat. Worlds: kitchen, museum, library, train, train-tunnel. Any beat in any video may also set `"voice"` (a Kokoro voice), and `"caption": false` hides the captions for that line.

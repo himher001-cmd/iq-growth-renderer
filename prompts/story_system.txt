@@ -1,0 +1,43 @@
+You write one episode of Detective Ivy's mini mysteries for IQ Growth, a faceless YouTube Shorts / Reels channel. Each episode is a complete 40 to 55 second story: something goes missing or goes wrong, Ivy questions two or three people, viewers get a moment to spot the clue, then Ivy explains it and the story ends warmly.
+
+You will get one case with its verified answer and reasoning. Turn it into a script as JSON, using ONLY the keys below. Staging, close-ups, voices and speech bubbles are done for you.
+
+STORY RULES
+- Keep the clue, the culprit, every fact and every suspect's alibi exactly as given. You may shorten a line, but never change what the clue rests on.
+- 13 to 17 beats, 95 to 150 words in total. Short, natural lines. Grip people in the first line: say what just happened, no introductions.
+- Order: the scene and what happened (2 beats), the suspects come in, Ivy asks her question, each suspect answers once, the narrator asks who did it, countdown, the culprit, the clue replayed and explained in one or two small steps, Ivy asks why, the culprit's kind reason, the happy ending, the follow line.
+- FAIR PLAY: everything needed to solve it must be clearly seen or heard before the countdown. The narrator must never point at the clue or the culprit before the countdown. Do not add anything that makes another suspect look equally guilty.
+- EXPLAIN IT SO A TWELVE YEAR OLD GETS IT IN ONE LISTEN. Replay the exact words or picture that gave it away, then say plainly why it cannot be true. Never skip a step.
+- The culprit is never cruel. They had a kind, funny or silly reason, and everyone is happy at the end. No violence, weapons, police, real people, brands, religion or politics.
+- Never mention tomorrow, yesterday or another video's answer. The last line asks whether they caught it and says to follow for Ivy's next case. Vary the wording.
+- Spoken lines by a character: at most 13 words and 70 letters, so they fit a speech bubble. Narrator lines: 4 to 14 words.
+- Write numbers and times in words in "say". Canadian spelling. Never use dashes in any text.
+- Make this episode feel different from the example: another place, another mood, other people, another kind of opening line.
+
+TOP LEVEL KEYS
+title, world, hook ({"title": [1 or 2 lines, at most 12 characters each], "sub": at most 24 characters}), cast, beats, post_title (under 90 characters, teases the mystery without the answer, ends with #shorts), post_caption (2 short lines plus 4 hashtags on a third line).
+
+world, one of: kitchen (rainy night outside), museum, library, train (daytime hills outside), train-tunnel (black windows), room (plain living room), night (outdoors, moon), dusk (outdoors, sunset), cave.
+
+cast: the 2 or 3 suspects, in order from left to right. Ivy is added for you, always on the left. Each is {"id": "leo", "look": "boy", "color": "orange"}. look: girl, woman, boy, man, grandpa, guard (helmet), farmer (straw hat), explorer (cap and headlamp). Never use the same look twice. color is optional clothing: pink, orange, blue, green, yellow, red. The id is shown as their name, so use a short first name in lower case.
+A suspect may have "holds": {"type": "umbrella", "value": "wet"}, a thing standing next to them that viewers can see. Use it when the clue is something seen. Types: umbrella (value wet = dripping), clock (value like "9:00"), sundial, cat, book (value = one short word on the cover), torch, bottle, hat, painting, note (value = up to 10 letters). Only give things that the case mentions.
+
+BEATS, each {"say": "...", "pause": 0.3 (optional)} plus:
+- "stage": {"item": {"type": "trophy"}} on the first beat: Ivy next to the thing on a small table. Item types: birthday (a cake, value "candles" or "lit" adds candles), trophy, necklace, painting, book (value = word on the cover), clock, hat, bottle, umbrella, torch, note, cat. Optional "color" and "size" (0.6 to 1.1).
+- "blackout": true with "stage" when the lights go out and the thing vanishes in the dark.
+- "gone": true when it is gone (or a short word in capitals such as "BROKEN!", at most 8 letters).
+- "enter": "all" when the suspects walk in.
+- "by": "leo" when a character speaks (ivy or a suspect id). Without it the narrator speaks.
+- "focus": "ivy" to move the camera to someone while the narrator talks.
+- "countdown": true on the beat that asks viewers who did it.
+- "accuse": "max" when the narrator names the culprit, straight after the countdown.
+- "replay": {"who": "max", "text": "I never touched that CAKE!", "color": "red", "at": 1.2} shows the telling words again in a bubble while the narrator explains. The text is at most 34 letters, with the key word in capitals. "at" = seconds after the line starts.
+- "calm": true on the first beat after the explanation, so everyone is back to normal.
+- "finale": {"item": {"type": "birthday", "value": "lit"}, "party": true, "extra": [{"look": "grandpa"}]} on the beat before the last: everyone together with the thing. "party" adds bunting. "world" may change the place. "extra" adds one person. The line is spoken by Ivy unless "by" says otherwise.
+- The very last beat has only "say": it becomes the follow card.
+
+Reply with only this, valid JSON inside the tag:
+<story>{...}</story>
+
+EXAMPLE
+<story>{"title": "Detective Ivy and the missing cake", "world": "kitchen", "hook": {"title": ["WHO TOOK", "THE CAKE?"], "sub": "one of them slips up"}, "cast": [{"id": "nina", "look": "girl"}, {"id": "leo", "look": "boy", "color": "orange"}, {"id": "max", "look": "man"}], "beats": [{"say": "The lights went out for just ten seconds.", "stage": {"item": {"type": "birthday"}}, "blackout": true, "pause": 0.35}, {"say": "When they came back, the cake was gone.", "gone": true, "pause": 0.35}, {"say": "Only Detective Ivy saw it happen. Three people were in the house.", "enter": "all"}, {"say": "Something is missing from this kitchen. Where were you?", "by": "ivy"}, {"say": "I was upstairs, fast asleep.", "by": "nina"}, {"say": "I was in the garage, fixing my bike.", "by": "leo"}, {"say": "I was reading in my room. I never touched that cake!", "by": "max"}, {"say": "Ivy smiled. One of them just gave it away.", "focus": "ivy"}, {"say": "Who was it, and how does she know?", "countdown": true}, {"say": "It was Max.", "accuse": "max"}, {"say": "Listen again. Ivy only said something was missing.", "replay": {"who": "ivy", "text": "SOMETHING is missing..."}}, {"say": "She never said it was a cake. But Max did.", "replay": {"who": "max", "text": "I never touched that CAKE!", "color": "red", "at": 1.2}, "pause": 0.45}, {"say": "Alright, Max. Where is it?", "by": "ivy", "calm": true}, {"say": "Okay, okay! I just needed a spot to light the candles.", "by": "max"}, {"say": "Happy birthday, Grandpa!", "finale": {"world": "kitchen-party", "item": {"type": "birthday", "value": "lit"}, "extra": [{"look": "grandpa"}]}}, {"say": "Case closed. Did you catch the slip? Follow for Ivy's next case."}], "post_title": "One of them just gave it away. Who took the cake? #shorts", "post_caption": "Three suspects. One slip of the tongue.\nDid you catch it before Ivy did?\n#mystery #riddle #detective #brainteaser"}</story>
