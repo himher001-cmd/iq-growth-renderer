@@ -157,6 +157,7 @@ class Picture:
 # ---------- the video ----------
 class Quiz:
     def __init__(self, job, workdir):
+        self.pill = job.get("pill") or "Follow for daily quizzes"   # the YouTube version says Subscribe
         self.j = job
         self.pic = Picture(os.path.join(workdir, "visual.png"), job.get("visual", {}).get("type", "cartoon"))
         self.voice = {}
@@ -305,7 +306,7 @@ class Quiz:
             text(c, "before you scroll", W / 2, 1030, 68, WHITE, ease((r - 0.6) / 0.4))
             k2 = ease((r - 1.0) / 0.5)
             rrect(c, W / 2 - 330, 1200, 660, 130, 65); c.set_source_rgba(*YEL, k2); c.fill()
-            text(c, "Follow for daily quizzes", W / 2, 1284, fit_size(c, "Follow for daily quizzes", 58, 590), DARK, k2)
+            text(c, self.pill, W / 2, 1284, fit_size(c, self.pill, 58, 590), DARK, k2)
         self.surf.flush()
         return self.surf
 

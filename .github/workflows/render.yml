@@ -78,13 +78,16 @@ jobs:
             --form-string "status=rendered" \
             --form-string "info=$INFO" \
             --form-string "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            -F "video=@video.mp4;type=video/mp4"
+            -F "video=@video.mp4;type=video/mp4" \
+            -F "youtube=@video_youtube.mp4;type=video/mp4"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: video-${{ steps.make.outputs.id }}
-          path: video.mp4
+          path: |
+            video.mp4
+            video_youtube.mp4
           retention-days: 7
           if-no-files-found: ignore
 

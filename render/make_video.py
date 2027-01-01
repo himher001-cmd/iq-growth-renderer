@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(__file__))
 import quiz
-import puzzle, story
+import puzzle, story, platforms
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "models"))
@@ -228,29 +228,37 @@ def puzzle_check(job, durs):
     if str(v["verdict"]).lower() != "pass": raise Problem("The puzzle video did not pass the check: " + str(v.get("reason", ""))[:300])
 
 
+def youtube_name(out):
+    return os.path.splitext(out)[0] + "_youtube.mp4"
+
+
 def make_puzzle(job, out):
-    """Puzzle explainer: one narration line per beat, drawn from the visual kit."""
-    import soundfile as sf
-    work = tempfile.mkdtemp(prefix="iqgp_")
-    job = story.expand(job); beats = job.get("beats") or []
-    if len(beats) < 4: raise RuntimeError("The puzzle plan needs at least 4 beats.")
-    wavs, durs = [], []
-    for i, b in enumerate(beats):
-        w = os.path.join(work, f"beat{i:02d}.wav"); tts(b["say"], w, b.get("speed") or (1.16 if job.get("style") == "bold" else None), b.get("voice"))
-        a, sr = sf.read(w, dtype="float32")
-        import numpy as np
-        idx = np.where(np.abs(a) > 0.01)[0]
-        if len(idx): a = a[max(idx[0] - 1600, 0): idx[-1] + 3200]
-        sf.write(w, a, sr); wavs.append(w); durs.append(len(a) / sr)
-    total = 0.6 + sum(durs) + sum(float(b.get("pause", 0.6)) for b in beats)
-    if total > 89:
-        # Facebook Reels stop at 90 seconds: tighten the pauses, then fail if still too long
-        scale = max(0.3, 1 - (total - 88) / max(1, sum(float(b.get("pause", 0.6)) for b in beats)))
-        for b in beats: b["pause"] = round(float(b.get("pause", 0.6)) * scale, 2)
-        total = 0.6 + sum(durs) + sum(float(b["pause"]) for b in beats)
-        if total > 89.5: raise RuntimeError(f"The puzzle is {total:.0f} seconds; keep it under 88 (Facebook limit is 90).")
-    puzzle_check(job, durs)
-    secs = puzzle.render(job, wavs, durs, out, work)
+    """One narration line per beat, drawn from the visual kit. Makes the follow version and the YouTube (subscribe) version."""
+    import soundfile as sf, numpy as np
+    work = tempfile.mkdtemp(prefix="iqgp_"); spoken = {}; secs = 0
+    for youtube in (False, True):
+        plan = story.expand(platforms.version(job, youtube)); beats = plan.get("beats") or []
+        if len(beats) < 4: raise RuntimeError("The puzzle plan needs at least 4 beats.")
+        wavs, durs = [], []
+        for b in beats:
+            key = (b["say"], b.get("speed") or (1.16 if plan.get("style") == "bold" else None), b.get("voice"))
+            if key not in spoken:   # the two versions share every line except the last
+                w = os.path.join(work, f"line{len(spoken):02d}.wav"); tts(*key[:1], w, *key[1:])
+                a, sr = sf.read(w, dtype="float32")
+                idx = np.where(np.abs(a) > 0.01)[0]
+                if len(idx): a = a[max(idx[0] - 1600, 0): idx[-1] + 3200]
+                sf.write(w, a, sr); spoken[key] = (w, len(a) / sr)
+            wavs.append(spoken[key][0]); durs.append(spoken[key][1])
+        pauses = sum(float(b.get("pause", 0.6)) for b in beats); total = 0.6 + sum(durs) + pauses
+        if total > 89:
+            # Facebook Reels stop at 90 seconds: tighten the pauses, then fail if still too long
+            scale = max(0.3, 1 - (total - 88) / max(1, pauses))
+            for b in beats: b["pause"] = round(float(b.get("pause", 0.6)) * scale, 2)
+            total = 0.6 + sum(durs) + sum(float(b["pause"]) for b in beats)
+            if total > 89.5: raise RuntimeError(f"The puzzle is {total:.0f} seconds; keep it under 88 (Facebook limit is 90).")
+        if not youtube: puzzle_check(plan, durs)
+        s = puzzle.render(plan, wavs, durs, youtube_name(out) if youtube else out, work)
+        if not youtube: secs = s
     shutil.rmtree(work, ignore_errors=True)
     return {"seconds": round(secs, 1), "picture": {}}
 
@@ -258,16 +266,18 @@ def make_puzzle(job, out):
 def make(job, out, offline=False):
     if job.get("kind") == "puzzle": return make_puzzle(job, out)
     work = tempfile.mkdtemp(prefix="iqg_")
-    credit = {}
+    credit = {}; plain, tube = platforms.version(job, False), platforms.version(job, True)
     if offline:
         test = os.path.join(ROOT, "jobs", "test_visual.png")
         if os.path.exists(test): shutil.copy(test, os.path.join(work, "visual.png"))
     else:
-        credit = get_visual(job, work, os.path.join(work, "visual.png"))
-        for key, line in job.get("voice", {}).items():
+        credit = get_visual(plain, work, os.path.join(work, "visual.png"))
+        for key, line in plain.get("voice", {}).items():
             if line: tts(line, os.path.join(work, f"voice_{key}.wav"))
-        final_check(job, work)
-    secs = quiz.render(job, work, out)
+        final_check(plain, work)
+    secs = quiz.render(plain, work, out)
+    if not offline: tts(tube["voice"]["outro"], os.path.join(work, "voice_outro.wav"))
+    quiz.render(tube, work, youtube_name(out))   # same picture and voice, only the ending differs
     shutil.rmtree(work, ignore_errors=True)
     return {"seconds": round(secs, 1), "picture": credit}
 
