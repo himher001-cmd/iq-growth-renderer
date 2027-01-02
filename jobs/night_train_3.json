@@ -1,0 +1,4374 @@
+{
+ "id": "DRAMA-003",
+ "kind": "puzzle",
+ "style": "bold",
+ "score": "drama",
+ "depth": true,
+ "title": "The Night Train, the final part",
+ "world": "platform",
+ "caption_y": 1480,
+ "hook_beats": 2,
+ "halt": 0,
+ "hook": {
+  "title": [
+   "IS THAT REALLY",
+   "HER MOTHER?"
+  ],
+  "sub": "The Night Train, the final part"
+ },
+ "follow_text": "Follow for more Detective Ivy",
+ "beats": [
+  {
+   "say": "Ivy's mother has been missing for ten years.",
+   "pause": 0.35,
+   "mood": "tense",
+   "do": [
+    {
+     "world": "platform",
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "put": "fake",
+     "type": "person",
+     "look": "mom",
+     "x": 980,
+     "slot": 1150,
+     "badge": "MOM?",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.5
+    },
+    {
+     "go": "fake",
+     "x": 850,
+     "slot": 1170,
+     "dur": 0.9,
+     "at": 0.6
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 1.37
+    },
+    {
+     "zoom": [
+      800,
+      1000
+     ],
+     "scale": 1.25,
+     "at": -0.8,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "And tonight, here she is.",
+   "pause": 0.5,
+   "do": [
+    {
+     "pose": "fake",
+     "to": "wave",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "zoom": [
+      850,
+      1000
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Or is she?",
+   "pause": 1.0,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "fake",
+     "to": "cross",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "set": "fake",
+     "value": "smirk",
+     "at": 0.3
+    },
+    {
+     "sound": "sting",
+     "at": 0.3
+    },
+    {
+     "zoom": [
+      850,
+      960
+     ],
+     "scale": 1.8,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "The Night Train. The final part.",
+   "pause": 0.8,
+   "caption": false,
+   "do": [
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "train-stopping",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "zoom": "out",
+     "at": 0,
+     "cut": true
+    },
+    {
+     "sticker": "t1",
+     "value": "THE NIGHT TRAIN",
+     "x": 540,
+     "slot": 330,
+     "size": "l",
+     "color": "yellow",
+     "at": 0
+    },
+    {
+     "sticker": "t2",
+     "value": "THE FINAL PART",
+     "x": 540,
+     "slot": 440,
+     "size": "m",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "So far, Ivy has found the real Blue Star.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hide": "t1",
+     "at": 0
+    },
+    {
+     "hide": "t2",
+     "at": 0
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-stopped",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 190,
+     "slot": 1160,
+     "badge": "ROSA",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 430,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "high",
+     "face": 1,
+     "holding": "star",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 690,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "hips",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 920,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "cross",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "rosa",
+     "to": "clap",
+     "face": 1,
+     "at": 0.2
+    },
+    {
+     "zoom": [
+      420,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "And she caught Gus, a thief dressed as a farmer.",
+   "pause": 0.3,
+   "do": [
+    {
+     "hold": "ivy",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.1
+    },
+    {
+     "go": "tom",
+     "x": 800,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.2
+    },
+    {
+     "pose": "tom",
+     "to": "cross",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "set": "tom",
+     "value": "angry",
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "bow",
+     "face": -1,
+     "at": 1.1
+    },
+    {
+     "pose": "gus",
+     "to": "cross",
+     "face": -1,
+     "at": 2.3
+    },
+    {
+     "zoom": [
+      780,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Then the train stopped, where no train should stop.",
+   "pause": 0.4,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 540,
+     "slot": 1085,
+     "dur": 0.53,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "push",
+     "face": 1,
+     "at": 0.55
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.2
+    },
+    {
+     "go": "rosa",
+     "x": 400,
+     "slot": 1110,
+     "dur": 0.64,
+     "at": 0.30000000000000004
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.85
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Rosa, is that her?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      480,
+      960
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "point_up",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "rosa",
+     "value": "worried",
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Rosa, is that her?",
+     "x": 540,
+     "slot": 774.229808,
+     "tail": 540,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "I can't tell. She only ever wrote to me. I never saw her face.",
+   "pause": 0.3,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      430,
+      960
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "letter",
+     "face": 1,
+     "at": 1.1
+    },
+    {
+     "pose": "rosa",
+     "to": "no",
+     "face": 1,
+     "at": 2.6
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "rosa",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I can't tell. She only\never wrote to me. I\nnever saw her face.",
+     "x": 400,
+     "slot": 768.76624,
+     "tail": 400,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "I was so little when she left. All I remember is the yellow hat.",
+   "pause": 0.5,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      500,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 560,
+     "slot": 1190,
+     "dur": 0.43,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "heart",
+     "face": -1,
+     "at": 0.47
+    },
+    {
+     "pose": "ivy",
+     "to": "sneak",
+     "face": -1,
+     "at": 2.3
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I was so little\nwhen she left.\nAll I remember is\nthe yellow hat.",
+     "x": 560,
+     "slot": 768.2464640000001,
+     "tail": 560,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "I'll open the door. Gus, you walk in front of me.",
+   "pause": 0.3,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      600,
+      1000
+     ],
+     "scale": 1.3,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "car-door-stopped",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 800,
+     "slot": 590,
+     "at": 0
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 560,
+     "slot": 1120,
+     "badge": "TOM",
+     "value": null,
+     "pose": "point",
+     "face": -1,
+     "holding": "key",
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 830,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "held",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "tom",
+     "to": "tug",
+     "face": -1,
+     "at": 0.7
+    },
+    {
+     "sound": "thud",
+     "at": 1.0
+    },
+    {
+     "pose": "tom",
+     "to": "point",
+     "face": 1,
+     "at": 1.6
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 1.9
+    },
+    {
+     "go": "gus",
+     "x": 690,
+     "slot": 1170,
+     "dur": 0.55,
+     "at": 2.0
+    },
+    {
+     "pose": "gus",
+     "to": "held",
+     "face": -1,
+     "at": 2.47
+    },
+    {
+     "zoom": [
+      600,
+      960
+     ],
+     "scale": 1.3,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I'll open the door.\nGus, you walk in\nfront of me.",
+     "x": 560,
+     "slot": 776.8628,
+     "tail": 560,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy stepped out into the snow.",
+   "pause": 0.9,
+   "mood": "tense",
+   "do": [
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "platform",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "fake",
+     "type": "person",
+     "look": "mom",
+     "x": 850,
+     "slot": 1170,
+     "badge": "MOM?",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 195,
+     "slot": 1060,
+     "badge": "IVY",
+     "value": "worried",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.1
+    },
+    {
+     "go": "ivy",
+     "x": 440,
+     "slot": 1190,
+     "dur": 1.35,
+     "at": 0.2
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.36
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 195,
+     "slot": 1040,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 1.3,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 1.4
+    },
+    {
+     "go": "rosa",
+     "x": 90,
+     "slot": 1120,
+     "dur": 0.59,
+     "at": 1.5
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 2.01
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "Ivy! Look at you. You're all grown up.",
+   "pause": 0.4,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      720,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "platform",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 90,
+     "slot": 1120,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 215,
+     "slot": 1140,
+     "badge": "TOM",
+     "value": null,
+     "pose": "hips",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 340,
+     "slot": 1180,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "held",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 440,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": "worried",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "fake",
+     "type": "person",
+     "look": "mom",
+     "x": 850,
+     "slot": 1170,
+     "badge": "MOM?",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "fake",
+     "x": 800,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "fake",
+     "to": "wave",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "fake",
+     "to": "heart",
+     "face": -1,
+     "at": 1.4
+    },
+    {
+     "set": "fake",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Ivy! Look at you.\nYou're all grown up.",
+     "x": 780.0,
+     "slot": 826.2464640000001,
+     "tail": 800,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Is it really you?",
+   "pause": 0.4,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      600,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.1
+    },
+    {
+     "go": "ivy",
+     "x": 530,
+     "slot": 1190,
+     "dur": 0.43,
+     "at": 0.2
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.57
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Is it really you?",
+     "x": 530,
+     "slot": 855.2464640000001,
+     "tail": 530,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "It's me. Stay back, Rosa! Ivy, come here, where it's safe.",
+   "pause": 0.4,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 90,
+     "slot": 1235,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "rosa",
+     "x": 255,
+     "slot": 1245,
+     "dur": 0.58,
+     "at": 0.1
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.6
+    },
+    {
+     "pose": "fake",
+     "to": "heart",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "fake",
+     "to": "point",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 1.5
+    },
+    {
+     "go": "rosa",
+     "x": 90,
+     "slot": 1225,
+     "dur": 0.58,
+     "at": 1.6
+    },
+    {
+     "pose": "rosa",
+     "to": "hands_up",
+     "face": 1,
+     "at": 2.1
+    },
+    {
+     "pose": "fake",
+     "to": "give",
+     "face": -1,
+     "at": 2.3
+    },
+    {
+     "set": "fake",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "It's me. Stay back,\nRosa! Ivy, come here,\nwhere it's safe.",
+     "x": 742.1428571428571,
+     "slot": 797.2464640000001,
+     "tail": 800,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Where have you been, all this time?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      620,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 580,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Where have you been,\nall this time?",
+     "x": 580,
+     "slot": 826.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Chasing one thief, for ten years. I stayed away to protect you.",
+   "pause": 0.3,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      720,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "fake",
+     "to": "point",
+     "face": -1,
+     "at": 0.2
+    },
+    {
+     "pose": "gus",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.8
+    },
+    {
+     "pose": "gus",
+     "to": "held",
+     "face": 1,
+     "at": 1.9
+    },
+    {
+     "pose": "fake",
+     "to": "heart",
+     "face": -1,
+     "at": 2.2
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "fake",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Chasing one thief, for\nten years. I stayed\naway to protect you.",
+     "x": 780.0,
+     "slot": 797.2464640000001,
+     "tail": 800,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "And how did you stop the train?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      620,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "And how did you\nstop the train?",
+     "x": 580,
+     "slot": 826.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "I turned the signal red. I've been waiting here for an hour.",
+   "pause": 0.3,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      740,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "fake",
+     "to": "point_up",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "fake",
+     "to": "shrug",
+     "face": -1,
+     "at": 2.0
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "fake",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I turned the signal\nred. I've been waiting\nhere for an hour.",
+     "x": 780.0,
+     "slot": 797.2464640000001,
+     "tail": 800,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "An hour? Then why is there no snow on her hat?",
+   "pause": 0.4,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      300,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "tom",
+     "to": "point",
+     "face": 1,
+     "at": 0.3
+    },
+    {
+     "pose": "fake",
+     "to": "sneak",
+     "face": -1,
+     "at": 1.6
+    },
+    {
+     "set": "fake",
+     "value": "shock",
+     "at": 1.6
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "An hour? Then\nwhy is there no\nsnow on her hat?",
+     "x": 300.0,
+     "slot": 793.05592,
+     "tail": 215,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Look up, Tom. She's standing under a roof.",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      640,
+      1000
+     ],
+     "scale": 1.2,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "point_up",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": 1,
+     "at": 1.3
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 0.3
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Look up, Tom. She's\nstanding under a roof.",
+     "x": 580,
+     "slot": 826.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Clever girl. Now, give me the Blue Star. I'll keep it safe.",
+   "pause": 0.5,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      720,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "fake",
+     "to": "clap",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 1.0
+    },
+    {
+     "go": "fake",
+     "x": 790,
+     "slot": 1170,
+     "dur": 0.35,
+     "at": 1.1
+    },
+    {
+     "pose": "fake",
+     "to": "give",
+     "face": -1,
+     "at": 1.4
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "fake",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Clever girl. Now, give\nme the Blue Star. I'll\nkeep it safe.",
+     "x": 780.0,
+     "slot": 781.81472,
+     "tail": 790,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy took out the diamond. She wanted so badly to believe her.",
+   "pause": 0.4,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "ivy",
+     "to": "rummage",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "fake",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "give",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "hold": "ivy",
+     "item": "star",
+     "at": 1.0
+    },
+    {
+     "sound": "ding",
+     "at": 1.0
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 2.0
+    },
+    {
+     "zoom": [
+      650,
+      1020
+     ],
+     "scale": 1.6,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Then she stopped.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "go": "ivy",
+     "x": 500,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.2
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "hold": "ivy",
+     "item": null,
+     "at": 0.1
+    },
+    {
+     "zoom": [
+      540,
+      1000
+     ],
+     "scale": 1.7,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "This woman had just given herself away, with one thing she said.",
+   "pause": 0.3,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "fake",
+     "to": "shrug",
+     "face": -1,
+     "at": 0.5
+    },
+    {
+     "set": "fake",
+     "value": "worried",
+     "at": 0.5
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "What was it? You have five seconds.",
+   "pause": 5.1,
+   "mood": "tense",
+   "do": [
+    {
+     "countdown": 5,
+     "x": 540,
+     "y": 430,
+     "at": 1.9
+    },
+    {
+     "pose": "ivy",
+     "to": "cross",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "pose": "fake",
+     "to": "heart",
+     "face": -1,
+     "at": 2.2
+    },
+    {
+     "pose": "fake",
+     "to": "give",
+     "face": -1,
+     "at": 4.0
+    },
+    {
+     "pose": "fake",
+     "to": "hips",
+     "face": -1,
+     "at": 5.6
+    },
+    {
+     "pose": "gus",
+     "to": "shrug",
+     "face": 1,
+     "at": 3.0
+    },
+    {
+     "pose": "gus",
+     "to": "held",
+     "face": 1,
+     "at": 4.4
+    },
+    {
+     "pose": "rosa",
+     "to": "think",
+     "face": 1,
+     "at": 2.0
+    },
+    {
+     "pose": "tom",
+     "to": "think",
+     "face": 1,
+     "at": 2.6
+    }
+   ]
+  },
+  {
+   "say": "You're not my mother.",
+   "pause": 0.7,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      650,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 580,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "fake",
+     "to": "gasp",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "set": "fake",
+     "value": "shock",
+     "at": 0.9
+    },
+    {
+     "sound": "sting",
+     "at": 0.9
+    },
+    {
+     "set": "ivy",
+     "value": "talk:angry",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You're not my mother.",
+     "x": 580,
+     "slot": 855.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "angry",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy! How can you say that?",
+   "pause": 0.3,
+   "voice": "af_kore",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      740,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "fake",
+     "to": "heart",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "cross",
+     "face": 1,
+     "at": 0.2
+    },
+    {
+     "set": "fake",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Ivy! How can\nyou say that?",
+     "x": 780.0,
+     "slot": 810.81472,
+     "tail": 790,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "fake",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "You told Rosa to stay back. But my mother trusts Rosa.",
+   "pause": 0.4,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.2,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": -1,
+     "at": 1.7
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 1.6
+    },
+    {
+     "go": "rosa",
+     "x": 150,
+     "slot": 1110,
+     "dur": 0.49,
+     "at": 1.7000000000000002
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": 1,
+     "at": 2.12
+    },
+    {
+     "set": "ivy",
+     "value": "talk:angry",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You told Rosa to\nstay back. But my\nmother trusts Rosa.",
+     "x": 580,
+     "slot": 797.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "angry",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Her mother wrote to Rosa for help. She trusted her with the Blue Star.",
+   "pause": 0.4,
+   "do": [
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 130,
+     "slot": 1235,
+     "badge": "ROSA",
+     "value": null,
+     "pose": "letter",
+     "face": 1,
+     "holding": "letter",
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 250,
+     "slot": 1130,
+     "badge": "TOM",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 385,
+     "slot": 1170,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "held",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": 1,
+     "at": 1.9
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "zoom": [
+      230,
+      1030
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "Only one line ever said, don't trust Rosa. And Gus wrote it.",
+   "pause": 0.6,
+   "mood": "tense",
+   "do": [
+    {
+     "hold": "rosa",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "zoom": "out",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "lb",
+     "type": "letter",
+     "value": "Ivy,\ndon't trust Rosa.",
+     "size": 1.0,
+     "x": 540,
+     "slot": 860,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "panel",
+     "at": 2.75,
+     "cut": true
+    },
+    {
+     "hide": "lb",
+     "at": 2.75,
+     "cut": true
+    },
+    {
+     "zoom": [
+      330,
+      980
+     ],
+     "scale": 1.6,
+     "at": 2.75,
+     "cut": true
+    },
+    {
+     "pose": "gus",
+     "to": "shrug",
+     "face": 1,
+     "at": 2.9
+    },
+    {
+     "pose": "tom",
+     "to": "point",
+     "face": 1,
+     "at": 2.9
+    },
+    {
+     "set": "tom",
+     "value": "angry",
+     "at": 2.9
+    }
+   ]
+  },
+  {
+   "say": "So you're not chasing Gus. You're working with him!",
+   "pause": 0.5,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      600,
+      1000
+     ],
+     "scale": 1.25,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 1.6
+    },
+    {
+     "pose": "tom",
+     "to": "hips",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:angry",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "So you're not\nchasing Gus. You're\nworking with him!",
+     "x": 580,
+     "slot": 797.2464640000001,
+     "tail": 580,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "angry",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "The woman stopped smiling. And off came the hat.",
+   "pause": 0.7,
+   "mood": "tense",
+   "do": [
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 0.0
+    },
+    {
+     "set": "fake",
+     "value": "angry",
+     "at": 0.2
+    },
+    {
+     "pose": "fake",
+     "to": "hat_off",
+     "face": -1,
+     "at": 1.0
+    },
+    {
+     "put": "fake",
+     "type": "person",
+     "look": "mom-bare",
+     "x": 770,
+     "slot": 1190,
+     "badge": "???",
+     "value": "angry",
+     "pose": "hat_off",
+     "face": -1,
+     "holding": "yellowhat",
+     "at": 1.7,
+     "cut": true
+    },
+    {
+     "pose": "fake",
+     "to": "hat_low",
+     "face": -1,
+     "at": 1.9
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 1.9
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 1.9
+    },
+    {
+     "sound": "boom",
+     "at": 1.7
+    },
+    {
+     "zoom": [
+      720,
+      980
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Well done, Ivy. But a good thief always has a second plan.",
+   "pause": 0.3,
+   "voice": "bm_george",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      430,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "clap",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "point_up",
+     "face": 1,
+     "at": 1.7
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 0.3
+    },
+    {
+     "pose": "ivy",
+     "to": "give",
+     "face": -1,
+     "at": 1.0
+    },
+    {
+     "hold": "ivy",
+     "item": "star",
+     "at": 1.0
+    },
+    {
+     "set": "gus",
+     "value": "talk:smirk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Well done, Ivy. But\na good thief always\nhas a second plan.",
+     "x": 385,
+     "slot": 817.3456,
+     "tail": 385,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": "smirk",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "He snatched the diamond, and ran!",
+   "pause": 0.1,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "gus",
+     "x": 450,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "gus",
+     "to": "grab",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.3
+    },
+    {
+     "set": "tom",
+     "value": "shock",
+     "at": 0.3
+    },
+    {
+     "hold": "ivy",
+     "item": null,
+     "at": 0.6
+    },
+    {
+     "hold": "gus",
+     "item": "star",
+     "at": 0.6
+    },
+    {
+     "sound": "whoosh",
+     "at": 0.6
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.7
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 0.7
+    },
+    {
+     "pose": "gus",
+     "to": "run",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "go": "gus",
+     "x": 690,
+     "slot": 1235,
+     "dur": 0.68,
+     "at": 1.1
+    },
+    {
+     "pose": "gus",
+     "to": "run",
+     "face": 1,
+     "at": 1.68
+    },
+    {
+     "pose": "rosa",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.8
+    },
+    {
+     "set": "rosa",
+     "value": "shock",
+     "at": 0.8
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "But somebody small was faster.",
+   "pause": 0.9,
+   "do": [
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 195,
+     "slot": 1290,
+     "size": 0.5,
+     "value": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "go": "cat",
+     "x": 800,
+     "slot": 1375,
+     "dur": 1.0,
+     "at": 0.1
+    },
+    {
+     "sound": "meow",
+     "at": 0.7
+    },
+    {
+     "pose": "gus",
+     "to": "run",
+     "face": 1,
+     "at": 0
+    },
+    {
+     "go": "gus",
+     "x": 750,
+     "slot": 1235,
+     "dur": 0.6,
+     "at": 0.5
+    },
+    {
+     "pose": "gus",
+     "to": "fall",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "set": "gus",
+     "value": "shock",
+     "at": 0.9
+    },
+    {
+     "sound": "thud",
+     "at": 1.35
+    },
+    {
+     "hold": "gus",
+     "item": null,
+     "at": 1.1
+    },
+    {
+     "put": "star",
+     "type": "gem",
+     "x": 840,
+     "slot": 1180,
+     "size": 0.11,
+     "at": 1.1,
+     "cut": true,
+     "z": 1220
+    },
+    {
+     "go": "star",
+     "x": 1000,
+     "slot": 1340,
+     "dur": 0.5,
+     "at": 1.12
+    },
+    {
+     "go": "star",
+     "x": 1180,
+     "slot": 1352,
+     "dur": 0.8,
+     "at": 1.65
+    },
+    {
+     "pose": "fake",
+     "to": "gasp",
+     "face": 1,
+     "at": 1.3
+    },
+    {
+     "go": "cat",
+     "x": 560,
+     "slot": 1375,
+     "dur": 0.8,
+     "at": 1.5
+    },
+    {
+     "zoom": [
+      650,
+      1060
+     ],
+     "scale": 1.2,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "The Blue Star rolled across the snow, and stopped at somebody's boots.",
+   "pause": 0.7,
+   "mood": "tense",
+   "do": [
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "cat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "star",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "engine",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "drv",
+     "type": "person",
+     "look": "driver",
+     "x": 640,
+     "slot": 1190,
+     "badge": "",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "star",
+     "type": "gem",
+     "x": 120,
+     "slot": 1340,
+     "size": 0.11,
+     "at": 0.0,
+     "cut": true,
+     "z": 1380
+    },
+    {
+     "go": "star",
+     "x": 560,
+     "slot": 1345,
+     "dur": 2.3,
+     "at": 0.1
+    },
+    {
+     "zoom": [
+      330,
+      1350
+     ],
+     "scale": 3.6,
+     "at": 0,
+     "cut": true
+    },
+    {
+     "zoom": [
+      590,
+      1350
+     ],
+     "scale": 3.6,
+     "at": 0.9,
+     "cut": false
+    },
+    {
+     "sound": "ding",
+     "at": 2.5
+    }
+   ]
+  },
+  {
+   "say": "That's our new driver!",
+   "pause": 0.4,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      420,
+      1000
+     ],
+     "scale": 1.15,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "drv",
+     "type": "person",
+     "look": "driver",
+     "x": 640,
+     "slot": 1190,
+     "badge": "DRIVER",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 90,
+     "slot": 1160,
+     "badge": "TOM",
+     "value": "shock",
+     "pose": "run",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 190,
+     "slot": 1160,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "point",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "drv",
+     "to": "pick",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "hide": "star",
+     "at": 0.75,
+     "cut": true
+    },
+    {
+     "hold": "drv",
+     "item": "star",
+     "at": 0.75
+    },
+    {
+     "pose": "drv",
+     "to": "high",
+     "face": -1,
+     "at": 1.1
+    },
+    {
+     "set": "tom",
+     "value": "talk:shock",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "That's our new driver!",
+     "x": 300.0,
+     "slot": 867.2490399999999,
+     "tail": 190,
+     "at": 0.1
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": "shock",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Going somewhere, Gus?",
+   "pause": 0.4,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.2,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 235,
+     "slot": 1235,
+     "badge": "GUS",
+     "value": "worried",
+     "pose": "fallen",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "drv",
+     "to": "high",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "drv",
+     "to": "hips",
+     "face": -1,
+     "at": 1.0
+    },
+    {
+     "hold": "drv",
+     "item": null,
+     "at": 1.1
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Going somewhere, Gus?",
+     "x": 640,
+     "slot": 855.2464640000001,
+     "tail": 640,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "No! Not you!",
+   "pause": 0.4,
+   "voice": "bm_george",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      430,
+      1000
+     ],
+     "scale": 1.25,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "gus",
+     "x": 250,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "gus",
+     "to": "hands_up",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "set": "gus",
+     "value": "talk:scared",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "No! Not you!",
+     "x": 300.0,
+     "slot": 891.53872,
+     "tail": 250,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": "scared",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "This time, Tom held on tight.",
+   "pause": 0.5,
+   "do": [
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 60,
+     "slot": 1150,
+     "badge": "TOM",
+     "value": "angry",
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 150,
+     "slot": 1150,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "grab",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "gus",
+     "to": "held",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "set": "gus",
+     "value": "angry",
+     "at": 0.5
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 1.1
+    },
+    {
+     "go": "gus",
+     "x": -140,
+     "slot": 1190,
+     "dur": 1.36,
+     "at": 1.2000000000000002
+    },
+    {
+     "pose": "gus",
+     "to": "held",
+     "face": -1,
+     "at": 2.37
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 1.1
+    },
+    {
+     "go": "tom",
+     "x": -240,
+     "slot": 1150,
+     "dur": 1.36,
+     "at": 1.2000000000000002
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 2.37
+    },
+    {
+     "zoom": [
+      330,
+      1000
+     ],
+     "scale": 1.3,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Who are you?",
+   "pause": 0.5,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      460,
+      1000
+     ],
+     "scale": 1.3,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 90,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 380,
+     "slot": 1190,
+     "dur": 0.64,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.65
+    },
+    {
+     "pose": "drv",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Who are you?",
+     "x": 380,
+     "slot": 855.2464640000001,
+     "tail": 380,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "All night long, nobody asked who was driving the train.",
+   "pause": 0.6,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "drv",
+     "to": "point",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "pose": "drv",
+     "to": "hips",
+     "face": -1,
+     "at": 2.4
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.3
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "All night long,\nnobody asked who was\ndriving the train.",
+     "x": 640,
+     "slot": 797.2464640000001,
+     "tail": 640,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "The driver pulled down her scarf, and took off her cap.",
+   "pause": 1.4,
+   "mood": "tense",
+   "do": [
+    {
+     "pose": "drv",
+     "to": "heart",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "pose": "drv",
+     "to": "hat_off",
+     "face": -1,
+     "at": 1.3
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "put": "drv",
+     "type": "person",
+     "look": "mom-real",
+     "x": 640,
+     "slot": 1190,
+     "badge": "DRIVER",
+     "value": null,
+     "pose": "hat_off",
+     "face": -1,
+     "holding": "cap",
+     "at": 2.1,
+     "cut": true
+    },
+    {
+     "pose": "drv",
+     "to": "hat_low",
+     "face": -1,
+     "at": 2.3
+    },
+    {
+     "sound": "ding",
+     "at": 2.2
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 2.5
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 2.5
+    },
+    {
+     "zoom": [
+      560,
+      980
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Hello, Ivy.",
+   "pause": 1.5,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "drv",
+     "to": "heart",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "hold": "drv",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Hello, Ivy.",
+     "x": 620.0,
+     "slot": 891.53872,
+     "tail": 640,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy had been fooled once tonight. So she asked just one question.",
+   "pause": 0.3,
+   "do": [
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 0.0
+    },
+    {
+     "pose": "drv",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "zoom": [
+      470,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    }
+   ]
+  },
+  {
+   "say": "Should I trust Rosa?",
+   "pause": 0.6,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 430,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "cross",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Should I trust Rosa?",
+     "x": 434.2857142857143,
+     "slot": 855.2464640000001,
+     "tail": 430,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Always. Why do you think I sat her next to you?",
+   "pause": 0.5,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "drv",
+     "to": "heart",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "drv",
+     "to": "give",
+     "face": -1,
+     "at": 1.0
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 1.8
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 2.0
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Always. Why do\nyou think I sat\nher next to you?",
+     "x": 640,
+     "slot": 833.53872,
+     "tail": 640,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "And that was the right answer.",
+   "pause": 2.3,
+   "do": [
+    {
+     "put": "drv",
+     "type": "person",
+     "look": "mom-real",
+     "x": 640,
+     "slot": 1190,
+     "badge": "MOM",
+     "value": null,
+     "pose": "give",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.1
+    },
+    {
+     "go": "ivy",
+     "x": 500,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.2
+    },
+    {
+     "pose": "ivy",
+     "to": "hug",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "pose": "drv",
+     "to": "idle",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "go": "drv",
+     "x": 610,
+     "slot": 1188,
+     "dur": 0.35,
+     "at": 0.5
+    },
+    {
+     "pose": "drv",
+     "to": "hug",
+     "face": -1,
+     "at": 0.8
+    },
+    {
+     "zoom": [
+      555,
+      1000
+     ],
+     "scale": 1.6,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "sound": "ding",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "say": "You were here the whole time?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 440,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "drv",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You were here\nthe whole time?",
+     "x": 440,
+     "slot": 826.2464640000001,
+     "tail": 440,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Every mile. Then I saw a red light, and a stranger in my hat.",
+   "pause": 0.4,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "drv",
+     "to": "point",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "drv",
+     "to": "point_up",
+     "face": -1,
+     "at": 1.1
+    },
+    {
+     "pose": "drv",
+     "to": "sneak",
+     "face": -1,
+     "at": 2.5
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Every mile. Then I\nsaw a red light, and\na stranger in my hat.",
+     "x": 610,
+     "slot": 831.919408,
+     "tail": 610,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Why didn't you come home?",
+   "pause": 0.4,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Why didn't you\ncome home?",
+     "x": 440,
+     "slot": 826.2464640000001,
+     "tail": 440,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Gus said he would come after you next. I couldn't, until he was caught.",
+   "pause": 0.5,
+   "voice": "af_heart",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "drv",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "drv",
+     "x": 560,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "drv",
+     "to": "comfort",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "drv",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Gus said he would\ncome after you next.\nI couldn't, until he\nwas caught.",
+     "x": 560,
+     "slot": 804.53872,
+     "tail": 560,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "drv",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Well, now he's caught.",
+   "pause": 1.0,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      500,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "hips",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "talk:worried",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Well, now he's caught.",
+     "x": 440,
+     "slot": 855.2464640000001,
+     "tail": 440,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Every door is locked. And I have the only key.",
+   "pause": 0.5,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      560,
+      1000
+     ],
+     "scale": 1.2,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "drv",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "cat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "star",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 655,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": "angry",
+     "pose": "sit_hug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "fake",
+     "type": "person",
+     "look": "mom-bare",
+     "x": 895,
+     "slot": 1070,
+     "badge": "???",
+     "value": "angry",
+     "pose": "sit_hug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 400,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "show",
+     "face": 1,
+     "holding": "key",
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 770,
+     "slot": 1290,
+     "size": 0.5,
+     "value": "back",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "tom",
+     "to": "point",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "pose": "tom",
+     "to": "high",
+     "face": 1,
+     "at": 1.9
+    },
+    {
+     "pose": "fake",
+     "to": "sit_shrug",
+     "face": -1,
+     "at": 1.2
+    },
+    {
+     "pose": "gus",
+     "to": "sit_shrug",
+     "face": 1,
+     "at": 1.6
+    },
+    {
+     "pose": "fake",
+     "to": "sit_hug",
+     "face": -1,
+     "at": 2.4
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Every door is\nlocked. And I have\nthe only key.",
+     "x": 410.0,
+     "slot": 833.53872,
+     "tail": 400,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Rosa got her diamond back.",
+   "pause": 0.4,
+   "do": [
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "cat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 430,
+     "slot": 1190,
+     "badge": "ROSA",
+     "value": null,
+     "pose": "high",
+     "face": 1,
+     "holding": "star",
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 660,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "clap",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "zoom": [
+      520,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "sound": "ding",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Biscuit finally got a ticket.",
+   "pause": 0.9,
+   "do": [
+    {
+     "hold": "rosa",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "clap",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 545,
+     "slot": 1330,
+     "size": 0.5,
+     "value": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 700,
+     "slot": 1200,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "pet",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "zoom": "out",
+     "at": 1.1,
+     "cut": true
+    },
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 1.1,
+     "cut": true
+    },
+    {
+     "put": "tk",
+     "type": "ticket",
+     "value": "NIGHT TRAIN\nOne cat\nBISCUIT",
+     "size": 1.0,
+     "x": 540,
+     "slot": 860,
+     "at": 1.1,
+     "cut": true
+    },
+    {
+     "sound": "meow",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "say": "And Ivy rode the rest of the way up front, with her mother.",
+   "pause": 0.8,
+   "do": [
+    {
+     "hide": "panel",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tk",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fake",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "drv",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "cat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "star",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "train-outside-two",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "zoom": [
+      400,
+      960
+     ],
+     "scale": 1.3,
+     "at": 0,
+     "cut": true
+    },
+    {
+     "zoom": [
+      620,
+      950
+     ],
+     "scale": 2.1,
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "say": "But in the straw hat Gus left behind, she found one more ticket.",
+   "pause": 0.3,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sh",
+     "type": "strawhat",
+     "value": "ticket",
+     "size": 1.25,
+     "x": 540,
+     "slot": 980,
+     "at": 0.0,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "It was for tomorrow night. And it had her name on it.",
+   "pause": 1.8,
+   "mood": "tense",
+   "do": [
+    {
+     "hide": "sh",
+     "at": 0,
+     "cut": true
+    },
+    {
+     "put": "tk2",
+     "type": "ticket",
+     "value": "NIGHT FERRY\nTomorrow, 9 pm\nIVY",
+     "x": 540,
+     "slot": 860,
+     "at": 0.05,
+     "cut": true
+    },
+    {
+     "sound": "sting",
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "say": "Case closed. For now. Did you spot the clue? Tell me, and follow for more Detective Ivy.",
+   "pause": 1.2,
+   "do": [
+    {
+     "follow": true
+    },
+    {
+     "hide": "panel",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tk2",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "zoom": "out",
+     "at": 0,
+     "cut": true
+    }
+   ]
+  }
+ ]
+}

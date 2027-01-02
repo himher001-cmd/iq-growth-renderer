@@ -5,24 +5,25 @@ import cairocffi as cairo
 import worlds
 from worlds import W, H, INK, TAU, SKIN, LOOKS, hx, mix, fill, oval, rr, poly, glow, pine, snow, boards, sky
 
-BASE = dict(L=(-50, 72), R=(50, 72), lean=0.0, crouch=0.0, sit=0.0, back=0.0, peek=0.0, nod=0.0)
+BASE = dict(L=(-50, 72), R=(50, 72), lean=0.0, crouch=0.0, sit=0.0, back=0.0, peek=0.0, nod=0.0, fall=0.0)
 # every pose is written for someone facing right; facing left mirrors it. R is the hand on the side they face.
 POSES = {"idle": {}, "sit": dict(L=(-30, 62), R=(30, 62), sit=1), "sit_shrug": dict(L=(-80, 26), R=(80, 26), sit=1), "sit_hug": dict(L=(-6, 50), R=(48, 44), sit=1), "sit_point": dict(R=(104, -24), L=(-30, 62), sit=1),
     "sit_gasp": dict(L=(-36, -42), R=(36, -42), sit=1, lean=-0.06), "hips": dict(L=(-36, 50), R=(36, 50)), "point": dict(R=(110, -10), L=(-46, 68), lean=0.05), "point_up": dict(R=(88, -62), L=(-46, 68), lean=-0.04), "point_down": dict(R=(86, 62), L=(-46, 66), lean=0.1),
     "think": dict(R=(14, -24), L=(22, 36)), "gasp": dict(L=(-36, -42), R=(36, -42), lean=-0.1), "shrug": dict(L=(-84, 24), R=(84, 24)), "hands_up": dict(L=(-70, -52), R=(70, -52), lean=-0.08),
-    "cross": dict(L=(26, 32), R=(-26, 40)), "heart": dict(R=(4, 18), L=(-46, 68)), "letter": dict(L=(8, 30), R=(56, 30), nod=0.1), "show": dict(R=(98, -34), L=(-46, 68)), "high": dict(R=(52, -66), L=(-46, 66), lean=-0.05),
+    "cross": dict(L=(26, 32), R=(-26, 40)), "heart": dict(R=(4, 18), L=(-46, 68)), "letter": dict(L=(8, 30), R=(56, 30), nod=0.1), "show": dict(R=(98, -34), L=(-46, 68)), "high": dict(R=(76, -58), L=(-46, 66), lean=-0.05),
     "tug": dict(L=(66, 18), R=(84, 22), lean=-0.16), "push": dict(L=(-56, -56), R=(56, -56), back=1), "reach_up": dict(L=(-60, -62), R=(60, -62), back=1), "wipe": dict(L=(-46, 66), R=(74, -60), back=1),
     "search_low": dict(L=(8, 84), R=(84, 66), crouch=1, lean=0.38), "knock": dict(L=(-20, 78), R=(84, 44), crouch=0.9, lean=0.16), "listen": dict(L=(10, 84), R=(88, 30), crouch=1, lean=0.42), "lift": dict(L=(40, -34), R=(94, -44), lean=0.06),
     "sneak": dict(R=(58, -62), L=(-40, 60), lean=0.06), "hat_off": dict(R=(56, -66), L=(-46, 68)), "hat_low": dict(R=(66, 64), L=(-46, 68)), "clap": dict(L=(4, 12), R=(36, 12)), "bow": dict(R=(6, 24), L=(-84, 30), lean=0.34, nod=0.12),
     "block": dict(L=(-106, 6), R=(106, 6)), "rummage": dict(L=(-38, 62), R=(-22, 60), nod=0.2, lean=-0.04), "comfort": dict(R=(102, 6), L=(-46, 66), lean=0.12), "sway": dict(L=(-92, 2), R=(92, 30), lean=0.24), "sway_back": dict(L=(-92, 30), R=(92, 2), lean=-0.16),
     "sit_sleep": dict(L=(-22, 64), R=(22, 64), sit=1, nod=0.22, lean=0.05), "sit_give": dict(L=(34, 18), R=(96, 14), sit=1, lean=0.08), "sit_lean": dict(L=(-30, 62), R=(56, 36), sit=1, lean=0.14), "carry": dict(L=(-26, 40), R=(40, 40)), "sit_carry": dict(L=(-30, 42), R=(34, 42), sit=1), "give": dict(L=(44, 16), R=(104, 12), lean=0.08), "shake": dict(L=(-26, 30), R=(40, 30)), "pet": dict(R=(96, 30), L=(-46, 66), crouch=0.3, lean=0.2),
+    "run": dict(L=(-40, 34), R=(54, 24), lean=0.3), "grab": dict(R=(108, 6), L=(-46, 60), lean=0.3), "fall": dict(L=(44, -64), R=(70, -58), fall=1), "fallen": dict(R=(74, 20), L=(20, 60), fall=0.96, nod=-0.2), "hug": dict(R=(66, 2), L=(52, 34), lean=0.1), "pick": dict(R=(80, 92), L=(-20, 70), crouch=1, lean=0.5), "held": dict(L=(-34, 64), R=(-14, 64), lean=-0.05),
     "peek": dict(L=(-60, -44), R=(60, -44), peek=1), "call": dict(R=(96, 26), L=(-46, 66), lean=0.16), "wave": dict(R=(66, -62), L=(-46, 68)), "no": dict(L=(-64, 62), R=(64, 62))}
 ease = lambda p: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, p)))
 
 
 def pose(name, face):
     q = {**BASE, **POSES[name], "face": float(face)}
-    if face < 0: q["L"], q["R"] = (-q["R"][0], q["R"][1]), (-q["L"][0], q["L"][1]); q["lean"] = -q["lean"]; q["nod"] = -q["nod"]
+    if face < 0: q["L"], q["R"] = (-q["R"][0], q["R"][1]), (-q["L"][0], q["L"][1]); q["lean"] = -q["lean"]; q["nod"] = -q["nod"]; q["fall"] = -q["fall"]
     return q
 
 
@@ -47,6 +48,8 @@ def held(c, what, x, y, a, t):
     if what == "letter": c.save(); c.translate(x, y - 14); c.rotate(-0.1); rr(c, -30, -24, 60, 44, 4); fill(c, hx("F6EBCF"), a, 3); [(c.new_path(), c.move_to(-20, -12 + 10 * k), c.line_to(18 - 8 * (k == 2), -12 + 10 * k), c.set_source_rgba(*hx("27408B"), a), c.set_line_width(3), c.stroke()) for k in range(3)]; c.restore()
     elif what == "key": oval(c, x, y - 26, 10, 10); c.set_source_rgba(*INK, a); c.set_line_width(11); c.stroke_preserve(); c.set_source_rgba(*hx("F2C94C"), a); c.set_line_width(6); c.stroke(); limb(c, [(x, y - 16), (x, y + 8)], 5, hx("F2C94C"), a); limb(c, [(x, y + 6), (x + 9, y + 6)], 5, hx("F2C94C"), a)
     elif what == "hat": oval(c, x, y + 4, 50, 11); fill(c, hx("E6C26B"), a); c.new_path(); c.arc(x, y + 2, 27, math.pi, TAU); c.close_path(); fill(c, hx("E6C26B"), a)
+    elif what == "yellowhat": oval(c, x, y + 4, 46, 9); fill(c, hx("F2B632"), a); rr(c, x - 26, y - 28, 52, 30, 12); fill(c, hx("F2B632"), a); c.rectangle(x - 26, y - 6, 52, 7); c.set_source_rgba(*hx("C2453F"), a); c.fill()
+    elif what == "cap": c.new_path(); c.arc(x, y + 6, 32, math.pi, TAU); c.close_path(); fill(c, hx("23273D"), a); rr(c, x - 34, y, 68, 11, 5); fill(c, hx("C2453F"), a, 4)
     elif what == "helmet": c.new_path(); c.arc(x, y + 10, 34, math.pi, TAU); c.close_path(); fill(c, hx("B9C2D3"), a); poly(c, [(x - 6, y - 24), (x + 6, y - 24), (x + 3, y - 44), (x - 3, y - 44)]); fill(c, hx("D9534F"), a)
     elif what == "necklace": worlds.p_bluestar(c, x, y + 46, 104, 104, a, t, None, None, None)
     elif what.startswith("box"): worlds.p_jewelbox(c, x, y - 18, 92, 78, a, t, what[4:] or "shut", None, None)
@@ -78,10 +81,11 @@ def p_person(c, x, y, w, h, a, t, v, col, e):
     if name == "shake": s0 = 8 * math.sin(u * 24) * (u > 0.3); L[0] += s0; R[0] += s0
     if name == "pet": act[1] += 9 * math.sin(u * 6); act[0] += 5 * math.cos(u * 6)
     shiver = 2.2 * math.sin(t * 47) if mood == "scared" else 0
-    if walk and name == "idle": L[0] += 24 * math.cos(ph) * side; R[0] -= 24 * math.cos(ph) * side; L[1] -= 6; R[1] -= 6
+    if walk and name in ("idle", "run"): L[0] += 24 * math.cos(ph) * side; R[0] -= 24 * math.cos(ph) * side; L[1] -= 6; R[1] -= 6
     sit, peek = q["sit"] > 0.5, q["peek"] > 0.5; dy = 12 * q["sit"] + 44 * q["crouch"] - (abs(math.sin(ph)) * 5 if walk else 0); back = q["back"] > 0.5
     c.save(); c.translate(x + shiver, y); c.scale(k, k)
     if not peek: c.save(); c.translate(0, 150); c.scale(1, 0.16); c.new_path(); c.arc(0, 0, 62, 0, TAU); c.set_source_rgba(0, 0, 0, 0.28 * a * (1 - q["sit"])); c.fill(); c.restore()
+    if abs(q["fall"]) > 0.01: c.translate(0, 128); c.rotate(1.42 * q["fall"]); c.translate(0, -128 + 24 * abs(q["fall"]))
     navy, shoe = hx("3A4268"), hx("191C30")
     if not sit and not peek:
         for d in (-1, 1):
@@ -99,7 +103,7 @@ def p_person(c, x, y, w, h, a, t, v, col, e):
             d = side if n == 0 else -side; el, hd = joint(d * 38, 8, *(R if d > 0 else L), 38, 38, (d, 0.55)); held(c, one, hd[0] + d * 4, hd[1], a, t)
     if back: arms()
     bot = 78 if sit or peek else 94; c.new_path(); c.move_to(-46, bot); c.curve_to(-56, 10, -40, -22, 0, -22); c.curve_to(40, -22, 56, 10, 46, bot); c.curve_to(20, bot + 7, -20, bot + 7, -46, bot); c.close_path(); fill(c, shirt, a)
-    if hat == "ivy" or look is LOOKS["ivy"]:   # Ivy's bag
+    if look is LOOKS["ivy"]:   # Ivy's bag
         bx = -46 * side; limb(c, [(38 * side, -8), (bx * 0.86, 54)], 5, hx("6B3F24"), a); rr(c, bx - 21, 48, 42, 34, 8); fill(c, hx("8A5534"), a); rr(c, bx - 21, 48, 42, 15, 7); fill(c, hx("A0663F"), a, 3.5)
     if look is LOOKS["guard-bare"] or look is LOOKS["guard"]:
         rr(c, -46, 62, 92, 12, 4); fill(c, hx("23273D"), a, 3); rr(c, -9, 60, 18, 16, 3); fill(c, hx("F2C94C"), a, 3)
@@ -114,13 +118,14 @@ def p_person(c, x, y, w, h, a, t, v, col, e):
     if not back:
         for d in (-1, 1):
             if d * f < 0.5 and hat not in ("long", "ivy"): oval(c, d * 46 - 4 * f, -66, 8, 12); fill(c, sk, a, 4)
-        if hat in (None, "bun", "long", "cap", "ivy"): c.new_path(); c.move_to(-48, -76); c.curve_to(-54, -146, 54, -146, 48, -76); c.curve_to(28 + 10 * f, -104, -22 + 10 * f, -106, -48, -76); c.close_path(); fill(c, hair, a)
+        if hat in (None, "bun", "long", "cap", "ivy", "driver"): c.new_path(); c.move_to(-48, -76); c.curve_to(-54, -146, 54, -146, 48, -76); c.curve_to(28 + 10 * f, -104, -22 + 10 * f, -106, -48, -76); c.close_path(); fill(c, hair, a)
         elif hat == "straw":
             for d in (-1, 1): rr(c, d * 43 - 7, -98, 14, 30, 6); fill(c, hair, a, 3)
     elif hat in ("long", "ivy"): rr(c, -54, -100, 108, 96, 38); fill(c, hair, a)
     if hat == "bun": oval(c, 0, -138, 24, 22); fill(c, hair, a)
     if hat == "straw": oval(c, 0, -106, 74, 14); fill(c, hx("E6C26B"), a); c.new_path(); c.arc(0, -108, 38, math.pi, TAU); c.close_path(); fill(c, hx("E6C26B"), a); c.rectangle(-38, -118, 76, 9); c.set_source_rgba(*hx("8A5534"), a); c.fill()
     if hat == "helmet": c.new_path(); c.arc(0, -88, 50, math.pi, TAU); c.close_path(); fill(c, hx("B9C2D3"), a); rr(c, -52, -94, 104, 12, 6); fill(c, hx("8E99AE"), a, 4); poly(c, [(-8, -138), (8, -138), (4, -166), (-4, -166)]); fill(c, hx("D9534F"), a)
+    if hat == "driver": c.new_path(); c.arc(0, -96, 50, math.pi, TAU); c.close_path(); fill(c, hx("23273D"), a); rr(c, -52, -106, 104, 16, 7); fill(c, hx("C2453F"), a, 4); rr(c, -34 + 34 * f, -94, 68, 12, 6); fill(c, hx("23273D"), a, 4)
     if hat == "ivy": oval(c, 0, -106, 68, 12); fill(c, hx("F2B632"), a); rr(c, -38, -150, 76, 44, 18); fill(c, hx("F2B632"), a); c.rectangle(-38, -120, 76, 11); c.set_source_rgba(*hx("C2453F"), a); c.fill()
     if not back and mood == "asleep":
         for d in (-1, 1): c.new_path(); c.arc(d * 18 + fx, -72, 8, 0.2, math.pi - 0.2); c.set_source_rgba(*INK, a); c.set_line_width(4); c.stroke()
@@ -144,6 +149,8 @@ def p_person(c, x, y, w, h, a, t, v, col, e):
             elif mood == "smirk": c.move_to(mx - 12, -42); c.curve_to(mx - 2, -36, mx + 8, -38, mx + 15 * side, -48)
             else: c.arc(mx, -52, 13, 0.3, math.pi - 0.3)
             c.set_source_rgba(*INK, a); c.set_line_width(4.5); c.stroke()
+    if hat == "driver" and not back: rr(c, -50, -54, 100, 40, 18); fill(c, hx("C2453F"), a); rr(c, -34 * side - 13, -24, 26, 52, 8); fill(c, hx("C2453F"), a)   # a thick scarf hides her face
+    if look is LOOKS["mom-real"]: rr(c, -42, -30, 84, 24, 12); fill(c, hx("C2453F"), a); rr(c, -26 * side - 12, -14, 24, 44, 8); fill(c, hx("C2453F"), a)
     c.restore()
     if not back: arms()
     c.restore()

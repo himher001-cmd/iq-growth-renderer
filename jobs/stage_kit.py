@@ -3,8 +3,9 @@ import json, sys, os, math
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render"))
 from story import wrap
 SEAT = {"ivy": 150, "rosa": 415, "tom": 655, "gus": 895}
-VOICE = {"ivy": "af_bella", "rosa": "bf_emma", "tom": "am_onyx", "gus": "am_michael"}
-LOOK = {"ivy": ["ivy", None], "rosa": ["woman", "pink"], "tom": ["guard-bare", "blue"], "gus": ["farmer", "green"]}
+VOICE = {"ivy": "af_bella", "rosa": "bf_emma", "tom": "am_onyx", "gus": "am_michael", "fake": "af_kore", "drv": "af_heart"}
+LOOK = {"ivy": ["ivy", None], "rosa": ["woman", "pink"], "tom": ["guard-bare", "blue"], "gus": ["farmer", "green"], "fake": ["mom", None], "drv": ["driver", None]}
+NAME = {"fake": "MOM?", "drv": "DRIVER"}
 ROW, AISLE, MID = 1070, 1190, 860
 beats, where, facing, mood = [], {}, {}, {}
 
@@ -12,7 +13,7 @@ beats, where, facing, mood = [], {}, {}, {}
 def enter(p, x, y=AISLE, pose="idle", face=1, at=0.0, value=None, cut=True, holding=None):
     """Bring someone on stage."""
     where[p] = (x, y); facing[p] = face; mood[p] = value
-    d = {"put": p, "type": "person", "look": LOOK[p][0], "x": x, "slot": y, "badge": p.upper(), "value": value, "pose": pose, "face": face, "holding": holding, "at": at, "cut": cut}
+    d = {"put": p, "type": "person", "look": LOOK[p][0], "x": x, "slot": y, "badge": NAME.get(p, p.upper()), "value": value, "pose": pose, "face": face, "holding": holding, "at": at, "cut": cut}
     if LOOK[p][1]: d["color"] = LOOK[p][1]
     return [d]
 
@@ -26,15 +27,15 @@ def feel(p, v, at=0.0): mood[p] = v; return [{"set": p, "value": v, "at": at}]
 def hold(p, item, at=0.0): return [{"hold": p, "item": item, "at": at}]
 
 
-def walk(p, x, y=None, at=0.0, then="idle", face=None, speed=400):
+def walk(p, x, y=None, at=0.0, then="idle", face=None, speed=400, by="idle"):
     """Walk somewhere, turning the right way first and settling into a pose on arrival."""
     x0, y0 = where[p]; y = y0 if y is None else y; dur = max(0.35, math.hypot(x - x0, (y - y0) * 1.4) / speed * 1.15); way = facing[p] if abs(x - x0) < 15 else (1 if x > x0 else -1)
     where[p] = (x, y); facing[p] = way if face is None else face
-    return [{"pose": p, "to": "idle", "face": way, "at": at}, {"go": p, "x": x, "slot": y, "dur": round(dur, 2), "at": at + 0.1}, {"pose": p, "to": then, "face": facing[p], "at": round(at + 0.1 + dur * 0.86, 2)}]
+    return [{"pose": p, "to": by, "face": way, "at": at}, {"go": p, "x": x, "slot": y, "dur": round(dur, 2), "at": at + 0.1}, {"pose": p, "to": then, "face": facing[p], "at": round(at + 0.1 + dur * 0.86, 2)}]
 
 
 def head(p):
-    x, y = where[p]; k = 1.133 * (1 + (y - 1070) * 0.0012); return x, y - (168 if LOOK[p][0] in ("ivy", "farmer", "guard") else 140) * k
+    x, y = where[p]; k = 1.133 * (1 + (y - 1070) * 0.0012); return x, y - (168 if LOOK[p][0] in ("ivy", "farmer", "guard", "mom", "mom-bare", "driver") else 140) * k
 
 
 def shot(x, y=1000, scale=1.35, at=0.0, cut=False): return [{"zoom": [x, y], "scale": scale, "at": at, "cut": cut}]

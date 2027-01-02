@@ -22,7 +22,7 @@ LOOKS = {"explorer": ("brown", "2A1B18", "C97B3A", "cap"), "farmer": ("tan", "5A
          "grandpa": ("light", "D9D9DE", "6C7FB5", None), "girl": ("dark", "1D1512", "E0719A", "bun"),
          "boy": ("tan", "3A2418", "3FA7A0", None), "woman": ("brown", "2A1812", "8C6BC4", "long"),
          "man": ("light", "7A4A26", "4C86D6", None),
-         "farmer-bare": ("tan", "3A2A1C", "4F8A5B", None), "mom": ("brown", "5A4A48", "8C2F39", "ivy"), "guard-bare": ("light", "3A2A20", "B3423F", None), "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
+         "farmer-bare": ("tan", "3A2A1C", "4F8A5B", None), "mom": ("brown", "5A4A48", "8C2F39", "ivy"), "mom-bare": ("brown", "B5522E", "8C2F39", "bun"), "driver": ("brown", "2A1812", "2C3A5E", "driver"), "mom-real": ("brown", "2A1812", "2C3A5E", "long"), "guard-bare": ("light", "3A2A20", "B3423F", None), "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
 
 
 def fill(c, col, a, line=4.5):
@@ -309,7 +309,7 @@ def wheel(c, x, y, r, an):
     oval(c, x, y, r * 0.2, r * 0.2); c.set_source_rgb(*hx("E8B23A")); c.fill()
 
 
-def w_trainoutside(c, t, stop=False):
+def w_trainoutside(c, t, stop=False, two=False):
     """The night train drives across the screen from left to right, over a snowy bridge."""
     u = max(0.0, t - START); went = TRAIN_SPEED * (1.5 * (1 - math.exp(-u / 1.5)) if stop else u); now = TRAIN_SPEED * (math.exp(-u / 1.5) if stop else 1); front = (330 if stop else 150) + went; jog = 1.6 * math.sin(t * 11)
     sky(c, (0, "060A1E"), (0.4, "162654"), (0.62, "33508F"), (1, "33508F")); stars(c, t); glow(c, 800, 690, 300, "DDE6FF", 0.35); oval(c, 800, 690, 64, 64); c.set_source_rgb(*hx("F1F4FF")); c.fill()
@@ -337,6 +337,10 @@ def w_trainoutside(c, t, stop=False):
         poly(c, [(x + 352, 912 + yy), (x + 396, 912 + yy), (x + 404, 852 + yy), (x + 344, 852 + yy)]); fill(c, hx("23424A"), 1, 5); rr(c, x + 336, 840 + yy, 76, 18, 7); fill(c, hx("E8B23A"), 1, 4)
         c.new_path(); c.arc(x + 262, 914 + yy, 26, math.pi, TAU); c.close_path(); fill(c, hx("E8B23A"), 1, 4)
         rr(c, x, 868 + yy, 166, 210, 14); fill(c, hx("8E2F3C"), 1, 5); rr(c, x - 12, 852 + yy, 190, 26, 10); fill(c, hx("5E1E2A"), 1, 4); rr(c, x + 34, 900 + yy, 98, 72, 8); fill(c, hx("FFDF8E"), 1, 4); glow(c, x + 83, 936 + yy, 110, "FFD27A", 0.3)
+        c.save(); rr(c, x + 37, 903 + yy, 92, 66, 6); c.clip(); dx, dy = x + 88, 940 + yy   # the driver, in plain sight in every part
+        rr(c, dx - 27, dy + 14, 54, 40, 14); fill(c, hx("2C3A5E"), 1, 3); oval(c, dx, dy, 15, 17); fill(c, SKIN["brown"], 1, 3); rr(c, dx - 17, dy + 5, 35, 13, 6); fill(c, hx("C2453F"), 1, 3); rr(c, dx - 17, dy - 22, 34, 14, 6); fill(c, hx("23273D"), 1, 3); rr(c, dx + 4, dy - 12, 22, 5, 2); fill(c, hx("23273D"), 1, 2)
+        if two: ix = dx - 33; rr(c, ix - 20, dy + 20, 44, 40, 12); fill(c, hx("2FA9A0"), 1, 3); rr(c, ix - 17, dy - 8, 34, 34, 12); fill(c, hx("2A1812"), 1, 3); oval(c, ix, dy + 6, 13, 15); fill(c, SKIN["brown"], 1, 3); oval(c, ix, dy - 6, 21, 4); fill(c, hx("F2B632"), 1, 2); rr(c, ix - 12, dy - 20, 24, 14, 6); fill(c, hx("F2B632"), 1, 2)   # Ivy rides up front
+        c.restore()
         rr(c, x + 6, 1040 + yy, 450, 42, 10); fill(c, hx("23424A"), 1, 4); oval(c, front - 20, 968 + yy, 17, 21); fill(c, hx("FFF3C4"), 1, 4)
         an = went / 40; P = [x + 70, x + 175, x + 280]
         for q in P: wheel(c, q, 1094, 40, an)
@@ -360,7 +364,50 @@ def w_station(c, t):
     g = cairo.RadialGradient(W / 2, 900, 430, W / 2, 900, 1080); g.add_color_stop_rgba(0, 0.9, 0.95, 1, 0); g.add_color_stop_rgba(0.55, 0.9, 0.95, 1, 0.25); g.add_color_stop_rgba(1, 0.95, 0.98, 1, 0.9); c.set_source(g); c.paint()
 
 
-WORLDS = {"night-train": w_nighttrain, "night-stopped": lambda c, t: w_nighttrain(c, t, still=True), "night-tunnel": lambda c, t: w_nighttrain(c, t, True), "train-outside": w_trainoutside, "train-stopping": lambda c, t: w_trainoutside(c, t, True), "station": w_station, "dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
+def platform_back(c, t):
+    sky(c, (0, "060A1E"), (0.45, "1B2C63"), (0.62, "39549B"), (1, "39549B")); stars(c, t, 600); hills(c, 1000, 80, "24376E", 4)
+    for x, s in ((700, 300), (900, 360), (1040, 300)): pine(c, x, 1180, s, "0F1B40")
+
+
+def platform_floor(c):
+    c.rectangle(0, 1168, W, H); c.set_source_rgb(*hx("DCE6F8")); c.fill(); c.rectangle(0, 1168, W, 10); c.set_source_rgb(*hx("F6F9FF")); c.fill()
+    for x, y, r in ((130, 1290, 70), (520, 1380, 90), (900, 1270, 60), (700, 1420, 80)): oval(c, x, y, r, 8); c.set_source_rgba(*hx("B9C9EA"), 0.6); c.fill()
+    c.rectangle(0, 1455, W, 16); c.set_source_rgb(*hx("E8B23A")); c.fill(); c.rectangle(0, 1471, W, H); c.set_source_rgb(*hx("2B2438")); c.fill()
+
+
+def w_platform(c, t):
+    """The platform. On the left the train stands with its door open, on the right a shelter with a dry roof, and a signal showing red."""
+    platform_back(c, t)
+    rr(c, 560, 560, 14, 620, 4); fill(c, hx("23273D"), 1, 4); rr(c, 536, 520, 62, 130, 16); fill(c, hx("23273D"), 1, 4); glow(c, 567, 556, 150, "FF5548", 0.6 + 0.12 * math.sin(t * 4)); oval(c, 567, 556, 20, 20); fill(c, hx("FF5B4D"), 1, 3); oval(c, 567, 614, 20, 20); fill(c, hx("27443A"), 1, 3)   # the red signal
+    rr(c, -60, 560, 560, 590, 40); fill(c, hx("8E2F3C"), 1, 6); rr(c, -80, 536, 600, 46, 20); fill(c, hx("5E1E2A"), 1, 5); rr(c, -80, 522, 600, 22, 11); c.set_source_rgb(*hx("EEF4FF")); c.fill(); c.rectangle(-60, 1040, 557, 16); c.set_source_rgb(*hx("E8B23A")); c.fill()
+    rr(c, 92, 660, 206, 512, 14); fill(c, hx("C9962F"), 1, 5); rr(c, 108, 676, 174, 500, 8); fill(c, hx("FFD98A"), 1, 4); rr(c, 108, 900, 174, 276, 2); c.set_source_rgba(*hx("B5703C"), 0.55); c.fill(); glow(c, 195, 900, 330, "FFD27A", 0.4)
+    rr(c, 340, 690, 126, 180, 14); fill(c, hx("FFDF8E"), 1, 5); c.rectangle(398, 692, 9, 176); c.set_source_rgb(*hx("5E1E2A")); c.fill(); rr(c, -30, 690, 86, 180, 14); fill(c, hx("FFDF8E"), 1, 5)
+    platform_floor(c); rr(c, 84, 1166, 222, 26, 6); fill(c, hx("5B4A5E"), 1, 4)
+    c.save(); c.translate(195, 1260); c.scale(1, 0.25); glow(c, 0, 0, 260, "FFD27A", 0.65); c.restore()
+    snow(c, t, 0, 0, W, 1460, 120, 150, -90, 7)
+    for k in range(4): rr(c, 690 + k * 110, 640, 90, 530, 4); fill(c, hx("3B5570"), 1, 4)   # the shelter: dry underneath
+    for x in (668, 1040): rr(c, x, 600, 24, 600, 5); fill(c, hx("23273D"), 1, 4)
+    poly(c, [(610, 616), (1130, 616), (1130, 540), (690, 540)]); fill(c, hx("7A4526"), 1, 5); poly(c, [(600, 600), (690, 512), (1130, 512), (1130, 556), (700, 556)]); fill(c, hx("F4F8FF"), 1, 4)
+    c.rectangle(856, 616, 6, 40); c.set_source_rgb(*hx("23273D")); c.fill(); glow(c, 859, 690, 330, "FFD27A", 0.5); oval(c, 859, 682, 26, 28); fill(c, hx("FFE7B0"), 1, 4)
+    oval(c, 870, 1330, 330, 105); c.set_source_rgba(*hx("8FA3CC"), 0.5); c.fill()
+
+
+def w_engine(c, t):
+    """The front end of the platform: the big engine with an open cab, where the driver climbs down."""
+    platform_back(c, t); sm = t * 0.5 % 1
+    for k in range(7): a = (k + sm) / 7; oval(c, 905 - 90 * a + 14 * math.sin(k * 2), 470 - 360 * a, 50 + 70 * a, 46 + 60 * a); c.set_source_rgba(0.86, 0.9, 1, 0.45 * (1 - a)); c.fill()
+    rr(c, 430, 700, 640, 330, 130); fill(c, hx("2C5A63"), 1, 6)
+    for x in (560, 740): c.rectangle(x, 703, 20, 324); c.set_source_rgb(*hx("E8B23A")); c.fill()
+    poly(c, [(860, 704), (950, 704), (970, 560), (840, 560)]); fill(c, hx("23424A"), 1, 6); rr(c, 822, 530, 166, 40, 12); fill(c, hx("E8B23A"), 1, 5); oval(c, 1050, 800, 34, 42); fill(c, hx("FFF3C4"), 1, 5); glow(c, 1060, 800, 300, "FFE9A8", 0.55)
+    rr(c, 90, 590, 370, 590, 24); fill(c, hx("8E2F3C"), 1, 6); rr(c, 60, 552, 430, 52, 20); fill(c, hx("5E1E2A"), 1, 5); rr(c, 60, 536, 430, 24, 12); c.set_source_rgb(*hx("EEF4FF")); c.fill()
+    rr(c, 168, 650, 214, 530, 14); fill(c, hx("C9962F"), 1, 5); rr(c, 184, 666, 182, 520, 8); fill(c, hx("FFD08A"), 1, 4); glow(c, 275, 980, 260, "FF8A3C", 0.55)
+    rr(c, 440, 1020, 640, 60, 14); fill(c, hx("23424A"), 1, 5)
+    for x in (600, 800, 1000): wheel(c, x, 1120, 84, 0.4)
+    platform_floor(c); rr(c, 160, 1160, 230, 26, 6); fill(c, hx("5B4A5E"), 1, 4); c.save(); c.translate(275, 1260); c.scale(1, 0.25); glow(c, 0, 0, 280, "FFB060", 0.6); c.restore()
+    snow(c, t, 0, 0, W, 1460, 110, 150, -90, 7)
+
+
+WORLDS = {"platform": w_platform, "engine": w_engine, "night-train": w_nighttrain, "night-stopped": lambda c, t: w_nighttrain(c, t, still=True), "night-tunnel": lambda c, t: w_nighttrain(c, t, True), "train-outside": w_trainoutside, "train-stopping": lambda c, t: w_trainoutside(c, t, True), "train-outside-two": lambda c, t: w_trainoutside(c, t, False, True), "station": w_station, "dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
           "table": w_table, "table-blindfold": lambda c, t: w_table(c, t, True)}
 
 
@@ -814,7 +861,22 @@ def p_smudge(c, x, y, w, h, a, t, v, col, e):
     for k in range(40): p = k / 39; oval(c, x - w * 0.42 + p * w * 0.86, y + math.sin(p * 5) * h * 0.05 + (k % 3 - 1) * h * 0.1, w * 0.07, h * (0.3 - 0.14 * p)); c.set_source_rgba(*hx("27408B"), a * 0.13 * (1 - 0.7 * p)); c.fill()
 
 
-PROPS = {"lid": (186, 150, p_lid), "seatbox": (204, 90, p_seatbox), "plaque": (196, 84, p_plaque), "coat": (104, 150, p_coat), "smudge": (330, 110, p_smudge), "panel": (40, 40, p_panel), "gem": (600, 600, p_gem), "bluestar": (300, 300, p_bluestar), "jewelbox": (200, 170, p_jewelbox), "letter": (860, 520, p_letter), "sack": (190, 210, p_sack), "eyes": (70, 40, p_eyes), "helmet": (116, 74, p_helmet), "oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
+def p_strawhat(c, x, y, w, h, a, t, v, col, e):
+    """The straw hat Gus left behind, upside down. value "ticket" = a ticket sticks out of it."""
+    b = hx("E6C26B"); c.new_path(); c.arc(x, y, w * 0.28, 0, math.pi); c.close_path(); fill(c, b, a, 6); oval(c, x, y, w * 0.5, h * 0.2); fill(c, b, a, 6); oval(c, x, y, w * 0.28, h * 0.11); fill(c, hx("8A6A34"), a, 5)
+    if v == "ticket": c.save(); c.rectangle(x - w, y - h * 2, 2 * w, h * 2.02); c.clip(); c.translate(x + w * 0.03, y - h * 0.1); c.rotate(0.14); rr(c, -w * 0.11, -h * 0.34, w * 0.22, h * 0.5, 6); fill(c, hx("F3E3B3"), a, 5); rr(c, -w * 0.08, -h * 0.26, w * 0.16, h * 0.06, 3); c.set_source_rgba(*hx("2C5A63"), a); c.fill(); c.restore()
+
+
+def p_ticket(c, x, y, w, h, a, t, v, col, e):
+    """A paper ticket. value = lines, a new line with \\n; the last line is the name."""
+    c.save(); c.translate(x, y); c.rotate(-0.04); rr(c, -w / 2 + 10, -h / 2 + 14, w, h, 20); c.set_source_rgba(0, 0, 0, 0.35 * a); c.fill(); rr(c, -w / 2, -h / 2, w, h, 20); fill(c, hx("F3E3B3"), a, 6)
+    for d in (-1, 1): oval(c, d * w / 2, 0, 26, 26); fill(c, hx("1C2547"), a, 5)
+    rr(c, -w / 2 + 44, -h / 2 + 26, w - 88, h * 0.27, 10); c.set_source_rgba(*hx("2C5A63"), a); c.fill(); ls = str(v or "").split("\n")
+    for q, yy, s, cc in zip(ls, (-h * 0.235, h * 0.05, h * 0.33), (h * 0.16, h * 0.13, h * 0.19), ((1, 1, 1), INK, hx("B3373F"))): word(c, q, 0, yy, s, cc, a, False)
+    c.restore()
+
+
+PROPS = {"strawhat": (560, 400, p_strawhat), "ticket": (800, 430, p_ticket), "lid": (186, 150, p_lid), "seatbox": (204, 90, p_seatbox), "plaque": (196, 84, p_plaque), "coat": (104, 150, p_coat), "smudge": (330, 110, p_smudge), "panel": (40, 40, p_panel), "gem": (600, 600, p_gem), "bluestar": (300, 300, p_bluestar), "jewelbox": (200, 170, p_jewelbox), "letter": (860, 520, p_letter), "sack": (190, 210, p_sack), "eyes": (70, 40, p_eyes), "helmet": (116, 74, p_helmet), "oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
          "clock": (200, 200, p_clock), "sundial": (200, 240, p_sundial), "cat": (190, 200, p_cat), "birthday": (240, 220, p_birthday), "stool": (320, 190, p_stool), "shade": (40, 40, p_shade), "bubble": (600, 160, p_bubble), "bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
