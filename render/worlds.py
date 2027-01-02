@@ -356,11 +356,9 @@ def w_station(c, t):
     sky(c, (0, "060A1E"), (0.45, "1B2C63"), (0.62, "39549B"), (1, "39549B")); stars(c, t); hills(c, 1000, 80, "24376E", 4); hills(c, 1090, 40, "1A2A58", 5)
     for x, s in ((70, 300), (190, 210), (960, 260), (1050, 330)): pine(c, x, 1180, s, "0F1B40")
     c.rectangle(0, 1180, W, H); c.set_source_rgb(*hx("DCE6F8")); c.fill(); c.rectangle(0, 1180, W, 12); c.set_source_rgb(*hx("F6F9FF")); c.fill(); c.rectangle(0, 1330, W, 14); c.set_source_rgb(*hx("E8B23A")); c.fill(); c.rectangle(0, 1344, W, H); c.set_source_rgb(*hx("2B2438")); c.fill()
-    fl = 1 + 0.03 * math.sin(t * 9); glow(c, 300, 660, 520 * fl, "FFD27A", 0.5); rr(c, 290, 690, 20, 500, 6); fill(c, hx("23273D"), 1, 4); poly(c, [(262, 700), (338, 700), (322, 610), (278, 610)]); fill(c, hx("FFE7B0"), 1, 5); rr(c, 256, 590, 88, 24, 8); fill(c, hx("23273D"), 1, 4)
-    c.save(); c.translate(300, 1215); c.scale(1, 0.16); glow(c, 0, 0, 300, "FFD27A", 0.6); c.restore()
-    rr(c, 770, 1080, 240, 24, 8); fill(c, hx("7A4526"), 1, 4); rr(c, 770, 1120, 240, 24, 8); fill(c, hx("7A4526"), 1, 4)
-    for x in (800, 970): rr(c, x, 1076, 16, 130, 4); fill(c, hx("23273D"), 1, 3)
+    c.save(); c.translate(-370, 0); signal(c, t); c.restore()
     snow(c, t, 0, 0, W, 1500, 120, 150, -90, 7)
+    c.save(); c.translate(-299, 0); shelter(c); c.restore()
     g = cairo.RadialGradient(W / 2, 900, 430, W / 2, 900, 1080); g.add_color_stop_rgba(0, 0.9, 0.95, 1, 0); g.add_color_stop_rgba(0.55, 0.9, 0.95, 1, 0.25); g.add_color_stop_rgba(1, 0.95, 0.98, 1, 0.9); c.set_source(g); c.paint()
 
 
@@ -375,20 +373,28 @@ def platform_floor(c):
     c.rectangle(0, 1455, W, 16); c.set_source_rgb(*hx("E8B23A")); c.fill(); c.rectangle(0, 1471, W, H); c.set_source_rgb(*hx("2B2438")); c.fill()
 
 
+def shelter(c):
+    for k in range(4): rr(c, 690 + k * 110, 640, 90, 530, 4); fill(c, hx("3B5570"), 1, 4)   # the shelter: dry underneath
+    for x in (668, 1040): rr(c, x, 600, 24, 600, 5); fill(c, hx("23273D"), 1, 4)
+    poly(c, [(610, 616), (1130, 616), (1130, 540), (690, 540)]); fill(c, hx("7A4526"), 1, 5); poly(c, [(600, 600), (690, 512), (1130, 512), (1130, 556), (700, 556)]); fill(c, hx("F4F8FF"), 1, 4)
+    c.rectangle(856, 616, 6, 40); c.set_source_rgb(*hx("23273D")); c.fill(); glow(c, 859, 690, 330, "FFD27A", 0.5); oval(c, 859, 682, 26, 28); fill(c, hx("FFE7B0"), 1, 4)
+
+
+def signal(c, t):
+    rr(c, 560, 560, 14, 620, 4); fill(c, hx("23273D"), 1, 4); rr(c, 536, 520, 62, 130, 16); fill(c, hx("23273D"), 1, 4); glow(c, 567, 556, 150, "FF5548", 0.6 + 0.12 * math.sin(t * 4)); oval(c, 567, 556, 20, 20); fill(c, hx("FF5B4D"), 1, 3); oval(c, 567, 614, 20, 20); fill(c, hx("27443A"), 1, 3)   # the red signal
+
+
 def w_platform(c, t):
     """The platform. On the left the train stands with its door open, on the right a shelter with a dry roof, and a signal showing red."""
     platform_back(c, t)
-    rr(c, 560, 560, 14, 620, 4); fill(c, hx("23273D"), 1, 4); rr(c, 536, 520, 62, 130, 16); fill(c, hx("23273D"), 1, 4); glow(c, 567, 556, 150, "FF5548", 0.6 + 0.12 * math.sin(t * 4)); oval(c, 567, 556, 20, 20); fill(c, hx("FF5B4D"), 1, 3); oval(c, 567, 614, 20, 20); fill(c, hx("27443A"), 1, 3)   # the red signal
+    signal(c, t)
     rr(c, -60, 560, 560, 590, 40); fill(c, hx("8E2F3C"), 1, 6); rr(c, -80, 536, 600, 46, 20); fill(c, hx("5E1E2A"), 1, 5); rr(c, -80, 522, 600, 22, 11); c.set_source_rgb(*hx("EEF4FF")); c.fill(); c.rectangle(-60, 1040, 557, 16); c.set_source_rgb(*hx("E8B23A")); c.fill()
     rr(c, 92, 660, 206, 512, 14); fill(c, hx("C9962F"), 1, 5); rr(c, 108, 676, 174, 500, 8); fill(c, hx("FFD98A"), 1, 4); rr(c, 108, 900, 174, 276, 2); c.set_source_rgba(*hx("B5703C"), 0.55); c.fill(); glow(c, 195, 900, 330, "FFD27A", 0.4)
     rr(c, 340, 690, 126, 180, 14); fill(c, hx("FFDF8E"), 1, 5); c.rectangle(398, 692, 9, 176); c.set_source_rgb(*hx("5E1E2A")); c.fill(); rr(c, -30, 690, 86, 180, 14); fill(c, hx("FFDF8E"), 1, 5)
     platform_floor(c); rr(c, 84, 1166, 222, 26, 6); fill(c, hx("5B4A5E"), 1, 4)
     c.save(); c.translate(195, 1260); c.scale(1, 0.25); glow(c, 0, 0, 260, "FFD27A", 0.65); c.restore()
     snow(c, t, 0, 0, W, 1460, 120, 150, -90, 7)
-    for k in range(4): rr(c, 690 + k * 110, 640, 90, 530, 4); fill(c, hx("3B5570"), 1, 4)   # the shelter: dry underneath
-    for x in (668, 1040): rr(c, x, 600, 24, 600, 5); fill(c, hx("23273D"), 1, 4)
-    poly(c, [(610, 616), (1130, 616), (1130, 540), (690, 540)]); fill(c, hx("7A4526"), 1, 5); poly(c, [(600, 600), (690, 512), (1130, 512), (1130, 556), (700, 556)]); fill(c, hx("F4F8FF"), 1, 4)
-    c.rectangle(856, 616, 6, 40); c.set_source_rgb(*hx("23273D")); c.fill(); glow(c, 859, 690, 330, "FFD27A", 0.5); oval(c, 859, 682, 26, 28); fill(c, hx("FFE7B0"), 1, 4)
+    shelter(c)
     oval(c, 870, 1330, 330, 105); c.set_source_rgba(*hx("8FA3CC"), 0.5); c.fill()
 
 
