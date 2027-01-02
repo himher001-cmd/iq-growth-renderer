@@ -1,0 +1,15 @@
+[
+ {"story": "The Night Train", "parts": [
+  {"id": "PZL-STORY-01-1", "file": "night_train_1.json", "stop": "Then one of you knows where it is.",
+   "question": "The Night Train, part 1. Who took the Blue Star from a locked box on a moving train?", "answer": "Tom, the guard. He says he heard the necklace rattling, but it was wrapped too tight to move.",
+   "title": "Who Took the Blue Star? The Night Train, Part 1 | Detective Ivy Mystery",
+   "caption": "A diamond vanishes from a locked box, on a train nobody can leave.\nOne of them is lying. Who do you think did it?\n▶ Full episode on YouTube: IQ Growth\n#mystery #detective #whodunit #animatedstory"},
+  {"id": "PZL-STORY-01-2", "file": "night_train_2.json", "stop": "My mother is alive?",
+   "question": "The Night Train, part 2. Rosa vanished from a locked train. And who wrote the fake line on the letter?", "answer": "Gus. He says he cannot read, but he read the window sign out loud.",
+   "title": "She Vanished From a Locked Train. The Night Train, Part 2 | Detective Ivy Mystery",
+   "caption": "Rosa disappeared from a train that never stopped.\nAnd someone on board is not who they say they are.\n▶ Full episode on YouTube: IQ Growth\n#mystery #detective #whodunit #animatedstory"},
+  {"id": "PZL-STORY-01-3", "file": "night_train_3.json", "stop": "What was it? You have five seconds.",
+   "question": "The Night Train, the final part. Is the woman on the platform really Ivy's mother?", "answer": "No. She told Rosa to stay back, but Ivy's mother trusts Rosa. The real mother was driving the train.",
+   "title": "Is That Really Her Mother? The Night Train, Final Part | Detective Ivy Mystery",
+   "caption": "Ivy's mother has been missing for ten years. Tonight she is standing on the platform. Or is she?\nDid you catch what gave her away?\n▶ Full episode on YouTube: IQ Growth\n#mystery #detective #whodunit #animatedstory"}]}
+]

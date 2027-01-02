@@ -1,0 +1,542 @@
+[
+ {
+  "id": "PZL-MATH-001",
+  "image": "pictures/math-001.jpg",
+  "kind": "vees",
+  "question": "4 and 5 make 29, 9 and 4 make 25, 4 and 6 make 40. What do 4 and 3 make?",
+  "answer": 13,
+  "why": "Multiply the second number by itself, then add the first. 5 × 5 + 4 = 29, so 3 × 3 + 4 = 13.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 13\nMultiply the second number by itself, then add the first. 5 × 5 + 4 = 29, so 3 × 3 + 4 = 13.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-002",
+  "image": "pictures/math-002.jpg",
+  "kind": "shapes",
+  "question": "star + star + star = 24; star + circle + circle = 16; circle + square + square = 22; square + star × circle = ??",
+  "answer": 41,
+  "why": "One star is 8, one circle is 4 and one square is 9. Multiply before you add: 9 + 8 × 4 = 41.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 41\nOne star is 8, one circle is 4 and one square is 9. Multiply before you add: 9 + 8 × 4 = 41.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-003",
+  "image": "pictures/math-003.jpg",
+  "kind": "sums",
+  "question": "8 + 4 = 80, 6 + 8 = 100, 7 + 2 = 53, 8 + 2 = ?",
+  "answer": 68,
+  "why": "Multiply each number by itself, then add. 8 × 8 + 4 × 4 = 80, so 8 × 8 + 2 × 2 = 68.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 68\nMultiply each number by itself, then add. 8 × 8 + 4 × 4 = 80, so 8 × 8 + 2 × 2 = 68.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-004",
+  "image": "pictures/math-004.jpg",
+  "kind": "order",
+  "question": "15 − 2 × 3 + 9 = ?",
+  "answer": 18,
+  "why": "Multiply and divide before you add and subtract: 15 − 6 + 9 = 18.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 18\nMultiply and divide before you add and subtract: 15 − 6 + 9 = 18.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-005",
+  "image": "pictures/math-005.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (3, 2, 4) = 5, (5, 3, 9) = 22, (4, 6, 9) = 50, (9, 4, 6) = ?",
+  "answer": 15,
+  "why": "Multiply the two bottom numbers, then take away the top one. 2 × 4 − 3 = 5, so 4 × 6 − 9 = 15.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 15\nMultiply the two bottom numbers, then take away the top one. 2 × 4 − 3 = 5, so 4 × 6 − 9 = 15.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-006",
+  "image": "pictures/math-006.jpg",
+  "kind": "next",
+  "question": "4, 5, 9, 14, 23, ?",
+  "answer": 37,
+  "why": "Add the last two numbers to get the next one. So 23 is followed by 37.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 37\nAdd the last two numbers to get the next one. So 23 is followed by 37.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-007",
+  "image": "pictures/math-007.jpg",
+  "kind": "vees",
+  "question": "8 and 6 make 56, 3 and 7 make 24, 3 and 5 make 18. What do 9 and 3 make?",
+  "answer": 36,
+  "why": "Multiply the two numbers, then add the first one. 8 × 6 + 8 = 56, so 9 × 3 + 9 = 36.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 36\nMultiply the two numbers, then add the first one. 8 × 6 + 8 = 56, so 9 × 3 + 9 = 36.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-008",
+  "image": "pictures/math-008.jpg",
+  "kind": "shapes",
+  "question": "circle + circle + circle = 12; circle + triangle + triangle = 24; triangle + star + star = 22; star + circle × triangle = ??",
+  "answer": 46,
+  "why": "One circle is 4, one triangle is 10 and one star is 6. Multiply before you add: 6 + 4 × 10 = 46.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 46\nOne circle is 4, one triangle is 10 and one star is 6. Multiply before you add: 6 + 4 × 10 = 46.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-009",
+  "image": "pictures/math-009.jpg",
+  "kind": "sums",
+  "question": "7 + 9 = 54, 4 + 5 = 15, 8 + 6 = 42, 2 + 8 = ?",
+  "answer": 8,
+  "why": "Multiply the two numbers, then take away the second one. 7 × 9 − 9 = 54, so 2 × 8 − 8 = 8.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 8\nMultiply the two numbers, then take away the second one. 7 × 9 − 9 = 54, so 2 × 8 − 8 = 8.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-010",
+  "image": "pictures/math-010.jpg",
+  "kind": "order",
+  "question": "14 − 3 × 3 + 3 = ?",
+  "answer": 8,
+  "why": "Multiply and divide before you add and subtract: 14 − 9 + 3 = 8.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 8\nMultiply and divide before you add and subtract: 14 − 9 + 3 = 8.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-011",
+  "image": "pictures/math-011.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (8, 4, 2) = 34, (2, 6, 5) = 17, (4, 3, 7) = 19, (8, 2, 4) = ?",
+  "answer": 20,
+  "why": "Multiply the top and left numbers, then add the right one. 8 × 4 + 2 = 34, so 8 × 2 + 4 = 20.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 20\nMultiply the top and left numbers, then add the right one. 8 × 4 + 2 = 34, so 8 × 2 + 4 = 20.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-012",
+  "image": "pictures/math-012.jpg",
+  "kind": "next",
+  "question": "1, 5, 10, 16, 23, ?",
+  "answer": 31,
+  "why": "The gap grows by 1 each time: +4, +5, +6, +7, +8. So 23 is followed by 31.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 31\nThe gap grows by 1 each time: +4, +5, +6, +7, +8. So 23 is followed by 31.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-013",
+  "image": "pictures/math-013.jpg",
+  "kind": "vees",
+  "question": "5 and 7 make 40, 7 and 6 make 49, 7 and 2 make 21. What do 5 and 3 make?",
+  "answer": 20,
+  "why": "Multiply the two numbers, then add the first one. 5 × 7 + 5 = 40, so 5 × 3 + 5 = 20.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 20\nMultiply the two numbers, then add the first one. 5 × 7 + 5 = 40, so 5 × 3 + 5 = 20.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-014",
+  "image": "pictures/math-014.jpg",
+  "kind": "shapes",
+  "question": "star + star + star = 6; star + triangle + triangle = 20; triangle + square + square = 21; star + triangle × square = ??",
+  "answer": 56,
+  "why": "One star is 2, one triangle is 9 and one square is 6. Multiply before you add: 2 + 9 × 6 = 56.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 56\nOne star is 2, one triangle is 9 and one square is 6. Multiply before you add: 2 + 9 × 6 = 56.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-015",
+  "image": "pictures/math-015.jpg",
+  "kind": "sums",
+  "question": "8 + 7 = 55, 9 + 7 = 62, 3 + 2 = 5, 4 + 7 = ?",
+  "answer": 27,
+  "why": "Multiply the two numbers, then take away 1. 8 × 7 − 1 = 55, so 4 × 7 − 1 = 27.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 27\nMultiply the two numbers, then take away 1. 8 × 7 − 1 = 55, so 4 × 7 − 1 = 27.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-016",
+  "image": "pictures/math-016.jpg",
+  "kind": "order",
+  "question": "12 + 4 × 5 − 6 = ?",
+  "answer": 26,
+  "why": "Multiply and divide before you add and subtract: 12 + 20 − 6 = 26.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 26\nMultiply and divide before you add and subtract: 12 + 20 − 6 = 26.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-017",
+  "image": "pictures/math-017.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (6, 3, 9) = 33, (2, 9, 5) = 47, (3, 7, 9) = 66, (5, 8, 6) = ?",
+  "answer": 53,
+  "why": "Multiply the two bottom numbers, then add the top one. 3 × 9 + 6 = 33, so 8 × 6 + 5 = 53.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 53\nMultiply the two bottom numbers, then add the top one. 3 × 9 + 6 = 33, so 8 × 6 + 5 = 53.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-018",
+  "image": "pictures/math-018.jpg",
+  "kind": "next",
+  "question": "7, 16, 34, 70, 142, ?",
+  "answer": 286,
+  "why": "Double the number, then add 2. So 142 is followed by 286.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 286\nDouble the number, then add 2. So 142 is followed by 286.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-019",
+  "image": "pictures/math-019.jpg",
+  "kind": "vees",
+  "question": "7 and 5 make 34, 3 and 8 make 23, 8 and 2 make 15. What do 6 and 8 make?",
+  "answer": 47,
+  "why": "Multiply the two numbers, then take away 1. 7 × 5 − 1 = 34, so 6 × 8 − 1 = 47.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 47\nMultiply the two numbers, then take away 1. 7 × 5 − 1 = 34, so 6 × 8 − 1 = 47.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-020",
+  "image": "pictures/math-020.jpg",
+  "kind": "shapes",
+  "question": "circle + circle + circle = 6; circle + square + square = 22; square + triangle + triangle = 16; triangle + circle × square = ??",
+  "answer": 23,
+  "why": "One circle is 2, one square is 10 and one triangle is 3. Multiply before you add: 3 + 2 × 10 = 23.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 23\nOne circle is 2, one square is 10 and one triangle is 3. Multiply before you add: 3 + 2 × 10 = 23.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-021",
+  "image": "pictures/math-021.jpg",
+  "kind": "sums",
+  "question": "2 + 5 = 14, 9 + 6 = 135, 9 + 2 = 99, 3 + 8 = ?",
+  "answer": 33,
+  "why": "Add the two numbers, then multiply by the first one. 2 × (2 + 5) = 14, so 3 × (3 + 8) = 33.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 33\nAdd the two numbers, then multiply by the first one. 2 × (2 + 5) = 14, so 3 × (3 + 8) = 33.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-022",
+  "image": "pictures/math-022.jpg",
+  "kind": "order",
+  "question": "6 ÷ 3 + 6 × 8 = ?",
+  "answer": 50,
+  "why": "Multiply and divide before you add and subtract: 2 + 48 = 50.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 50\nMultiply and divide before you add and subtract: 2 + 48 = 50.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-023",
+  "image": "pictures/math-023.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (7, 3, 6) = 63, (3, 4, 8) = 36, (5, 8, 3) = 55, (6, 3, 5) = ?",
+  "answer": 48,
+  "why": "Add the two bottom numbers, then multiply by the top one. 7 × (3 + 6) = 63, so 6 × (3 + 5) = 48.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 48\nAdd the two bottom numbers, then multiply by the top one. 7 × (3 + 6) = 63, so 6 × (3 + 5) = 48.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-024",
+  "image": "pictures/math-024.jpg",
+  "kind": "next",
+  "question": "5, 11, 10, 16, 15, ?",
+  "answer": 21,
+  "why": "It goes up 6, then down 1, over and over. So 15 is followed by 21.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 21\nIt goes up 6, then down 1, over and over. So 15 is followed by 21.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-025",
+  "image": "pictures/math-025.jpg",
+  "kind": "vees",
+  "question": "9 and 5 make 54, 4 and 5 make 24, 5 and 2 make 15. What do 3 and 2 make?",
+  "answer": 9,
+  "why": "Multiply the two numbers, then add the first one. 9 × 5 + 9 = 54, so 3 × 2 + 3 = 9.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 9\nMultiply the two numbers, then add the first one. 9 × 5 + 9 = 54, so 3 × 2 + 3 = 9.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-026",
+  "image": "pictures/math-026.jpg",
+  "kind": "shapes",
+  "question": "triangle + triangle + triangle = 27; triangle + square + square = 17; square + star + star = 24; star + triangle × square = ??",
+  "answer": 46,
+  "why": "One triangle is 9, one square is 4 and one star is 10. Multiply before you add: 10 + 9 × 4 = 46.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 46\nOne triangle is 9, one square is 4 and one star is 10. Multiply before you add: 10 + 9 × 4 = 46.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-027",
+  "image": "pictures/math-027.jpg",
+  "kind": "sums",
+  "question": "6 + 9 = 63, 5 + 6 = 36, 9 + 5 = 50, 4 + 8 = ?",
+  "answer": 40,
+  "why": "Multiply the two numbers, then add the second one. 6 × 9 + 9 = 63, so 4 × 8 + 8 = 40.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 40\nMultiply the two numbers, then add the second one. 6 × 9 + 9 = 63, so 4 × 8 + 8 = 40.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-028",
+  "image": "pictures/math-028.jpg",
+  "kind": "order",
+  "question": "10 × 5 + 2 × 0 + 7 = ?",
+  "answer": 57,
+  "why": "Multiply and divide before you add and subtract: 50 + 0 + 7 = 57.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 57\nMultiply and divide before you add and subtract: 50 + 0 + 7 = 57.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-029",
+  "image": "pictures/math-029.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (6, 5, 7) = 29, (3, 7, 2) = 11, (3, 9, 5) = 42, (7, 9, 6) = ?",
+  "answer": 47,
+  "why": "Multiply the two bottom numbers, then take away the top one. 5 × 7 − 6 = 29, so 9 × 6 − 7 = 47.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 47\nMultiply the two bottom numbers, then take away the top one. 5 × 7 − 6 = 29, so 9 × 6 − 7 = 47.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-030",
+  "image": "pictures/math-030.jpg",
+  "kind": "next",
+  "question": "5, 7, 12, 20, 31, ?",
+  "answer": 45,
+  "why": "The gap grows by 3 each time: +2, +5, +8, +11, +14. So 31 is followed by 45.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 45\nThe gap grows by 3 each time: +2, +5, +8, +11, +14. So 31 is followed by 45.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-031",
+  "image": "pictures/math-031.jpg",
+  "kind": "vees",
+  "question": "2 and 7 make 16, 2 and 5 make 12, 4 and 6 make 28. What do 6 and 8 make?",
+  "answer": 54,
+  "why": "Multiply the two numbers, then add the first one. 2 × 7 + 2 = 16, so 6 × 8 + 6 = 54.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 54\nMultiply the two numbers, then add the first one. 2 × 7 + 2 = 16, so 6 × 8 + 6 = 54.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-032",
+  "image": "pictures/math-032.jpg",
+  "kind": "shapes",
+  "question": "triangle + triangle + triangle = 18; triangle + circle + circle = 10; circle + star + star = 18; circle + star × triangle = ??",
+  "answer": 50,
+  "why": "One triangle is 6, one circle is 2 and one star is 8. Multiply before you add: 2 + 8 × 6 = 50.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 50\nOne triangle is 6, one circle is 2 and one star is 8. Multiply before you add: 2 + 8 × 6 = 50.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-033",
+  "image": "pictures/math-033.jpg",
+  "kind": "sums",
+  "question": "4 + 2 = 4, 8 + 9 = 64, 8 + 4 = 24, 4 + 8 = ?",
+  "answer": 28,
+  "why": "Multiply the two numbers, then take away the first one. 4 × 2 − 4 = 4, so 4 × 8 − 4 = 28.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 28\nMultiply the two numbers, then take away the first one. 4 × 2 − 4 = 4, so 4 × 8 − 4 = 28.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-034",
+  "image": "pictures/math-034.jpg",
+  "kind": "order",
+  "question": "34 − 6 × 5 + 3 = ?",
+  "answer": 7,
+  "why": "Multiply and divide before you add and subtract: 34 − 30 + 3 = 7.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 7\nMultiply and divide before you add and subtract: 34 − 30 + 3 = 7.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-035",
+  "image": "pictures/math-035.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (8, 7, 2) = 58, (9, 7, 4) = 67, (7, 6, 4) = 46, (6, 4, 2) = ?",
+  "answer": 26,
+  "why": "Multiply the top and left numbers, then add the right one. 8 × 7 + 2 = 58, so 6 × 4 + 2 = 26.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 26\nMultiply the top and left numbers, then add the right one. 8 × 7 + 2 = 58, so 6 × 4 + 2 = 26.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-036",
+  "image": "pictures/math-036.jpg",
+  "kind": "next",
+  "question": "6, 14, 30, 62, 126, ?",
+  "answer": 254,
+  "why": "Double the number, then add 2. So 126 is followed by 254.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 254\nDouble the number, then add 2. So 126 is followed by 254.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-037",
+  "image": "pictures/math-037.jpg",
+  "kind": "vees",
+  "question": "3 and 5 make 20, 8 and 3 make 27, 3 and 8 make 32. What do 7 and 8 make?",
+  "answer": 64,
+  "why": "Multiply the two numbers, then add the second one. 3 × 5 + 5 = 20, so 7 × 8 + 8 = 64.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 64\nMultiply the two numbers, then add the second one. 3 × 5 + 5 = 20, so 7 × 8 + 8 = 64.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-038",
+  "image": "pictures/math-038.jpg",
+  "kind": "shapes",
+  "question": "circle + circle + circle = 12; circle + triangle + triangle = 10; triangle + star + star = 21; star + circle × triangle = ??",
+  "answer": 21,
+  "why": "One circle is 4, one triangle is 3 and one star is 9. Multiply before you add: 9 + 4 × 3 = 21.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 21\nOne circle is 4, one triangle is 3 and one star is 9. Multiply before you add: 9 + 4 × 3 = 21.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-039",
+  "image": "pictures/math-039.jpg",
+  "kind": "sums",
+  "question": "2 + 4 = 6, 3 + 2 = 3, 3 + 9 = 24, 4 + 2 = ?",
+  "answer": 4,
+  "why": "Multiply the two numbers, then take away the first one. 2 × 4 − 2 = 6, so 4 × 2 − 4 = 4.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 4\nMultiply the two numbers, then take away the first one. 2 × 4 − 2 = 6, so 4 × 2 − 4 = 4.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-040",
+  "image": "pictures/math-040.jpg",
+  "kind": "order",
+  "question": "12 − 2 × 4 + 5 = ?",
+  "answer": 9,
+  "why": "Multiply and divide before you add and subtract: 12 − 8 + 5 = 9.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 9\nMultiply and divide before you add and subtract: 12 − 8 + 5 = 9.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-041",
+  "image": "pictures/math-041.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (5, 9, 6) = 75, (4, 3, 8) = 44, (7, 5, 2) = 49, (4, 3, 5) = ?",
+  "answer": 32,
+  "why": "Add the two bottom numbers, then multiply by the top one. 5 × (9 + 6) = 75, so 4 × (3 + 5) = 32.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 32\nAdd the two bottom numbers, then multiply by the top one. 5 × (9 + 6) = 75, so 4 × (3 + 5) = 32.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-042",
+  "image": "pictures/math-042.jpg",
+  "kind": "next",
+  "question": "4, 6, 10, 16, 26, ?",
+  "answer": 42,
+  "why": "Add the last two numbers to get the next one. So 26 is followed by 42.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 42\nAdd the last two numbers to get the next one. So 26 is followed by 42.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-043",
+  "image": "pictures/math-043.jpg",
+  "kind": "vees",
+  "question": "4 and 7 make 32, 9 and 7 make 72, 7 and 6 make 49. What do 8 and 9 make?",
+  "answer": 80,
+  "why": "Multiply the two numbers, then add the first one. 4 × 7 + 4 = 32, so 8 × 9 + 8 = 80.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 80\nMultiply the two numbers, then add the first one. 4 × 7 + 4 = 32, so 8 × 9 + 8 = 80.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-044",
+  "image": "pictures/math-044.jpg",
+  "kind": "shapes",
+  "question": "star + star + star = 24; star + square + square = 28; square + triangle + triangle = 18; square + triangle × star = ??",
+  "answer": 42,
+  "why": "One star is 8, one square is 10 and one triangle is 4. Multiply before you add: 10 + 4 × 8 = 42.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 42\nOne star is 8, one square is 10 and one triangle is 4. Multiply before you add: 10 + 4 × 8 = 42.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-045",
+  "image": "pictures/math-045.jpg",
+  "kind": "sums",
+  "question": "2 + 7 = 53, 7 + 9 = 130, 5 + 9 = 106, 7 + 5 = ?",
+  "answer": 74,
+  "why": "Multiply each number by itself, then add. 2 × 2 + 7 × 7 = 53, so 7 × 7 + 5 × 5 = 74.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 74\nMultiply each number by itself, then add. 2 × 2 + 7 × 7 = 53, so 7 × 7 + 5 × 5 = 74.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-046",
+  "image": "pictures/math-046.jpg",
+  "kind": "order",
+  "question": "36 ÷ 6 + 8 × 3 = ?",
+  "answer": 30,
+  "why": "Multiply and divide before you add and subtract: 6 + 24 = 30.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 30\nMultiply and divide before you add and subtract: 6 + 24 = 30.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-047",
+  "image": "pictures/math-047.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (8, 5, 9) = 37, (4, 5, 2) = 6, (7, 3, 9) = 20, (5, 9, 6) = ?",
+  "answer": 49,
+  "why": "Multiply the two bottom numbers, then take away the top one. 5 × 9 − 8 = 37, so 9 × 6 − 5 = 49.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 49\nMultiply the two bottom numbers, then take away the top one. 5 × 9 − 8 = 37, so 9 × 6 − 5 = 49.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-048",
+  "image": "pictures/math-048.jpg",
+  "kind": "next",
+  "question": "4, 9, 17, 28, 42, ?",
+  "answer": 59,
+  "why": "The gap grows by 3 each time: +5, +8, +11, +14, +17. So 42 is followed by 59.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 59\nThe gap grows by 3 each time: +5, +8, +11, +14, +17. So 42 is followed by 59.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-049",
+  "image": "pictures/math-049.jpg",
+  "kind": "vees",
+  "question": "7 and 4 make 23, 5 and 3 make 14, 2 and 3 make 11. What do 6 and 5 make?",
+  "answer": 31,
+  "why": "Multiply the second number by itself, then add the first. 4 × 4 + 7 = 23, so 5 × 5 + 6 = 31.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 31\nMultiply the second number by itself, then add the first. 4 × 4 + 7 = 23, so 5 × 5 + 6 = 31.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-050",
+  "image": "pictures/math-050.jpg",
+  "kind": "shapes",
+  "question": "square + square + square = 12; square + circle + circle = 8; circle + triangle + triangle = 14; triangle + square × circle = ??",
+  "answer": 14,
+  "why": "One square is 4, one circle is 2 and one triangle is 6. Multiply before you add: 6 + 4 × 2 = 14.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 14\nOne square is 4, one circle is 2 and one triangle is 6. Multiply before you add: 6 + 4 × 2 = 14.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-051",
+  "image": "pictures/math-051.jpg",
+  "kind": "sums",
+  "question": "8 + 4 = 40, 6 + 8 = 54, 5 + 2 = 15, 4 + 5 = ?",
+  "answer": 24,
+  "why": "Multiply the two numbers, then add the first one. 8 × 4 + 8 = 40, so 4 × 5 + 4 = 24.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 24\nMultiply the two numbers, then add the first one. 8 × 4 + 8 = 40, so 4 × 5 + 4 = 24.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-052",
+  "image": "pictures/math-052.jpg",
+  "kind": "order",
+  "question": "4 × 4 + 8 × 0 + 5 = ?",
+  "answer": 21,
+  "why": "Multiply and divide before you add and subtract: 16 + 0 + 5 = 21.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 21\nMultiply and divide before you add and subtract: 16 + 0 + 5 = 21.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-053",
+  "image": "pictures/math-053.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (8, 4, 3) = 35, (8, 2, 7) = 23, (2, 9, 4) = 22, (7, 9, 2) = ?",
+  "answer": 65,
+  "why": "Multiply the top and left numbers, then add the right one. 8 × 4 + 3 = 35, so 7 × 9 + 2 = 65.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 65\nMultiply the top and left numbers, then add the right one. 8 × 4 + 3 = 35, so 7 × 9 + 2 = 65.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-054",
+  "image": "pictures/math-054.jpg",
+  "kind": "next",
+  "question": "5, 11, 9, 15, 13, ?",
+  "answer": 19,
+  "why": "It goes up 6, then down 2, over and over. So 13 is followed by 19.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 19\nIt goes up 6, then down 2, over and over. So 13 is followed by 19.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-055",
+  "image": "pictures/math-055.jpg",
+  "kind": "vees",
+  "question": "9 and 3 make 18, 7 and 3 make 14, 6 and 7 make 36. What do 4 and 5 make?",
+  "answer": 16,
+  "why": "Multiply the two numbers, then take away the first one. 9 × 3 − 9 = 18, so 4 × 5 − 4 = 16.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 16\nMultiply the two numbers, then take away the first one. 9 × 3 − 9 = 18, so 4 × 5 − 4 = 16.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-056",
+  "image": "pictures/math-056.jpg",
+  "kind": "shapes",
+  "question": "circle + circle + circle = 27; circle + square + square = 19; square + triangle + triangle = 21; triangle + circle × square = ??",
+  "answer": 53,
+  "why": "One circle is 9, one square is 5 and one triangle is 8. Multiply before you add: 8 + 9 × 5 = 53.",
+  "caption": "What did you get? Tell us in the comments.\n.\n.\n.\n.\nAnswer: 53\nOne circle is 9, one square is 5 and one triangle is 8. Multiply before you add: 8 + 9 × 5 = 53.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-057",
+  "image": "pictures/math-057.jpg",
+  "kind": "sums",
+  "question": "6 + 4 = 40, 3 + 7 = 16, 4 + 6 = 22, 2 + 6 = ?",
+  "answer": 10,
+  "why": "Multiply the first number by itself, then add the second. 6 × 6 + 4 = 40, so 2 × 2 + 6 = 10.",
+  "caption": "Comment your answer before you check.\n.\n.\n.\n.\nAnswer: 10\nMultiply the first number by itself, then add the second. 6 × 6 + 4 = 40, so 2 × 2 + 6 = 10.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-058",
+  "image": "pictures/math-058.jpg",
+  "kind": "order",
+  "question": "18 ÷ 2 + 12 × 3 = ?",
+  "answer": 45,
+  "why": "Multiply and divide before you add and subtract: 9 + 36 = 45.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 45\nMultiply and divide before you add and subtract: 9 + 36 = 45.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-059",
+  "image": "pictures/math-059.jpg",
+  "kind": "tri",
+  "question": "Triangles (top, left, right = middle): (5, 3, 7) = 16, (5, 8, 3) = 19, (2, 3, 5) = 13, (3, 2, 9) = ?",
+  "answer": 15,
+  "why": "Multiply the two bottom numbers, then take away the top one. 3 × 7 − 5 = 16, so 2 × 9 − 3 = 15.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 15\nMultiply the two bottom numbers, then take away the top one. 3 × 7 − 5 = 16, so 2 × 9 − 3 = 15.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ },
+ {
+  "id": "PZL-MATH-060",
+  "image": "pictures/math-060.jpg",
+  "kind": "next",
+  "question": "6, 10, 7, 11, 8, ?",
+  "answer": 12,
+  "why": "It goes up 4, then down 3, over and over. So 8 is followed by 12.",
+  "caption": "Drop your answer first, then check yourself.\n.\n.\n.\n.\nAnswer: 12\nIt goes up 4, then down 3, over and over. So 8 is followed by 12.\n\nFollow IQ Growth for a new one.\n#mathpuzzle #brainteaser #mathriddle #iqtest"
+ }
+]

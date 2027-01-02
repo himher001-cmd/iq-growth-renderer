@@ -265,6 +265,10 @@ def make_puzzle(job, out):
 
 def make(job, out, offline=False):
     if job.get("kind") == "puzzle": return make_puzzle(job, out)
+    if job.get("kind") == "story":   # a long episode for YouTube, and a short teaser of it for everywhere else
+        import long_story; return {"seconds": round(long_story.make(job, out, youtube_name(out)), 1), "picture": {}}
+    if job.get("kind") == "light":   # follow the light: no pictures to check, the answer is tracked by the computer
+        import follow_game; secs = follow_game.main(int(job["seed"]), out, False, int(job["level"])); follow_game.main(int(job["seed"]), youtube_name(out), True, int(job["level"])); return {"seconds": round(secs, 1), "picture": {}}
     work = tempfile.mkdtemp(prefix="iqg_")
     credit = {}; plain, tube = platforms.version(job, False), platforms.version(job, True)
     if offline:
