@@ -29,6 +29,7 @@ ITEM_SIZE = {"door": (200, 330), "car": (200, 110), "goat": (190, 150), "coin": 
              "number": (130, 130), "dot": (50, 50), "check": (100, 100), "cross": (100, 100), "blank": (120, 120),
              "gift": (160, 160), "key": (170, 90), "cake": (180, 150),
              "egg": (90, 120), "bat": (90, 260), "tag": (210, 110), "machine": (150, 150), "earth": (420, 420), "lake": (420, 420)}
+import people  # noqa: E402,F401  (adds the acting people to worlds.PROPS)
 ITEM_SIZE.update({k: v[:2] for k, v in worlds.PROPS.items()})
 SCALE = {"xs": 0.45, "s": 0.65, "m": 1.0, "l": 1.25}
 FADE = 0.45
@@ -45,16 +46,17 @@ def ease(x):
 class Track:
     """A property that changes at given times, easing between values."""
     def __init__(self, v0):
-        self.keys = [(-1e9, v0)]
+        self.keys = [(-1e9, v0)]; self.snaps = set()
 
-    def set(self, t, v):
+    def set(self, t, v, snap=False):
+        if snap: self.snaps.add(t)
         self.keys.append((t, v)); self.keys.sort(key=lambda k: k[0])
 
     def at(self, t, dur=FADE):
         prev = self.keys[0][1]
         for kt, kv in self.keys[1:]:
             if t < kt: return prev
-            p = ease((t - kt) / dur)
+            p = 1.0 if kt in self.snaps else ease((t - kt) / dur)
             if isinstance(kv, (int, float)) and isinstance(prev, (int, float)):
                 prev = prev + (kv - prev) * p
             else:
@@ -474,14 +476,14 @@ class Scene:
                 except Exception as ex:
                     self.skipped.append(i + 1); print(f"skipped action in beat {i + 1}: {act} ({ex!r})", file=sys.stderr)
 
-    def add(self, eid, el, at):
+    def add(self, eid, el, at, snap=False):
         if eid in self.els:  # re-used id: fade the old one out and keep drawing it until then
-            old = self.els.pop(eid); old.alpha.set(at, 0.0)
+            old = self.els.pop(eid); old.alpha.set(at, 0.0, snap)
             self.retired = getattr(self, "retired", 0) + 1; rid = f"{eid}#{self.retired}"
             self.els[rid] = old; self.order[self.order.index(eid)] = rid
             for g, members in self.groups.items():
                 self.groups[g] = [rid if m == eid else m for m in members]
-        self.els[eid] = el; self.order.append(eid); el.alpha.set(at, 1.0)
+        self.els[eid] = el; self.order.append(eid); el.alpha.set(at, 1.0, snap)
 
     def ids(self, ref):
         if ref in self.groups: return self.groups[ref]
@@ -522,13 +524,17 @@ class Scene:
             self.groups[gid] = ids
         elif "world" in a:
             if a["world"] not in worlds.WORLDS: raise ValueError("unknown world")
-            self.worlds.append((at, a["world"])); self.worlds.sort(key=lambda q: q[0])
+            self.worlds.append((at, a["world"], bool(a.get("cut")))); self.worlds.sort(key=lambda q: q[0])
         elif "put" in a:
             kind = a.get("type", "blank"); sc = SCALE.get(a.get("size", "m"), 1.0) if isinstance(a.get("size", "m"), str) else float(a["size"])
             w, h = (d * sc for d in ITEM_SIZE.get(kind, (120, 120))); w = float(a.get("w", w)); x, y = self.place(a, 40)
             self.add(a["put"], El(kind, x=x, y=y, w=w, h=h, label=a.get("label"), sub=a.get("sub"), value=a.get("value"), reveal=a.get("hidden"),
-                                  color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge"), tail=a.get("tail")), at)
+                                  color=a.get("color"), faceup=a.get("faceup", True), look=a.get("look"), tagtext=a.get("badge"), tail=a.get("tail"), z=a.get("z")), at, bool(a.get("cut")))
+            if kind == "person": e = self.els[a["put"]]; e.poses = [(-1e9, a.get("pose", "idle"), a.get("face", 1))]; e.holding = Track(a.get("holding"))
             if kind == "shade": self.sounds += [("thud", at, 0), ("thud", at + 0.09, 0), ("whoosh", at, 0)]
+        elif "pose" in a:
+            e = self.els[a["pose"]]; e.poses.append((at, a["to"], a.get("face", e.poses[-1][2]))); e.poses.sort(key=lambda q: q[0])
+        elif "hold" in a: self.els[a["hold"]].holding.set(at, a.get("item"))
         elif "go" in a:
             refs = a["go"] if isinstance(a["go"], list) else [a["go"]]
             for eid in [q for ref in refs for q in self.ids(ref)]:
@@ -608,7 +614,7 @@ class Scene:
         elif "undim" in a:
             for eid in self.ids(a["undim"]): self.els[eid].dim.set(at, 1.0)
         elif "hide" in a:
-            for eid in self.ids(a["hide"]): self.els[eid].alpha.set(at, 0.0)
+            for eid in self.ids(a["hide"]): self.els[eid].alpha.set(at, 0.0, bool(a.get("cut")))
         elif "clear" in a:
             for e in self.els.values(): e.alpha.set(at, 0.0)
         elif "arrow" in a:
@@ -639,7 +645,7 @@ class Scene:
                 else: zx, zy = self.anchor(self.ids(z)[0])[:2]
                 if "floor" in a: zy = self.floor_y(self.els[z], a["floor"])
                 vals = dict(x=zx, y=zy, s=max(0.6, min(2.6, float(a.get("scale", 1.6)))), cx=W / 2, cy=820)
-            for k, v in vals.items(): self.cam[k].set(at, v)
+            for k, v in vals.items(): self.cam[k].set(at, v, bool(a.get("cut")))
         elif "tower" in a and "egg" not in a:
             top, bot = float(a.get("top", 520)), float(a.get("bottom", 1230))
             el = El("tower", x=float(a.get("x", 300)), y=(top + bot) / 2, w=float(a.get("width", 170)), h=bot - top,
@@ -715,7 +721,7 @@ class Scene:
     def draw_world(self, c, t):
         cur = [q for q in self.worlds if t >= q[0]]
         if not cur: return False
-        p = ease((t - cur[-1][0]) / 0.6)
+        p = 1.0 if len(cur[-1]) > 2 and cur[-1][2] else ease((t - cur[-1][0]) / 0.6)
         if p < 1 and len(cur) > 1: worlds.START = cur[-2][0]; worlds.WORLDS[cur[-2][1]](c, t)
         worlds.START = cur[-1][0]
         if p < 1: c.push_group(); worlds.WORLDS[cur[-1][1]](c, t); c.pop_group_to_source(); c.paint_with_alpha(p)
@@ -760,10 +766,10 @@ class Scene:
         A = self.stage_alpha(t)
         for e in self.els.values():
             if hasattr(e, "trips"):
-                x, y = e.trips[0][2:]; e.moving = 0
+                x, y = e.trips[0][2:]; e.moving = 0; e.walked = 0.0
                 for at, dur, x1, y1 in e.trips[1:]:
                     if t < at: break
-                    q = ease((t - at) / dur); x, y = x + (x1 - x) * q, y + (y1 - y) * q; e.moving = 1 if q < 1 else 0
+                    q = ease((t - at) / dur); e.walked += math.hypot(x1 - x, y1 - y) * q; x, y = x + (x1 - x) * q, y + (y1 - y) * q; e.moving = 1 if q < 1 else 0
                 e.x, e.y = x, y
         k = {n: tr.at(t, 0.8) for n, tr in self.cam.items()}
         if self.worlds and k["s"] >= 1:   # never let the camera see past the edge of a painted world
@@ -864,7 +870,13 @@ class Scene:
                 u = e
 
     def draw_stage(self, c, t, A):
-        for eid in self.order:
+        order = self.order
+        if self.plan.get("depth"):   # whoever stands nearer to us is drawn in front
+            def near(eid):
+                e = self.els[eid]; z = getattr(e, "z", None)
+                return z if z is not None else e.y + e.h / 2 if e.kind in ("person", "cat") else 1e6
+            order = sorted(order, key=near)
+        for eid in order:
             e = self.els[eid]
             if e.alpha.at(t) <= 0.003: continue
             if e.kind == "sticker": continue

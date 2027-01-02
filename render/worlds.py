@@ -693,7 +693,7 @@ def p_sundial(c, x, y, w, h, a, t, v, col, e):
 
 
 def p_cat(c, x, y, w, h, a, t, v, col, e):
-    b = col or hx("F0933E"); tl = 8 * math.sin(t * 2.5); c.new_path(); c.move_to(x + w * 0.28, y + h * 0.4); c.curve_to(x + w * 0.62, y + h * 0.4, x + w * 0.5 + tl, y - h * 0.1, x + w * 0.4 + tl, y - h * 0.18)
+    y -= 9 * abs(math.sin(t * 11)) * getattr(e, "moving", 0); b = col or hx("F0933E"); tl = 8 * math.sin(t * 2.5); c.new_path(); c.move_to(x + w * 0.28, y + h * 0.4); c.curve_to(x + w * 0.62, y + h * 0.4, x + w * 0.5 + tl, y - h * 0.1, x + w * 0.4 + tl, y - h * 0.18)
     c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgba(*INK, a); c.set_line_width(25); c.stroke_preserve(); c.set_source_rgba(*b, a); c.set_line_width(16); c.stroke()
     c.new_path(); c.move_to(x - w * 0.3, y + h * 0.48); c.curve_to(x - w * 0.34, y - h * 0.1, x + w * 0.34, y - h * 0.1, x + w * 0.3, y + h * 0.48); c.close_path(); fill(c, b, a)
     for d in (-1, 1): poly(c, [(x + d * w * 0.26, y - h * 0.26), (x + d * w * 0.25, y - h * 0.52), (x + d * w * 0.05, y - h * 0.38)]); fill(c, b, a)

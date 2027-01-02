@@ -3,6 +3,7 @@
  "kind": "puzzle",
  "style": "bold",
  "score": "drama",
+ "depth": true,
  "title": "The Night Train, part 2",
  "world": "night-train",
  "caption_y": 1480,
@@ -23,55 +24,151 @@
    "mood": "tense",
    "do": [
     {
-     "put": "ivy",
-     "type": "actor",
-     "look": "ivy",
-     "x": 150,
-     "slot": 1070,
-     "sub": "IVY",
-     "value": "worried",
-     "badge": "sit",
+     "world": "night-train",
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
      "at": -0.8
-    },
-    {
-     "put": "tom",
-     "type": "actor",
-     "look": "guard-bare",
-     "x": 655,
-     "slot": 1070,
-     "sub": "TOM",
-     "value": "worried",
-     "badge": "sit",
-     "at": -0.8,
-     "color": "blue"
-    },
-    {
-     "put": "gus",
-     "type": "actor",
-     "look": "farmer",
-     "x": 895,
-     "slot": 1070,
-     "sub": "GUS",
-     "value": null,
-     "badge": "sit",
-     "at": -0.8,
-     "color": "green"
     },
     {
      "put": "coat",
      "type": "coat",
-     "x": 1012,
-     "slot": 832,
-     "at": -0.8
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": -0.8,
+     "cut": true
     },
     {
      "put": "sack",
      "type": "sack",
      "value": "cat",
-     "x": 948,
-     "slot": 1122,
-     "size": 0.54,
-     "at": -0.8
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": -0.7,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 200,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 850,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": -0.8,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": null,
+     "pose": "sit",
+     "face": -1,
+     "holding": null,
+     "at": -0.8,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": -0.8,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.05
+    },
+    {
+     "go": "ivy",
+     "x": 380,
+     "slot": 1170,
+     "dur": 0.52,
+     "at": 0.15000000000000002
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.6
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 0.6
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "go": "tom",
+     "x": 620,
+     "slot": 1190,
+     "dur": 0.66,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "gasp",
+     "face": -1,
+     "at": 0.97
+    },
+    {
+     "set": "tom",
+     "value": "shock",
+     "at": 0.9
+    },
+    {
+     "pose": "gus",
+     "to": "sit_gasp",
+     "face": -1,
+     "at": 1.0
     },
     {
      "sound": "sting",
@@ -83,6 +180,11 @@
    "say": "The famous Blue Star turned out to be glass.",
    "pause": 0.4,
    "do": [
+    {
+     "zoom": "out",
+     "at": 0.0,
+     "cut": true
+    },
     {
      "put": "panel",
      "type": "panel",
@@ -132,39 +234,46 @@
    "do": [
     {
      "world": "train-outside",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "ivy",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "tom",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "gus",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "sack",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "sign",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "coat",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "panel",
-     "at": 0.15
+     "at": 0.05
     },
     {
      "hide": "lb",
-     "at": 0.15
+     "at": 0.05
     }
    ]
   },
@@ -194,17 +303,124 @@
   },
   {
    "say": "Tom, check the doors.",
-   "pause": 0.3,
+   "pause": 1.0,
    "voice": "af_bella",
    "caption": false,
    "do": [
     {
      "zoom": [
-      150,
-      930
+      480,
+      1000
      ],
-     "scale": 1.5,
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "t1",
      "at": 0
+    },
+    {
+     "hide": "t2",
+     "at": 0
+    },
+    {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "cat",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 330,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "point",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 655,
+     "slot": 1070,
+     "badge": "TOM",
+     "value": null,
+     "pose": "sit",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": null,
+     "pose": "sit",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.75
+    },
+    {
+     "go": "tom",
+     "x": 1240,
+     "slot": 1190,
+     "dur": 1.13,
+     "at": 0.85
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 1.82
     },
     {
      "set": "ivy",
@@ -215,10 +431,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "Tom, check the doors.",
-     "x": 360,
-     "slot": 803.0,
-     "tail": 150,
-     "at": 0
+     "x": 380.0,
+     "slot": 855.2464640000001,
+     "tail": 330,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -228,93 +444,96 @@
      "set": "ivy",
      "value": null,
      "at": 99
-    },
-    {
-     "hide": "t1",
-     "at": -0.3
-    },
-    {
-     "hide": "t2",
-     "at": -0.3
-    },
-    {
-     "world": "night-train",
-     "at": -0.3
-    },
-    {
-     "put": "ivy",
-     "type": "actor",
-     "look": "ivy",
-     "x": 150,
-     "slot": 1070,
-     "sub": "IVY",
-     "value": "talk",
-     "badge": "sit",
-     "at": -0.2
-    },
-    {
-     "put": "tom",
-     "type": "actor",
-     "look": "guard-bare",
-     "x": 655,
-     "slot": 1070,
-     "sub": "TOM",
-     "value": null,
-     "badge": "sit",
-     "at": -0.2,
-     "color": "blue"
-    },
-    {
-     "put": "gus",
-     "type": "actor",
-     "look": "farmer",
-     "x": 895,
-     "slot": 1070,
-     "sub": "GUS",
-     "value": null,
-     "badge": "sit",
-     "at": -0.2,
-     "color": "green"
-    },
-    {
-     "put": "sign",
-     "type": "plaque",
-     "value": "WINDOWS\nDO NOT OPEN",
-     "x": 880,
-     "slot": 500,
-     "at": -0.2
-    },
-    {
-     "put": "coat",
-     "type": "coat",
-     "x": 1012,
-     "slot": 832,
-     "at": -0.2
-    },
-    {
-     "put": "sack",
-     "type": "sack",
-     "value": "cat",
-     "x": 948,
-     "slot": 1122,
-     "size": 0.54,
-     "at": -0.2
     }
    ]
   },
   {
    "say": "Still locked. And I have the only key.",
-   "pause": 0.3,
+   "pause": 0.5,
    "voice": "am_onyx",
    "caption": false,
    "do": [
     {
      "zoom": [
-      655,
-      930
+      440,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "car-door",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 800,
+     "slot": 590,
+     "at": 0.0
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sack",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 540,
+     "slot": 1085,
+     "badge": "TOM",
+     "value": null,
+     "pose": "tug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "sound": "thud",
+     "at": 0.15
+    },
+    {
+     "sound": "thud",
+     "at": 0.4
+    },
+    {
+     "sound": "thud",
+     "at": 0.65
+    },
+    {
+     "pose": "tom",
+     "to": "show",
+     "face": 1,
+     "at": 1.15
+    },
+    {
+     "hold": "tom",
+     "item": "key",
+     "at": 1.1
     },
     {
      "set": "tom",
@@ -325,10 +544,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "Still locked. And I\nhave the only key.",
-     "x": 655,
-     "slot": 774.0,
-     "tail": 655,
-     "at": 0
+     "x": 540,
+     "slot": 777.52484,
+     "tail": 540,
+     "at": 0.1
     },
     {
      "hide": "bubble",
@@ -349,11 +568,83 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      600,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hold": "tom",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "pose": "tom",
+     "to": "hips",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 800,
+     "slot": 1075,
+     "badge": "GUS",
+     "value": null,
+     "pose": "push",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "sound": "thud",
+     "at": 0.3
+    },
+    {
+     "sound": "thud",
+     "at": 0.75
+    },
+    {
+     "sound": "thud",
+     "at": 1.2
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 200,
+     "slot": 1200,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 340,
+     "slot": 1200,
+     "dur": 0.4,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 0.45
     },
     {
      "set": "ivy",
@@ -364,10 +655,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "What about\nthe windows?",
-     "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
+     "x": 500.0,
+     "slot": 833.962336,
+     "tail": 340,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -382,17 +673,36 @@
   },
   {
    "say": "No good. Look. Windows do not open.",
-   "pause": 0.4,
+   "pause": 0.45,
    "voice": "am_michael",
    "caption": false,
    "do": [
     {
      "zoom": [
-      895,
-      930
+      760,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "shrug",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "point_up",
+     "face": 1,
+     "at": 0.95
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
     },
     {
      "set": "gus",
@@ -403,10 +713,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "No good. Look.\nWindows do not open.",
-     "x": 720,
-     "slot": 774.0,
-     "tail": 895,
-     "at": 0
+     "x": 780.0,
+     "slot": 737.513936,
+     "tail": 800,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -421,17 +731,146 @@
   },
   {
    "say": "Then she never left. She's still in here.",
-   "pause": 0.4,
+   "pause": 0.45,
    "voice": "af_bella",
    "caption": false,
    "do": [
     {
      "zoom": [
-      150,
-      930
+      430,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "cat",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 360,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "think",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 900,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 1000,
+     "slot": 1180,
+     "badge": "GUS",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "go": "tom",
+     "x": 680,
+     "slot": 1190,
+     "dur": 0.63,
+     "at": 0.2
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.74
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.2
+    },
+    {
+     "go": "gus",
+     "x": 895,
+     "slot": 1170,
+     "dur": 0.35,
+     "at": 0.30000000000000004
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.6
+    },
+    {
+     "pose": "ivy",
+     "to": "point_down",
+     "face": 1,
+     "at": 1.5
     },
     {
      "set": "ivy",
@@ -443,9 +882,9 @@
      "type": "bubble",
      "value": "Then she never left.\nShe's still in here.",
      "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
+     "slot": 826.2464640000001,
+     "tail": 360,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -466,11 +905,18 @@
    "do": [
     {
      "zoom": [
-      655,
-      930
+      620,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.0
     },
     {
      "set": "tom",
@@ -481,10 +927,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "In here? There's\nnowhere to hide!",
-     "x": 655,
-     "slot": 774.0,
-     "tail": 655,
-     "at": 0
+     "x": 680,
+     "slot": 862.53872,
+     "tail": 680,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -499,11 +945,183 @@
   },
   {
    "say": "They looked under the seats. They looked behind the curtains. Nothing.",
-   "pause": 0.4,
+   "pause": 0.5,
    "do": [
     {
-     "zoom": "out",
-     "at": 0
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 210,
+     "slot": 1120,
+     "dur": 0.52,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "search_low",
+     "face": 1,
+     "at": 0.54
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "gus",
+     "x": 640,
+     "slot": 1120,
+     "dur": 0.76,
+     "at": 0.1
+    },
+    {
+     "pose": "gus",
+     "to": "search_low",
+     "face": -1,
+     "at": 0.75
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 860,
+     "slot": 1130,
+     "dur": 0.57,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "search_low",
+     "face": 1,
+     "at": 0.59
+    },
+    {
+     "world": "car-door",
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 800,
+     "slot": 590,
+     "at": 1.75
+    },
+    {
+     "hide": "coat",
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "hide": "sack",
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 650,
+     "slot": 1080,
+     "badge": "TOM",
+     "value": null,
+     "pose": "reach_up",
+     "face": 1,
+     "holding": null,
+     "at": 1.75,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 930,
+     "slot": 1080,
+     "badge": "GUS",
+     "value": null,
+     "pose": "reach_up",
+     "face": -1,
+     "holding": null,
+     "at": 1.75,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 300,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 1.75,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.8
+    },
+    {
+     "go": "ivy",
+     "x": 430,
+     "slot": 1190,
+     "dur": 0.37,
+     "at": 1.9000000000000001
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 2.22
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": -1,
+     "at": 3.3
+    },
+    {
+     "pose": "gus",
+     "to": "shrug",
+     "face": -1,
+     "at": 3.45
     }
    ]
   },
@@ -512,6 +1130,94 @@
    "pause": 0.3,
    "do": [
     {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "cat",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 200,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "think",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 540,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "hips",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 750,
+     "slot": 1160,
+     "badge": "GUS",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
      "set": "sack",
      "value": "shut",
      "at": 0.9
@@ -519,20 +1225,33 @@
     {
      "put": "cat",
      "type": "cat",
-     "x": 940,
+     "x": 905,
      "slot": 1060,
      "size": 0.5,
-     "at": 0.9
+     "at": 0.9,
+     "cut": true
     },
     {
      "go": "cat",
-     "x": 840,
-     "slot": 1262,
+     "x": 810,
+     "slot": 1275,
      "dur": 0.5,
-     "at": 1.1
+     "at": 1.0
     },
     {
      "sound": "meow",
+     "at": 1.2
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.2
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
      "at": 1.2
     }
    ]
@@ -543,45 +1262,115 @@
    "do": [
     {
      "go": "cat",
-     "x": 440,
-     "slot": 1262,
-     "dur": 1.6,
-     "at": 0.1
+     "x": 430,
+     "slot": 1268,
+     "dur": 1.9,
+     "at": 0.0
     },
     {
      "set": "cat",
      "value": "back",
-     "at": 1.9
+     "at": 2.0
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "go": "tom",
+     "x": 600,
+     "slot": 1130,
+     "dur": 0.35,
+     "at": 1.0
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 1.3
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.5
     }
    ]
   },
   {
    "say": "Biscuit! Come back here!",
-   "pause": 0.3,
+   "pause": 0.4,
    "voice": "am_michael",
    "caption": false,
    "do": [
     {
      "zoom": [
-      895,
-      930
+      660,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "gus",
+     "x": 800,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "gus",
+     "to": "call",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 590,
+     "slot": 1110,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.4
     },
     {
      "set": "gus",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Biscuit! Come\nback here!",
-     "x": 720,
-     "slot": 774.0,
-     "tail": 895,
-     "at": 0
+     "x": 760.0,
+     "slot": 826.2464640000001,
+     "tail": 800,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -589,7 +1378,7 @@
     },
     {
      "set": "gus",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -599,62 +1388,127 @@
    "pause": 0.9,
    "do": [
     {
-     "zoom": [
-      415,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
-    },
-    {
      "sound": "meow",
      "at": 1.1
+    },
+    {
+     "zoom": [
+      400,
+      1040
+     ],
+     "scale": 1.5,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "go": "ivy",
+     "x": 250,
+     "slot": 1160,
+     "dur": 0.35,
+     "at": 0.6
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "go": "gus",
+     "x": 930,
+     "slot": 1150,
+     "dur": 0.41,
+     "at": 0.5
+    },
+    {
+     "pose": "gus",
+     "to": "hips",
+     "face": -1,
+     "at": 0.85
     }
    ]
   },
   {
    "say": "Ivy knocked on the seat.",
-   "pause": 0.5,
+   "pause": 0.7,
    "mood": "tense",
    "do": [
     {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 285,
+     "slot": 1130,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "knock",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "go": "cat",
+     "x": 540,
+     "slot": 1275,
+     "dur": 0.5,
+     "at": 0.1
+    },
+    {
+     "sound": "thud",
+     "at": 0.85
+    },
+    {
+     "sound": "thud",
+     "at": 1.15
+    },
+    {
+     "sound": "thud",
+     "at": 1.45
+    },
+    {
      "zoom": [
-      415,
-      930
+      380,
+      1020
      ],
      "scale": 1.5,
-     "at": 0
-    },
-    {
-     "sound": "thud",
-     "at": 0.5
-    },
-    {
-     "sound": "thud",
-     "at": 0.8
-    },
-    {
-     "sound": "thud",
-     "at": 1.1
-    },
-    {
-     "sound": "thud",
-     "at": 1.4
+     "at": 0.0,
+     "cut": false
     }
    ]
   },
   {
    "say": "It was hollow.",
-   "pause": 0.5,
+   "pause": 0.6,
    "mood": "tense",
    "do": [
     {
-     "zoom": [
-      415,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "pose": "ivy",
+     "to": "listen",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 0.5
     }
    ]
   },
@@ -663,45 +1517,101 @@
    "pause": 1.0,
    "do": [
     {
-     "zoom": [
-      415,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
     },
     {
-     "hide": "cat",
-     "at": 0.5
+     "go": "ivy",
+     "x": 262,
+     "slot": 1120,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "lift",
+     "face": 1,
+     "at": 0.4
     },
     {
      "put": "lid",
      "type": "lid",
      "x": 415,
      "slot": 985,
+     "z": 1230,
      "at": 0.7
-    },
-    {
-     "put": "rosa",
-     "type": "actor",
-     "look": "woman",
-     "color": "pink",
-     "x": 415,
-     "slot": 1070,
-     "sub": "ROSA",
-     "value": "worried",
-     "badge": "peek",
-     "at": 1.3
     },
     {
      "put": "sb",
      "type": "seatbox",
      "x": 415,
      "slot": 1160,
-     "at": 1.3
+     "z": 1238,
+     "at": 0.7
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 415,
+     "slot": 1150,
+     "badge": "ROSA",
+     "value": "scared",
+     "pose": "peek",
+     "face": -1,
+     "holding": null,
+     "at": 1.2,
+     "cut": false,
+     "color": "pink"
+    },
+    {
+     "go": "rosa",
+     "x": 415,
+     "slot": 1068,
+     "dur": 0.35,
+     "at": 1.25
     },
     {
      "sound": "sting",
+     "at": 1.45
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 1.5
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 1.45
+    },
+    {
+     "go": "tom",
+     "x": 720,
+     "slot": 1150,
+     "dur": 0.41,
+     "at": 1.55
+    },
+    {
+     "pose": "tom",
+     "to": "gasp",
+     "face": -1,
+     "at": 1.9
+    },
+    {
+     "set": "tom",
+     "value": "shock",
+     "at": 1.5
+    },
+    {
+     "go": "cat",
+     "x": 600,
+     "slot": 1275,
+     "dur": 0.4,
      "at": 1.5
     }
    ]
@@ -714,15 +1624,27 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      400,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "hips",
+     "face": 1,
+     "at": 0.3
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 0.3
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:scared",
      "at": 0
     },
     {
@@ -730,9 +1652,9 @@
      "type": "bubble",
      "value": "Please don't shout!\nSomeone is trying\nto blame me.",
      "x": 415,
-     "slot": 745.0,
+     "slot": 734.7606880000001,
      "tail": 415,
-     "at": 0
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -740,7 +1662,7 @@
     },
     {
      "set": "rosa",
-     "value": "worried",
+     "value": "scared",
      "at": 99
     }
    ]
@@ -753,11 +1675,101 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      380,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "lid",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sb",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 500,
+     "slot": 1190,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "hands_up",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 240,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "point",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 760,
+     "slot": 1170,
+     "badge": "TOM",
+     "value": null,
+     "pose": "hips",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 940,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 620,
+     "slot": 1275,
+     "size": 0.5,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": -1,
+     "at": 1.2
     },
     {
      "set": "ivy",
@@ -768,10 +1780,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "You swapped the Blue\nStar for glass.",
-     "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
+     "x": 300.0,
+     "slot": 826.2464640000001,
+     "tail": 240,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -781,34 +1793,6 @@
      "set": "ivy",
      "value": null,
      "at": 99
-    },
-    {
-     "hide": "lid",
-     "at": 0
-    },
-    {
-     "hide": "sb",
-     "at": 0
-    },
-    {
-     "put": "rosa",
-     "type": "actor",
-     "look": "woman",
-     "x": 415,
-     "slot": 1070,
-     "sub": "ROSA",
-     "value": "worried",
-     "badge": "sit",
-     "at": 0.1,
-     "color": "pink"
-    },
-    {
-     "put": "cat",
-     "type": "cat",
-     "x": 285,
-     "slot": 1262,
-     "size": 0.5,
-     "at": 0.3
     }
    ]
   },
@@ -820,25 +1804,50 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      430,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "shrug",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "gasp",
+     "face": -1,
+     "at": 1.6
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": -1,
+     "at": 2.9
+    },
+    {
+     "pose": "ivy",
+     "to": "cross",
+     "face": 1,
+     "at": 0.3
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "I did, before we left.\nThen I acted shocked,\nto fool the thief.",
-     "x": 415,
-     "slot": 745.0,
-     "tail": 415,
-     "at": 0
+     "x": 500,
+     "slot": 833.53872,
+     "tail": 500,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -846,7 +1855,7 @@
     },
     {
      "set": "rosa",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -859,11 +1868,31 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      380,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 290,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.4
     },
     {
      "set": "ivy",
@@ -874,10 +1903,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "What thief? Who\ntold you that?",
-     "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
+     "x": 300.0,
+     "slot": 826.2464640000001,
+     "tail": 290,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -899,25 +1928,60 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      380,
+      1000
      ],
      "scale": 1.5,
-     "at": 0
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "rosa",
+     "x": 450,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "sound": "boom",
+     "at": 0.5
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.8
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 0.8
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Your mother.",
-     "x": 415,
-     "slot": 803.0,
-     "tail": 415,
-     "at": 0
+     "x": 440.0,
+     "slot": 891.53872,
+     "tail": 450,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -925,31 +1989,47 @@
     },
     {
      "set": "rosa",
-     "value": null,
+     "value": "worried",
      "at": 99
-    },
-    {
-     "sound": "boom",
-     "at": 0.5
     }
    ]
   },
   {
    "say": "For a moment, Ivy couldn't speak.",
-   "pause": 0.6,
+   "pause": 0.7,
    "do": [
     {
-     "zoom": [
-      150,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "go": "ivy",
+     "x": 150,
+     "slot": 1070,
+     "dur": 0.97,
+     "at": 0.2
+    },
+    {
+     "pose": "ivy",
+     "to": "sit",
+     "face": 1,
+     "at": 1.03
     },
     {
      "set": "ivy",
      "value": "worried",
-     "at": 0
+     "at": 0.4
+    },
+    {
+     "zoom": [
+      300,
+      1000
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
     }
    ]
   },
@@ -961,25 +2041,51 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      270,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "sit_gasp",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 0.1
+    },
+    {
+     "go": "rosa",
+     "x": 400,
+     "slot": 1150,
+     "dur": 0.35,
+     "at": 0.2
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 0.5
     },
     {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "My mother is alive?",
-     "x": 360,
-     "slot": 803.0,
+     "x": 300.0,
+     "slot": 762.656,
      "tail": 150,
-     "at": 0
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -987,7 +2093,7 @@
     },
     {
      "set": "ivy",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -1000,25 +2106,51 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      270,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "rosa",
+     "x": 300,
+     "slot": 1130,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "rosa",
+     "to": "comfort",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "ivy",
+     "to": "sit",
+     "face": 1,
+     "at": 0.2
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Yes. She has been\nhunting one thief\nfor ten years.",
-     "x": 415,
-     "slot": 745.0,
-     "tail": 415,
-     "at": 0
+     "x": 300,
+     "slot": 784.95936,
+     "tail": 300,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1026,7 +2158,7 @@
     },
     {
      "set": "rosa",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -1039,25 +2171,32 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      270,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "sit_shrug",
+     "face": 1,
+     "at": 0.0
     },
     {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Ten years? Why\ndidn't she tell me?",
-     "x": 360,
-     "slot": 774.0,
+     "x": 300.0,
+     "slot": 733.656,
      "tail": 150,
-     "at": 0
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1078,25 +2217,50 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      330,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "point",
+     "face": 1,
+     "at": 1.6
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": -1,
+     "at": 3.0
+    },
+    {
+     "pose": "ivy",
+     "to": "sit",
+     "face": 1,
+     "at": 0.2
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "To keep you safe.\nBut tonight, she\nwarned Tom, and\nshe warned me.",
-     "x": 415,
-     "slot": 716.0,
-     "tail": 415,
-     "at": 0
+     "x": 300,
+     "slot": 755.95936,
+     "tail": 300,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1104,7 +2268,7 @@
     },
     {
      "set": "rosa",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -1117,25 +2281,69 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      330,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 190,
+     "slot": 1190,
+     "dur": 0.5,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "letter",
+     "face": 1,
+     "at": 0.53
+    },
+    {
+     "hold": "ivy",
+     "item": "letter",
+     "at": 0.5
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "rosa",
+     "x": 440,
+     "slot": 1190,
+     "dur": 0.47,
+     "at": 0.1
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": -1,
+     "at": 0.5
     },
     {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Then why did she\nwrite, don't\ntrust Rosa?",
-     "x": 360,
-     "slot": 745.0,
-     "tail": 150,
-     "at": 0
+     "x": 300.0,
+     "slot": 797.2464640000001,
+     "tail": 190,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1143,7 +2351,7 @@
     },
     {
      "set": "ivy",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -1156,25 +2364,38 @@
    "do": [
     {
      "zoom": [
-      415,
-      930
+      350,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "no",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "point",
+     "face": -1,
+     "at": 1.3
     },
     {
      "set": "rosa",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "She didn't. That\nline isn't from her.",
-     "x": 415,
-     "slot": 774.0,
-     "tail": 415,
-     "at": 0
+     "x": 440,
+     "slot": 862.53872,
+     "tail": 440,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1182,7 +2403,7 @@
     },
     {
      "set": "rosa",
-     "value": null,
+     "value": "worried",
      "at": 99
     }
    ]
@@ -1193,7 +2414,8 @@
    "do": [
     {
      "zoom": "out",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "panel",
@@ -1210,6 +2432,52 @@
      "x": 540,
      "slot": 860,
      "at": 0.0
+    },
+    {
+     "put": "th",
+     "type": "thumb",
+     "x": 420,
+     "slot": 900,
+     "at": 0.5
+    },
+    {
+     "go": "th",
+     "x": 700,
+     "slot": 900,
+     "dur": 0.38,
+     "at": 0.8
+    },
+    {
+     "go": "th",
+     "x": 430,
+     "slot": 900,
+     "dur": 0.38,
+     "at": 1.22
+    },
+    {
+     "go": "th",
+     "x": 700,
+     "slot": 900,
+     "dur": 0.38,
+     "at": 1.6400000000000001
+    },
+    {
+     "go": "th",
+     "x": 430,
+     "slot": 900,
+     "dur": 0.38,
+     "at": 2.06
+    },
+    {
+     "go": "th",
+     "x": 700,
+     "slot": 900,
+     "dur": 0.38,
+     "at": 2.48
+    },
+    {
+     "hide": "th",
+     "at": 3.1
     }
    ]
   },
@@ -1231,15 +2499,36 @@
      "at": 0.1
     },
     {
+     "put": "th2",
+     "type": "thumb",
+     "x": 560,
+     "slot": 930,
+     "at": 0.6
+    },
+    {
+     "go": "th2",
+     "x": 800,
+     "slot": 930,
+     "dur": 0.7,
+     "at": 1.5
+    },
+    {
      "put": "sm",
      "type": "smudge",
      "x": 660,
      "slot": 905,
-     "at": 1.9
+     "at": 1.8
     },
     {
      "sound": "whoosh",
-     "at": 1.8
+     "at": 1.6
+    },
+    {
+     "go": "th2",
+     "x": 1150,
+     "slot": 1100,
+     "dur": 0.5,
+     "at": 2.3
     }
    ]
   },
@@ -1247,7 +2536,12 @@
    "say": "It was still wet. Somebody wrote that line tonight, on this train.",
    "pause": 0.5,
    "mood": "tense",
-   "do": []
+   "do": [
+    {
+     "hide": "th2",
+     "at": 0
+    }
+   ]
   },
   {
    "say": "Tom. Who else touched this letter?",
@@ -1257,34 +2551,12 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      500,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
-    },
-    {
-     "set": "ivy",
-     "value": "talk",
-     "at": 0
-    },
-    {
-     "put": "bubble",
-     "type": "bubble",
-     "value": "Tom. Who else\ntouched this letter?",
-     "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
-    },
-    {
-     "hide": "bubble",
-     "at": 99
-    },
-    {
-     "set": "ivy",
-     "value": null,
-     "at": 99
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "panel",
@@ -1297,36 +2569,177 @@
     {
      "hide": "sm",
      "at": 0.0
-    }
-   ]
-  },
-  {
-   "say": "N-nobody! It was in my coat all night! On that hook, over Gus!",
-   "pause": 0.4,
-   "voice": "am_onyx",
-   "caption": false,
-   "do": [
-    {
-     "zoom": [
-      655,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
     },
     {
-     "set": "tom",
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 180,
+     "slot": 1150,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "cross",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 300,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": "letter",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 700,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": null,
+     "pose": "idle",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": null,
+     "pose": "sit_hug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 540,
+     "slot": 1275,
+     "size": 0.5,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.05
+    },
+    {
+     "go": "ivy",
+     "x": 430,
+     "slot": 1190,
+     "dur": 0.37,
+     "at": 0.15000000000000002
+    },
+    {
+     "pose": "ivy",
+     "to": "show",
+     "face": 1,
+     "at": 0.47
+    },
+    {
+     "set": "ivy",
      "value": "talk",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
-     "value": "N-nobody! It was in\nmy coat all night! On\nthat hook, over Gus!",
-     "x": 655,
-     "slot": 745.0,
-     "tail": 655,
+     "value": "Tom. Who else\ntouched this letter?",
+     "x": 430,
+     "slot": 826.2464640000001,
+     "tail": 430,
+     "at": 0.0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "N-nobody! It was in my coat all night! On that hook, over Gus!",
+   "pause": 0.5,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      730,
+      1000
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 745,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "hands_up",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "point_up",
+     "face": 1,
+     "at": 2.3
+    },
+    {
+     "set": "tom",
+     "value": "talk:scared",
      "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "N-nobody! It was in\nmy coat all night! On\nthat hook, over Gus!",
+     "x": 745,
+     "slot": 833.53872,
+     "tail": 745,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1334,24 +2747,68 @@
     },
     {
      "set": "tom",
-     "value": "worried",
+     "value": "scared",
      "at": 99
     }
    ]
   },
   {
    "say": "Gus?",
-   "pause": 0.3,
+   "pause": 0.45,
    "voice": "af_bella",
    "caption": false,
    "do": [
     {
      "zoom": [
-      150,
-      930
+      640,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 520,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "hips",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "hold": "ivy",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 345,
+     "slot": 1130,
+     "dur": 0.84,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.82
     },
     {
      "set": "ivy",
@@ -1362,10 +2819,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "Gus?",
-     "x": 360,
-     "slot": 803.0,
-     "tail": 150,
-     "at": 0
+     "x": 540.0,
+     "slot": 855.2464640000001,
+     "tail": 520,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1386,11 +2843,18 @@
    "do": [
     {
      "zoom": [
-      895,
-      930
+      760,
+      960
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "sit_shrug",
+     "face": -1,
+     "at": 0.0
     },
     {
      "set": "gus",
@@ -1401,10 +2865,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "Don't look at me. I\ncan't read or write.\nNever learned.",
-     "x": 720,
-     "slot": 745.0,
+     "x": 780.0,
+     "slot": 704.656,
      "tail": 895,
-     "at": 0
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1423,8 +2887,44 @@
    "mood": "tense",
    "do": [
     {
-     "zoom": "out",
-     "at": 0
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 560,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "hands_up",
+     "face": 1,
+     "at": 0.2
+    },
+    {
+     "pose": "gus",
+     "to": "sit",
+     "face": -1,
+     "at": 0.2
     }
    ]
   },
@@ -1438,36 +2938,124 @@
      "x": 540,
      "y": 620,
      "at": 1.9
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 2.4
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": -1,
+     "at": 4.0
+    },
+    {
+     "pose": "ivy",
+     "to": "think",
+     "face": 1,
+     "at": 5.4
+    },
+    {
+     "pose": "tom",
+     "to": "gasp",
+     "face": -1,
+     "at": 2.6
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": -1,
+     "at": 4.6
+    },
+    {
+     "pose": "gus",
+     "to": "sit_hug",
+     "face": -1,
+     "at": 3.2
+    },
+    {
+     "pose": "gus",
+     "to": "sit_shrug",
+     "face": -1,
+     "at": 5.2
     }
    ]
   },
   {
    "say": "It was you, Gus.",
-   "pause": 0.6,
+   "pause": 0.7,
    "voice": "af_bella",
    "caption": false,
    "do": [
     {
      "zoom": [
-      150,
-      930
+      680,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 630,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "point",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "pose": "tom",
+     "to": "gasp",
+     "face": 1,
+     "at": 0.4
+    },
+    {
+     "set": "tom",
+     "value": "shock",
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "sit_gasp",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "set": "gus",
+     "value": "shock",
+     "at": 0.9
+    },
+    {
+     "sound": "sting",
+     "at": 0.8
     },
     {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:angry",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "It was you, Gus.",
-     "x": 360,
-     "slot": 803.0,
-     "tail": 150,
-     "at": 0
+     "x": 630,
+     "slot": 855.2464640000001,
+     "tail": 630,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1475,12 +3063,8 @@
     },
     {
      "set": "ivy",
-     "value": null,
+     "value": "angry",
      "at": 99
-    },
-    {
-     "sound": "sting",
-     "at": 0.8
     }
    ]
   },
@@ -1489,19 +3073,33 @@
    "pause": 0.4,
    "do": [
     {
-     "zoom": [
-      895,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "pose": "gus",
+     "to": "sit_shrug",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 0.0
+    },
+    {
+     "set": "tom",
+     "value": "angry",
+     "at": 0.3
+    },
+    {
+     "pose": "tom",
+     "to": "cross",
+     "face": 1,
+     "at": 0.3
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "I can't READ\nor write.",
-     "x": 720,
-     "slot": 774.0,
+     "x": 895,
+     "slot": 733.656,
      "tail": 895,
      "color": "red",
      "at": 0.3
@@ -1511,72 +3109,260 @@
      "at": 99
     },
     {
-     "set": "tom",
-     "value": null,
-     "at": 0
+     "zoom": [
+      800,
+      960
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
     }
    ]
   },
   {
    "say": "But when Ivy asked about the windows, he read the sign out loud.",
-   "pause": 0.5,
+   "pause": 0.6,
    "do": [
     {
-     "zoom": [
-      895,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "world": "car-door",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 800,
+     "slot": 590,
+     "at": 0.0
+    },
+    {
+     "hide": "coat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sack",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "cat",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "sticker": "fl",
+     "value": "EARLIER THAT NIGHT",
+     "x": 540,
+     "slot": 205,
+     "size": "m",
+     "color": "white",
+     "at": 0.0
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 760,
+     "slot": 1075,
+     "badge": "GUS",
+     "value": null,
+     "pose": "shrug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "gus",
+     "to": "point_up",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 1.5
+    },
+    {
+     "highlight": "sign",
+     "at": 1.6
     },
     {
      "put": "bubble",
      "type": "bubble",
-     "value": "Look. WINDOWS\nDO NOT OPEN.",
-     "x": 720,
-     "slot": 774.0,
-     "tail": 895,
+     "value": "WINDOWS\nDO NOT OPEN.",
+     "x": 760,
+     "slot": 737.513936,
+     "tail": 760,
      "color": "red",
-     "at": 0.3
+     "at": 1.6
     },
     {
      "hide": "bubble",
      "at": 99
     },
     {
-     "highlight": "sign",
-     "at": 0.6
-    },
-    {
      "unhighlight": "sign",
      "at": 99
+    },
+    {
+     "zoom": [
+      740,
+      920
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
   {
    "say": "And the letter was in Tom's coat, hanging right over his head.",
-   "pause": 0.4,
+   "pause": 0.7,
+   "mood": "tense",
    "do": [
     {
-     "zoom": [
-      895,
-      930
-     ],
-     "scale": 1.5,
+     "set": "gus",
+     "value": "smirk",
      "at": 0
     },
     {
-     "highlight": "coat",
-     "at": 0.5
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sack",
+     "at": 0.01,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 0.01,
+     "cut": true
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "sit",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
     },
     {
      "set": "coat",
      "value": "letter",
+     "at": 0
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": 1,
+     "at": 0.5
+    },
+    {
+     "go": "gus",
+     "x": 930,
+     "slot": 1060,
+     "dur": 0.35,
      "at": 0.6
     },
     {
-     "unhighlight": "coat",
-     "at": 99
+     "pose": "gus",
+     "to": "sneak",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "hold": "gus",
+     "item": "letter",
+     "at": 1.9
+    },
+    {
+     "set": "coat",
+     "value": null,
+     "at": 1.9
+    },
+    {
+     "pose": "gus",
+     "to": "letter",
+     "face": -1,
+     "at": 2.4
+    },
+    {
+     "sound": "whoosh",
+     "at": 1.9
+    },
+    {
+     "zoom": [
+      820,
+      960
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -1588,25 +3374,148 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      700,
+      1000
      ],
-     "scale": 1.5,
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "fl",
      "at": 0
     },
     {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hold": "gus",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "badge": "GUS",
+     "value": null,
+     "pose": "sit",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 560,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": "angry",
+     "pose": "point",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 380,
+     "slot": 1140,
+     "badge": "TOM",
+     "value": "angry",
+     "pose": "cross",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 200,
+     "slot": 1150,
+     "badge": "ROSA",
+     "value": "angry",
+     "pose": "cross",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.0
+    },
+    {
+     "go": "ivy",
+     "x": 620,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 1.1
+    },
+    {
+     "pose": "ivy",
+     "to": "hips",
+     "face": 1,
+     "at": 1.4
+    },
+    {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:angry",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "You copied my\nmother's writing,\nand put it back.",
-     "x": 360,
-     "slot": 745.0,
-     "tail": 150,
-     "at": 0
+     "x": 620,
+     "slot": 797.2464640000001,
+     "tail": 620,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1614,13 +3523,8 @@
     },
     {
      "set": "ivy",
-     "value": null,
+     "value": "angry",
      "at": 99
-    },
-    {
-     "set": "coat",
-     "value": null,
-     "at": 0
     }
    ]
   },
@@ -1630,33 +3534,77 @@
    "mood": "tense",
    "do": [
     {
-     "zoom": [
-      895,
-      930
-     ],
-     "scale": 1.5,
-     "at": 0
+     "set": "gus",
+     "value": "smirk",
+     "at": 0.2
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "go": "gus",
+     "x": 880,
+     "slot": 1150,
+     "dur": 0.65,
+     "at": 0.5
+    },
+    {
+     "pose": "gus",
+     "to": "hat_off",
+     "face": -1,
+     "at": 1.06
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "go": "ivy",
+     "x": 540,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 1.0
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 1.3
     },
     {
      "put": "gus",
-     "type": "actor",
+     "type": "person",
      "look": "farmer-bare",
-     "x": 895,
-     "slot": 1070,
-     "sub": "GUS",
-     "value": null,
-     "badge": "sit",
-     "at": 1.1,
-     "color": "green"
+     "color": "green",
+     "x": 880,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "hat_off",
+     "face": -1,
+     "holding": "hat",
+     "at": 1.9,
+     "cut": true
     },
     {
-     "put": "sack",
-     "type": "sack",
-     "value": "shut",
-     "x": 948,
-     "slot": 1122,
-     "size": 0.54,
-     "at": 1.1
+     "pose": "gus",
+     "to": "hat_low",
+     "face": -1,
+     "at": 2.0
+    },
+    {
+     "zoom": [
+      780,
+      980
+     ],
+     "scale": 1.4,
+     "at": 0.0,
+     "cut": false
     }
    ]
   },
@@ -1668,25 +3616,43 @@
    "do": [
     {
      "zoom": [
-      895,
-      930
+      740,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "hold": "gus",
+     "item": null,
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "clap",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "point",
+     "face": -1,
+     "at": 1.9
     },
     {
      "set": "gus",
-     "value": "talk",
+     "value": "talk:smirk",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Very good, Ivy.\nYou're just like her.",
-     "x": 720,
-     "slot": 774.0,
-     "tail": 895,
-     "at": 0
+     "x": 780.0,
+     "slot": 830.15248,
+     "tail": 880,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1694,7 +3660,7 @@
     },
     {
      "set": "gus",
-     "value": null,
+     "value": "smirk",
      "at": 99
     }
    ]
@@ -1707,25 +3673,64 @@
    "do": [
     {
      "zoom": [
-      655,
-      930
+      680,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 400,
+     "slot": 1150,
+     "dur": 0.43,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.47
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "tom",
+     "x": 600,
+     "slot": 1190,
+     "dur": 0.51,
+     "at": 0.1
+    },
+    {
+     "pose": "tom",
+     "to": "block",
+     "face": 1,
+     "at": 0.54
     },
     {
      "set": "tom",
-     "value": "talk",
+     "value": "talk:angry",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Wait. If you're not a\nfarmer, who are you?",
-     "x": 655,
-     "slot": 774.0,
-     "tail": 655,
-     "at": 0
+     "x": 600,
+     "slot": 862.53872,
+     "tail": 600,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1733,7 +3738,7 @@
     },
     {
      "set": "tom",
-     "value": "worried",
+     "value": "angry",
      "at": 99
     }
    ]
@@ -1747,25 +3752,38 @@
    "do": [
     {
      "zoom": [
-      895,
-      930
+      740,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "bow",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "pose": "gus",
+     "to": "cross",
+     "face": -1,
+     "at": 2.4
     },
     {
      "set": "gus",
-     "value": "talk",
+     "value": "talk:smirk",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Let's just say\nher mother and I\nare old friends.",
-     "x": 720,
-     "slot": 745.0,
-     "tail": 895,
-     "at": 0
+     "x": 780.0,
+     "slot": 801.15248,
+     "tail": 880,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1773,7 +3791,7 @@
     },
     {
      "set": "gus",
-     "value": null,
+     "value": "smirk",
      "at": 99
     }
    ]
@@ -1786,25 +3804,38 @@
    "do": [
     {
      "zoom": [
-      895,
-      930
+      740,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "point",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "pose": "gus",
+     "to": "heart",
+     "face": -1,
+     "at": 2.3
     },
     {
      "set": "gus",
-     "value": "talk",
+     "value": "talk:smirk",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "I wanted you all\nwatching Rosa. Then\nnobody would watch me.",
-     "x": 720,
-     "slot": 745.0,
-     "tail": 895,
-     "at": 0
+     "x": 780.0,
+     "slot": 801.15248,
+     "tail": 880,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1812,7 +3843,7 @@
     },
     {
      "set": "gus",
-     "value": null,
+     "value": "smirk",
      "at": 99
     }
    ]
@@ -1825,11 +3856,121 @@
    "do": [
     {
      "zoom": [
-      150,
-      930
+      380,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-train",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 480,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": null,
+     "pose": "shrug",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 230,
+     "slot": 1190,
+     "badge": "ROSA",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 740,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": "angry",
+     "pose": "block",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 930,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "cross",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
     },
     {
      "set": "ivy",
@@ -1840,10 +3981,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "Rosa, where is the\nreal Blue Star?",
-     "x": 360,
-     "slot": 774.0,
-     "tail": 150,
-     "at": 0
+     "x": 480,
+     "slot": 826.2464640000001,
+     "tail": 480,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1858,17 +3999,47 @@
   },
   {
    "say": "You've had it all night. I slipped it into your bag.",
-   "pause": 0.5,
+   "pause": 0.6,
    "voice": "bf_emma",
    "caption": false,
    "do": [
     {
      "zoom": [
-      415,
-      930
+      370,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "rosa",
+     "to": "heart",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "point_down",
+     "face": 1,
+     "at": 1.4
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": -1,
+     "at": 0.4
+    },
+    {
+     "pose": "ivy",
+     "to": "gasp",
+     "face": -1,
+     "at": 2.4
+    },
+    {
+     "set": "ivy",
+     "value": "shock",
+     "at": 2.4
     },
     {
      "set": "rosa",
@@ -1879,10 +4050,10 @@
      "put": "bubble",
      "type": "bubble",
      "value": "You've had it all\nnight. I slipped\nit into your bag.",
-     "x": 415,
-     "slot": 745.0,
-     "tail": 415,
-     "at": 0
+     "x": 300.0,
+     "slot": 833.53872,
+     "tail": 230,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -1897,18 +4068,39 @@
   },
   {
    "say": "Ivy reached down to the very bottom of her bag.",
-   "pause": 0.4,
+   "pause": 0.9,
    "do": [
     {
+     "pose": "ivy",
+     "to": "rummage",
+     "face": -1,
+     "at": 0.0
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 0.0
+    },
+    {
+     "zoom": [
+      460,
+      1060
+     ],
+     "scale": 1.9,
+     "at": 0.0,
+     "cut": false
+    },
+    {
      "zoom": "out",
-     "at": 0
+     "at": 2.1,
+     "cut": true
     },
     {
      "put": "panel",
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 1.0
+     "at": 2.1
     },
     {
      "put": "gm",
@@ -1917,11 +4109,11 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 1.0
+     "at": 2.1
     },
     {
      "sound": "ding",
-     "at": 1.3
+     "at": 2.2
     }
    ]
   },
@@ -1963,12 +4155,6 @@
   {
    "say": "The Blue Star had been sitting right beside her the whole way.",
    "pause": 0.5,
-   "do": []
-  },
-  {
-   "say": "Then the train began to slow down.",
-   "pause": 1.1,
-   "mood": "tense",
    "do": [
     {
      "hide": "panel",
@@ -1979,40 +4165,123 @@
      "at": 0.0
     },
     {
+     "hold": "ivy",
+     "item": "star",
+     "at": 0.0
+    },
+    {
+     "pose": "ivy",
+     "to": "high",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "rosa",
+     "to": "clap",
+     "face": 1,
+     "at": 0.2
+    },
+    {
+     "pose": "gus",
+     "to": "call",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "set": "gus",
+     "value": "angry",
+     "at": 0.9
+    },
+    {
+     "pose": "gus",
+     "to": "idle",
+     "face": -1,
+     "at": 0.9
+    },
+    {
+     "go": "gus",
+     "x": 860,
+     "slot": 1150,
+     "dur": 0.35,
+     "at": 1.0
+    },
+    {
+     "pose": "gus",
+     "to": "call",
+     "face": -1,
+     "at": 1.3
+    },
+    {
+     "pose": "tom",
+     "to": "block",
+     "face": 1,
+     "at": 0.9
+    },
+    {
+     "zoom": [
+      540,
+      960
+     ],
+     "scale": 1.12,
+     "at": 0.0,
+     "cut": true
+    }
+   ]
+  },
+  {
+   "say": "Then the train began to slow down.",
+   "pause": 1.1,
+   "mood": "tense",
+   "do": [
+    {
      "world": "train-stopping",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "zoom": "out",
+     "cut": true,
      "at": 0
     },
     {
      "hide": "ivy",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "rosa",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "tom",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "gus",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "sack",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "sign",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "coat",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "cat",
-     "at": 0
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -2024,25 +4293,162 @@
    "do": [
     {
      "zoom": [
-      655,
-      930
+      600,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "night-stopped",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 880,
+     "slot": 500,
+     "at": 0.0
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1010,
+     "slot": 900,
+     "z": 1,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 905,
+     "slot": 1112,
+     "size": 0.6,
+     "z": 1236,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 430,
+     "slot": 1190,
+     "badge": "IVY",
+     "value": "worried",
+     "pose": "sway",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "rosa",
+     "type": "person",
+     "look": "woman",
+     "x": 190,
+     "slot": 1160,
+     "badge": "ROSA",
+     "value": "worried",
+     "pose": "sway",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "person",
+     "look": "guard-bare",
+     "x": 660,
+     "slot": 1190,
+     "badge": "TOM",
+     "value": "worried",
+     "pose": "sway",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "person",
+     "look": "farmer-bare",
+     "x": 920,
+     "slot": 1150,
+     "badge": "GUS",
+     "value": "smirk",
+     "pose": "cross",
+     "face": -1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true,
+     "color": "green"
+    },
+    {
+     "pose": "ivy",
+     "to": "sway_back",
+     "face": 1,
+     "at": 0.45
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.95
+    },
+    {
+     "pose": "rosa",
+     "to": "sway_back",
+     "face": 1,
+     "at": 0.45
+    },
+    {
+     "pose": "rosa",
+     "to": "idle",
+     "face": 1,
+     "at": 0.95
+    },
+    {
+     "pose": "tom",
+     "to": "sway_back",
+     "face": 1,
+     "at": 0.45
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.95
+    },
+    {
+     "pose": "tom",
+     "to": "shrug",
+     "face": -1,
+     "at": 1.3
     },
     {
      "set": "tom",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "That's strange.\nWe're not supposed\nto stop here.",
-     "x": 655,
-     "slot": 745.0,
-     "tail": 655,
-     "at": 0
+     "x": 660,
+     "slot": 833.53872,
+     "tail": 660,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -2052,81 +4458,6 @@
      "set": "tom",
      "value": "worried",
      "at": 99
-    },
-    {
-     "world": "night-stopped",
-     "at": -0.3
-    },
-    {
-     "put": "ivy",
-     "type": "actor",
-     "look": "ivy",
-     "x": 150,
-     "slot": 1070,
-     "sub": "IVY",
-     "value": "worried",
-     "badge": "sit",
-     "at": -0.2
-    },
-    {
-     "put": "rosa",
-     "type": "actor",
-     "look": "woman",
-     "x": 415,
-     "slot": 1070,
-     "sub": "ROSA",
-     "value": "worried",
-     "badge": "sit",
-     "at": -0.2,
-     "color": "pink"
-    },
-    {
-     "put": "tom",
-     "type": "actor",
-     "look": "guard-bare",
-     "x": 655,
-     "slot": 1070,
-     "sub": "TOM",
-     "value": "talk",
-     "badge": "sit",
-     "at": -0.2,
-     "color": "blue"
-    },
-    {
-     "put": "gus",
-     "type": "actor",
-     "look": "farmer-bare",
-     "x": 895,
-     "slot": 1070,
-     "sub": "GUS",
-     "value": null,
-     "badge": "sit",
-     "at": -0.2,
-     "color": "green"
-    },
-    {
-     "put": "sign",
-     "type": "plaque",
-     "value": "WINDOWS\nDO NOT OPEN",
-     "x": 880,
-     "slot": 500,
-     "at": -0.2
-    },
-    {
-     "put": "coat",
-     "type": "coat",
-     "x": 1012,
-     "slot": 832,
-     "at": -0.2
-    },
-    {
-     "put": "sack",
-     "type": "sack",
-     "value": "shut",
-     "x": 948,
-     "slot": 1122,
-     "size": 0.54,
-     "at": -0.2
     }
    ]
   },
@@ -2139,25 +4470,38 @@
    "do": [
     {
      "zoom": [
-      895,
-      930
+      760,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "gus",
+     "to": "point_up",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "pose": "tom",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
     },
     {
      "set": "gus",
-     "value": "talk",
+     "value": "talk:smirk",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "She's waiting for you.",
-     "x": 720,
-     "slot": 803.0,
-     "tail": 895,
-     "at": 0
+     "x": 780.0,
+     "slot": 859.15248,
+     "tail": 920,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -2165,38 +4509,58 @@
     },
     {
      "set": "gus",
-     "value": null,
+     "value": "smirk",
      "at": 99
     }
    ]
   },
   {
    "say": "Who is?",
-   "pause": 0.3,
+   "pause": 0.35,
    "voice": "af_bella",
    "caption": false,
    "do": [
     {
      "zoom": [
-      150,
-      930
+      620,
+      1000
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": false
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 470,
+     "slot": 1190,
+     "dur": 0.35,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "shrug",
+     "face": 1,
+     "at": 0.4
     },
     {
      "set": "ivy",
-     "value": "talk",
+     "value": "talk:worried",
      "at": 0
     },
     {
      "put": "bubble",
      "type": "bubble",
      "value": "Who is?",
-     "x": 360,
-     "slot": 803.0,
-     "tail": 150,
-     "at": 0
+     "x": 520.0,
+     "slot": 855.2464640000001,
+     "tail": 470,
+     "at": 0.0
     },
     {
      "hide": "bubble",
@@ -2215,55 +4579,132 @@
    "mood": "tense",
    "do": [
     {
+     "pose": "gus",
+     "to": "cross",
+     "face": -1,
+     "at": 0.0
+    },
+    {
      "zoom": [
-      895,
-      930
+      880,
+      980
      ],
-     "scale": 1.5,
-     "at": 0
+     "scale": 1.9,
+     "at": 0.0,
+     "cut": false
     }
    ]
   },
   {
    "say": "Ivy wiped the frost off the window, and looked out.",
-   "pause": 0.5,
+   "pause": 0.8,
    "mood": "tense",
    "do": [
     {
-     "zoom": "out",
-     "at": 0
+     "world": "car-door-frost",
+     "at": 0.0,
+     "cut": true
     },
     {
-     "world": "station",
-     "at": 0.9
-    },
-    {
-     "hide": "ivy",
-     "at": 0.9
-    },
-    {
-     "hide": "rosa",
-     "at": 0.9
-    },
-    {
-     "hide": "tom",
-     "at": 0.9
-    },
-    {
-     "hide": "gus",
-     "at": 0.9
-    },
-    {
-     "hide": "sack",
-     "at": 0.9
-    },
-    {
-     "hide": "sign",
-     "at": 0.9
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "z": 1,
+     "cut": true,
+     "x": 800,
+     "slot": 590,
+     "at": 0.0
     },
     {
      "hide": "coat",
-     "at": 0.9
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "sack",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "gus",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "rosa",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "tom",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "hide": "ivy",
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "put": "ivy",
+     "type": "person",
+     "look": "ivy",
+     "x": 560,
+     "slot": 1110,
+     "badge": "IVY",
+     "value": null,
+     "pose": "idle",
+     "face": 1,
+     "holding": null,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "pose": "ivy",
+     "to": "idle",
+     "face": 1,
+     "at": 0.0
+    },
+    {
+     "go": "ivy",
+     "x": 740,
+     "slot": 1085,
+     "dur": 0.41,
+     "at": 0.1
+    },
+    {
+     "pose": "ivy",
+     "to": "wipe",
+     "face": 1,
+     "at": 0.45
+    },
+    {
+     "zoom": [
+      740,
+      920
+     ],
+     "scale": 1.35,
+     "at": 0.0,
+     "cut": true
+    },
+    {
+     "world": "station",
+     "at": 2.3,
+     "cut": false
+    },
+    {
+     "hide": "ivy",
+     "at": 2.45,
+     "cut": true
+    },
+    {
+     "hide": "sign",
+     "at": 2.45,
+     "cut": true
+    },
+    {
+     "zoom": "out",
+     "at": 2.3
     }
    ]
   },
@@ -2274,12 +4715,27 @@
    "do": [
     {
      "put": "mom",
-     "type": "actor",
+     "type": "person",
      "look": "mom",
-     "x": 540,
+     "x": 760,
+     "slot": 1040,
+     "size": 0.9,
+     "pose": "idle",
+     "face": -1,
+     "at": 0.3
+    },
+    {
+     "go": "mom",
+     "x": 560,
      "slot": 1060,
-     "size": 1.05,
-     "at": 0.9
+     "dur": 2.2,
+     "at": 0.4
+    },
+    {
+     "pose": "mom",
+     "to": "idle",
+     "face": 0,
+     "at": 2.5
     },
     {
      "sound": "boom",
@@ -2290,15 +4746,21 @@
   {
    "say": "Mom?",
    "voice": "af_bella",
-   "pause": 1.5,
+   "pause": 1.7,
    "do": [
     {
      "zoom": [
-      540,
+      560,
       1000
      ],
      "scale": 1.7,
      "at": 0
+    },
+    {
+     "pose": "mom",
+     "to": "wave",
+     "face": -1,
+     "at": 0.7
     },
     {
      "sound": "sting",
@@ -2311,11 +4773,11 @@
    "pause": 1.2,
    "do": [
     {
-     "zoom": "out",
-     "at": 0
+     "follow": true
     },
     {
-     "follow": true
+     "zoom": "out",
+     "at": 0
     }
    ]
   }
