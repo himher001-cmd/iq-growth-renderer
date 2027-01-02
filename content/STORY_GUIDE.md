@@ -24,7 +24,7 @@ Copy the way `jobs/night_train_3.py` is built: it uses `jobs/stage_kit.py` (N = 
 6. Choose the teaser's last line (`stop`): a cliffhanger, with the teaser at most 86 seconds. Test it with `python render/long_story.py teaser jobs/x.json /tmp/t.mp4 --stop="..."`.
 7. Add the story to the end of `content/stories.json` with new IDs (`PZL-STORY-02-1` and so on), commit and push to main.
 
-That is all. The n8n workflow "IQG 7. Stories, light and math" reads that file every morning, renders the new parts, and sends them to Telegram for approval. A story starts posting once all its parts are approved, one part a day.
+That is all. The n8n workflow "IQG 7. Stories, light and math" reads that file every morning, and renders the new parts. Emmanuel sees them in the Saturday night review (IQG 9) with the rest of the week. A story starts posting once all its parts are approved, one part a day.
 To remake a part after a change, set its Status to `Redo` in the question bank.
 
 Math pictures: `python render/math_pictures.py 90` adds new ones until there are 90 in total. The old ones never change.
