@@ -190,7 +190,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "gm",
@@ -199,7 +200,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -269,11 +271,13 @@
     },
     {
      "hide": "panel",
-     "at": 0.05
+     "at": 0.05,
+     "cut": true
     },
     {
      "hide": "lb",
-     "at": 0.05
+     "at": 0.05,
+     "cut": true
     }
    ]
   },
@@ -2422,7 +2426,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "lt",
@@ -2431,7 +2436,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "th",
@@ -2560,15 +2566,18 @@
     },
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "lb",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "sm",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "rosa",
@@ -4100,7 +4109,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 2.1
+     "at": 2.1,
+     "cut": true
     },
     {
      "put": "gm",
@@ -4109,7 +4119,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 2.1
+     "at": 2.1,
+     "cut": true
     },
     {
      "sound": "ding",
@@ -4158,11 +4169,13 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "gm",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hold": "ivy",

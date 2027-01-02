@@ -60,9 +60,9 @@ def S(p, say, *do, cam=None, scale=1.35, pose=None, pause=0.3, face=None, bubble
 
 def show(eid, kind, value=None, size=1.0, at=0.0, slot=MID, x=540, panel=True, **k):
     """Fill the screen with one thing."""
-    return ([{"zoom": "out", "at": at, "cut": True}, {"put": "panel", "type": "panel", "x": 540, "slot": 900, "at": at}] if panel else []) + [{"put": eid, "type": kind, "value": value, "size": size, "x": x, "slot": slot, "at": at, **k}]
+    return ([{"zoom": "out", "at": at, "cut": True}, {"put": "panel", "type": "panel", "x": 540, "slot": 900, "at": at, "cut": panel}] if panel else []) + [{"put": eid, "type": kind, "value": value, "size": size, "x": x, "slot": slot, "at": at, "cut": panel, **k}]
 
 
-def away(*ids, at=0.0): return [{"hide": i, "at": at} for i in ("panel", *ids)]
+def away(*ids, at=0.0): return [{"hide": i, "at": at, "cut": True} for i in ("panel", *ids)]
 def gone(*ids, at=0.0): return [{"hide": i, "at": at, "cut": True} for i in ids]
 def place(world, at=0.0, cut=True): return [{"world": world, "at": at, "cut": cut}]

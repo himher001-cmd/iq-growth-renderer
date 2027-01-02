@@ -31,7 +31,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": -0.8
+     "at": -0.8,
+     "cut": true
     },
     {
      "put": "bb",
@@ -40,7 +41,8 @@
      "size": 3.0,
      "x": 540,
      "slot": 860,
-     "at": -0.8
+     "at": -0.8,
+     "cut": true
     },
     {
      "set": "bb",
@@ -63,11 +65,13 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "bb",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -365,7 +369,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "bb",
@@ -374,7 +379,8 @@
      "size": 3.2,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "sound": "ding",
@@ -399,11 +405,13 @@
     },
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "bb",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hold": "rosa",
@@ -571,7 +579,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "bb",
@@ -580,7 +589,8 @@
      "size": 3.2,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "set": "bb",
@@ -593,11 +603,13 @@
     },
     {
      "hide": "panel",
-     "at": 1.5
+     "at": 1.5,
+     "cut": true
     },
     {
      "hide": "bb",
-     "at": 1.5
+     "at": 1.5,
+     "cut": true
     },
     {
      "zoom": [
@@ -1382,7 +1394,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 1.3
+     "at": 1.3,
+     "cut": true
     },
     {
      "put": "bb",
@@ -1391,7 +1404,8 @@
      "size": 3.2,
      "x": 540,
      "slot": 860,
-     "at": 1.3
+     "at": 1.3,
+     "cut": true
     },
     {
      "sound": "thud",
@@ -1435,11 +1449,13 @@
     },
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "bb",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hold": "rosa",
@@ -3467,7 +3483,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "lt",
@@ -3476,7 +3493,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -3486,11 +3504,13 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "lt",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "ivy",
@@ -3567,7 +3587,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 1.9
+     "at": 1.9,
+     "cut": true
     },
     {
      "put": "gm",
@@ -3576,7 +3597,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 1.9
+     "at": 1.9,
+     "cut": true
     }
    ]
   },
@@ -3617,11 +3639,13 @@
     },
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "gm",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "pose": "ivy",
@@ -3837,7 +3861,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "lt",
@@ -3846,7 +3871,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     }
    ]
   },
@@ -3856,11 +3882,13 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "lt",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "pose": "ivy",
@@ -3892,7 +3920,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 1.7
+     "at": 1.7,
+     "cut": true
     },
     {
      "put": "lt2",
@@ -3901,7 +3930,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 640,
-     "at": 1.7
+     "at": 1.7,
+     "cut": true
     },
     {
      "put": "card",
@@ -3928,15 +3958,18 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "lt2",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "card",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "pose": "ivy",
@@ -4082,7 +4115,8 @@
      "type": "panel",
      "x": 540,
      "slot": 900,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "put": "lb",
@@ -4091,7 +4125,8 @@
      "size": 1.0,
      "x": 540,
      "slot": 860,
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "rosa",
@@ -4111,11 +4146,13 @@
    "do": [
     {
      "hide": "panel",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "hide": "lb",
-     "at": 0.0
+     "at": 0.0,
+     "cut": true
     },
     {
      "set": "ivy",
