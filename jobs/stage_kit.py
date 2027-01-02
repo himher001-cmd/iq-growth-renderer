@@ -34,7 +34,7 @@ def walk(p, x, y=None, at=0.0, then="idle", face=None, speed=400):
 
 
 def head(p):
-    x, y = where[p]; k = 1.133 * (1 + (y - 1070) * 0.0012); return x, y - (168 if LOOK[p][0] in ("ivy", "farmer") else 140) * k
+    x, y = where[p]; k = 1.133 * (1 + (y - 1070) * 0.0012); return x, y - (168 if LOOK[p][0] in ("ivy", "farmer", "guard") else 140) * k
 
 
 def shot(x, y=1000, scale=1.35, at=0.0, cut=False): return [{"zoom": [x, y], "scale": scale, "at": at, "cut": cut}]
