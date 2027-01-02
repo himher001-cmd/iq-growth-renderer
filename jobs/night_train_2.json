@@ -1,0 +1,2323 @@
+{
+ "id": "DRAMA-002",
+ "kind": "puzzle",
+ "style": "bold",
+ "score": "drama",
+ "title": "The Night Train, part 2",
+ "world": "night-train",
+ "caption_y": 1480,
+ "hook_beats": 2,
+ "halt": 58,
+ "hook": {
+  "title": [
+   "WHERE DID",
+   "ROSA GO?"
+  ],
+  "sub": "The Night Train, part 2"
+ },
+ "follow_text": "Follow for part 3",
+ "beats": [
+  {
+   "say": "Rosa has vanished from a locked train.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "put": "ivy",
+     "type": "actor",
+     "look": "ivy",
+     "x": 150,
+     "slot": 1070,
+     "sub": "IVY",
+     "value": "worried",
+     "badge": "sit",
+     "at": -0.8
+    },
+    {
+     "put": "tom",
+     "type": "actor",
+     "look": "guard-bare",
+     "x": 655,
+     "slot": 1070,
+     "sub": "TOM",
+     "value": "worried",
+     "badge": "sit",
+     "at": -0.8,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "actor",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "sub": "GUS",
+     "value": null,
+     "badge": "sit",
+     "at": -0.8,
+     "color": "green"
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1012,
+     "slot": 832,
+     "at": -0.8
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "cat",
+     "x": 948,
+     "slot": 1122,
+     "size": 0.54,
+     "at": -0.8
+    },
+    {
+     "sound": "sting",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "The famous Blue Star turned out to be glass.",
+   "pause": 0.4,
+   "do": [
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 0.0
+    },
+    {
+     "put": "gm",
+     "type": "gem",
+     "value": 1,
+     "size": 1.0,
+     "x": 540,
+     "slot": 860,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "And a letter, in Ivy's missing mother's handwriting, said this.",
+   "pause": 0.25,
+   "do": [
+    {
+     "hide": "gm",
+     "at": 0
+    },
+    {
+     "put": "lb",
+     "type": "letter",
+     "value": "Ivy,\ndon't trust Rosa.",
+     "x": 540,
+     "slot": 860,
+     "at": 0.1
+    }
+   ]
+  },
+  {
+   "say": "Ivy, don't trust Rosa.",
+   "pause": 0.7,
+   "caption": false,
+   "mood": "tense",
+   "do": []
+  },
+  {
+   "say": "But somebody on this train knows exactly where Rosa is.",
+   "pause": 0.5,
+   "do": [
+    {
+     "world": "train-outside",
+     "at": 0
+    },
+    {
+     "hide": "ivy",
+     "at": 0
+    },
+    {
+     "hide": "tom",
+     "at": 0
+    },
+    {
+     "hide": "gus",
+     "at": 0
+    },
+    {
+     "hide": "sack",
+     "at": 0
+    },
+    {
+     "hide": "sign",
+     "at": 0
+    },
+    {
+     "hide": "coat",
+     "at": 0
+    },
+    {
+     "hide": "panel",
+     "at": 0.15
+    },
+    {
+     "hide": "lb",
+     "at": 0.15
+    }
+   ]
+  },
+  {
+   "say": "The Night Train. Part two.",
+   "pause": 0.8,
+   "caption": false,
+   "do": [
+    {
+     "sticker": "t1",
+     "value": "THE NIGHT TRAIN",
+     "x": 540,
+     "slot": 330,
+     "size": "l",
+     "color": "yellow",
+     "at": 0
+    },
+    {
+     "sticker": "t2",
+     "value": "PART 2",
+     "x": 540,
+     "slot": 440,
+     "size": "m",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "say": "Tom, check the doors.",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Tom, check the doors.",
+     "x": 360,
+     "slot": 803.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    },
+    {
+     "hide": "t1",
+     "at": -0.3
+    },
+    {
+     "hide": "t2",
+     "at": -0.3
+    },
+    {
+     "world": "night-train",
+     "at": -0.3
+    },
+    {
+     "put": "ivy",
+     "type": "actor",
+     "look": "ivy",
+     "x": 150,
+     "slot": 1070,
+     "sub": "IVY",
+     "value": "talk",
+     "badge": "sit",
+     "at": -0.2
+    },
+    {
+     "put": "tom",
+     "type": "actor",
+     "look": "guard-bare",
+     "x": 655,
+     "slot": 1070,
+     "sub": "TOM",
+     "value": null,
+     "badge": "sit",
+     "at": -0.2,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "actor",
+     "look": "farmer",
+     "x": 895,
+     "slot": 1070,
+     "sub": "GUS",
+     "value": null,
+     "badge": "sit",
+     "at": -0.2,
+     "color": "green"
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "x": 880,
+     "slot": 500,
+     "at": -0.2
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1012,
+     "slot": 832,
+     "at": -0.2
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "cat",
+     "x": 948,
+     "slot": 1122,
+     "size": 0.54,
+     "at": -0.2
+    }
+   ]
+  },
+  {
+   "say": "Still locked. And I have the only key.",
+   "pause": 0.3,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      655,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Still locked. And I\nhave the only key.",
+     "x": 655,
+     "slot": 774.0,
+     "tail": 655,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "What about the windows?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "What about\nthe windows?",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "No good. Look. Windows do not open.",
+   "pause": 0.4,
+   "voice": "am_michael",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "No good. Look.\nWindows do not open.",
+     "x": 720,
+     "slot": 774.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Then she never left. She's still in here.",
+   "pause": 0.4,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Then she never left.\nShe's still in here.",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "In here? There's nowhere to hide!",
+   "pause": 0.3,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      655,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "In here? There's\nnowhere to hide!",
+     "x": 655,
+     "slot": 774.0,
+     "tail": 655,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "They looked under the seats. They looked behind the curtains. Nothing.",
+   "pause": 0.4,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Just then, Biscuit jumped down from the bag.",
+   "pause": 0.3,
+   "do": [
+    {
+     "set": "sack",
+     "value": "shut",
+     "at": 0.9
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 940,
+     "slot": 1060,
+     "size": 0.5,
+     "at": 0.9
+    },
+    {
+     "go": "cat",
+     "x": 840,
+     "slot": 1262,
+     "dur": 0.5,
+     "at": 1.1
+    },
+    {
+     "sound": "meow",
+     "at": 1.2
+    }
+   ]
+  },
+  {
+   "say": "She walked over to Rosa's empty seat, sat down, and stared at it.",
+   "pause": 0.4,
+   "do": [
+    {
+     "go": "cat",
+     "x": 440,
+     "slot": 1262,
+     "dur": 1.6,
+     "at": 0.1
+    },
+    {
+     "set": "cat",
+     "value": "back",
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "say": "Biscuit! Come back here!",
+   "pause": 0.3,
+   "voice": "am_michael",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Biscuit! Come\nback here!",
+     "x": 720,
+     "slot": 774.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Biscuit didn't move.",
+   "pause": 0.9,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "sound": "meow",
+     "at": 1.1
+    }
+   ]
+  },
+  {
+   "say": "Ivy knocked on the seat.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "sound": "thud",
+     "at": 0.5
+    },
+    {
+     "sound": "thud",
+     "at": 0.8
+    },
+    {
+     "sound": "thud",
+     "at": 1.1
+    },
+    {
+     "sound": "thud",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "say": "It was hollow.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "She lifted the cushion. And there was Rosa.",
+   "pause": 1.0,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "hide": "cat",
+     "at": 0.5
+    },
+    {
+     "put": "lid",
+     "type": "lid",
+     "x": 415,
+     "slot": 985,
+     "at": 0.7
+    },
+    {
+     "put": "rosa",
+     "type": "actor",
+     "look": "woman",
+     "color": "pink",
+     "x": 415,
+     "slot": 1070,
+     "sub": "ROSA",
+     "value": "worried",
+     "badge": "peek",
+     "at": 1.3
+    },
+    {
+     "put": "sb",
+     "type": "seatbox",
+     "x": 415,
+     "slot": 1160,
+     "at": 1.3
+    },
+    {
+     "sound": "sting",
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "say": "Please don't shout! Someone is trying to blame me.",
+   "pause": 0.3,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Please don't shout!\nSomeone is trying\nto blame me.",
+     "x": 415,
+     "slot": 745.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "You swapped the Blue Star for glass.",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You swapped the Blue\nStar for glass.",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    },
+    {
+     "hide": "lid",
+     "at": 0
+    },
+    {
+     "hide": "sb",
+     "at": 0
+    },
+    {
+     "put": "rosa",
+     "type": "actor",
+     "look": "woman",
+     "x": 415,
+     "slot": 1070,
+     "sub": "ROSA",
+     "value": "worried",
+     "badge": "sit",
+     "at": 0.1,
+     "color": "pink"
+    },
+    {
+     "put": "cat",
+     "type": "cat",
+     "x": 285,
+     "slot": 1262,
+     "size": 0.5,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "say": "I did, before we left. Then I acted shocked, to fool the thief.",
+   "pause": 0.3,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I did, before we left.\nThen I acted shocked,\nto fool the thief.",
+     "x": 415,
+     "slot": 745.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "What thief? Who told you that?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "What thief? Who\ntold you that?",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Your mother.",
+   "pause": 1.1,
+   "voice": "bf_emma",
+   "caption": false,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Your mother.",
+     "x": 415,
+     "slot": 803.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    },
+    {
+     "sound": "boom",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "For a moment, Ivy couldn't speak.",
+   "pause": 0.6,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "My mother is alive?",
+   "pause": 0.5,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "My mother is alive?",
+     "x": 360,
+     "slot": 803.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Yes. She has been hunting one thief for ten years.",
+   "pause": 0.35,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Yes. She has been\nhunting one thief\nfor ten years.",
+     "x": 415,
+     "slot": 745.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ten years? Why didn't she tell me?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Ten years? Why\ndidn't she tell me?",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "To keep you safe. But tonight, she warned Tom, and she warned me.",
+   "pause": 0.4,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "To keep you safe.\nBut tonight, she\nwarned Tom, and\nshe warned me.",
+     "x": 415,
+     "slot": 716.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Then why did she write, don't trust Rosa?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Then why did she\nwrite, don't\ntrust Rosa?",
+     "x": 360,
+     "slot": 745.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "She didn't. That line isn't from her.",
+   "pause": 0.5,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "She didn't. That\nline isn't from her.",
+     "x": 415,
+     "slot": 774.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy rubbed the front of the letter with her thumb. Nothing happened.",
+   "pause": 0.4,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 0.0
+    },
+    {
+     "put": "lt",
+     "type": "letter",
+     "value": "Someone will take\nthe Blue Star tonight.\nHide it.",
+     "size": 1.0,
+     "x": 540,
+     "slot": 860,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "Then she rubbed the back. The ink smudged.",
+   "pause": 0.6,
+   "mood": "tense",
+   "do": [
+    {
+     "hide": "lt",
+     "at": 0
+    },
+    {
+     "put": "lb",
+     "type": "letter",
+     "value": "Ivy,\ndon't trust Rosa.",
+     "x": 540,
+     "slot": 860,
+     "at": 0.1
+    },
+    {
+     "put": "sm",
+     "type": "smudge",
+     "x": 660,
+     "slot": 905,
+     "at": 1.9
+    },
+    {
+     "sound": "whoosh",
+     "at": 1.8
+    }
+   ]
+  },
+  {
+   "say": "It was still wet. Somebody wrote that line tonight, on this train.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": []
+  },
+  {
+   "say": "Tom. Who else touched this letter?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Tom. Who else\ntouched this letter?",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    },
+    {
+     "hide": "panel",
+     "at": 0.0
+    },
+    {
+     "hide": "lb",
+     "at": 0.0
+    },
+    {
+     "hide": "sm",
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "N-nobody! It was in my coat all night! On that hook, over Gus!",
+   "pause": 0.4,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      655,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "N-nobody! It was in\nmy coat all night! On\nthat hook, over Gus!",
+     "x": 655,
+     "slot": 745.0,
+     "tail": 655,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Gus?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Gus?",
+     "x": 360,
+     "slot": 803.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Don't look at me. I can't read or write. Never learned.",
+   "pause": 0.5,
+   "voice": "am_michael",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Don't look at me. I\ncan't read or write.\nNever learned.",
+     "x": 720,
+     "slot": 745.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "One of them is lying.",
+   "pause": 0.35,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Who wrote it? You have five seconds.",
+   "pause": 5.1,
+   "mood": "tense",
+   "do": [
+    {
+     "countdown": 5,
+     "x": 540,
+     "y": 620,
+     "at": 1.9
+    }
+   ]
+  },
+  {
+   "say": "It was you, Gus.",
+   "pause": 0.6,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "It was you, Gus.",
+     "x": 360,
+     "slot": 803.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    },
+    {
+     "sound": "sting",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "say": "Gus said he can't read.",
+   "pause": 0.4,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I can't READ\nor write.",
+     "x": 720,
+     "slot": 774.0,
+     "tail": 895,
+     "color": "red",
+     "at": 0.3
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": null,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "But when Ivy asked about the windows, he read the sign out loud.",
+   "pause": 0.5,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Look. WINDOWS\nDO NOT OPEN.",
+     "x": 720,
+     "slot": 774.0,
+     "tail": 895,
+     "color": "red",
+     "at": 0.3
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "highlight": "sign",
+     "at": 0.6
+    },
+    {
+     "unhighlight": "sign",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "And the letter was in Tom's coat, hanging right over his head.",
+   "pause": 0.4,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "highlight": "coat",
+     "at": 0.5
+    },
+    {
+     "set": "coat",
+     "value": "letter",
+     "at": 0.6
+    },
+    {
+     "unhighlight": "coat",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "You copied my mother's writing, and put it back.",
+   "pause": 0.5,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You copied my\nmother's writing,\nand put it back.",
+     "x": 360,
+     "slot": 745.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    },
+    {
+     "set": "coat",
+     "value": null,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Gus smiled. He took off his hat. And his voice changed.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "put": "gus",
+     "type": "actor",
+     "look": "farmer-bare",
+     "x": 895,
+     "slot": 1070,
+     "sub": "GUS",
+     "value": null,
+     "badge": "sit",
+     "at": 1.1,
+     "color": "green"
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 948,
+     "slot": 1122,
+     "size": 0.54,
+     "at": 1.1
+    }
+   ]
+  },
+  {
+   "say": "Very good, Ivy. You're just like her.",
+   "pause": 0.5,
+   "voice": "bm_george",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Very good, Ivy.\nYou're just like her.",
+     "x": 720,
+     "slot": 774.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Wait. If you're not a farmer, who are you?",
+   "pause": 0.3,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      655,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Wait. If you're not a\nfarmer, who are you?",
+     "x": 655,
+     "slot": 774.0,
+     "tail": 655,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Let's just say her mother and I are old friends.",
+   "pause": 0.5,
+   "voice": "bm_george",
+   "caption": false,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Let's just say\nher mother and I\nare old friends.",
+     "x": 720,
+     "slot": 745.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "I wanted you all watching Rosa. Then nobody would watch me.",
+   "pause": 0.4,
+   "voice": "bm_george",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "I wanted you all\nwatching Rosa. Then\nnobody would watch me.",
+     "x": 720,
+     "slot": 745.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Rosa, where is the real Blue Star?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Rosa, where is the\nreal Blue Star?",
+     "x": 360,
+     "slot": 774.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "You've had it all night. I slipped it into your bag.",
+   "pause": 0.5,
+   "voice": "bf_emma",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      415,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "rosa",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "You've had it all\nnight. I slipped\nit into your bag.",
+     "x": 415,
+     "slot": 745.0,
+     "tail": 415,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "rosa",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Ivy reached down to the very bottom of her bag.",
+   "pause": 0.4,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "put": "panel",
+     "type": "panel",
+     "x": 540,
+     "slot": 900,
+     "at": 1.0
+    },
+    {
+     "put": "gm",
+     "type": "gem",
+     "value": 0,
+     "size": 1.0,
+     "x": 540,
+     "slot": 860,
+     "at": 1.0
+    },
+    {
+     "sound": "ding",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "say": "She breathed on the stone. It went foggy.",
+   "pause": 0.3,
+   "do": [
+    {
+     "set": "gm",
+     "value": 1,
+     "at": 1.3
+    },
+    {
+     "sound": "whoosh",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "say": "And this time, it cleared right away.",
+   "pause": 0.4,
+   "do": [
+    {
+     "set": "gm",
+     "value": 0,
+     "at": 0.7
+    },
+    {
+     "sound": "ding",
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "say": "It was the real one.",
+   "pause": 0.5,
+   "do": []
+  },
+  {
+   "say": "The Blue Star had been sitting right beside her the whole way.",
+   "pause": 0.5,
+   "do": []
+  },
+  {
+   "say": "Then the train began to slow down.",
+   "pause": 1.1,
+   "mood": "tense",
+   "do": [
+    {
+     "hide": "panel",
+     "at": 0.0
+    },
+    {
+     "hide": "gm",
+     "at": 0.0
+    },
+    {
+     "world": "train-stopping",
+     "at": 0
+    },
+    {
+     "hide": "ivy",
+     "at": 0
+    },
+    {
+     "hide": "rosa",
+     "at": 0
+    },
+    {
+     "hide": "tom",
+     "at": 0
+    },
+    {
+     "hide": "gus",
+     "at": 0
+    },
+    {
+     "hide": "sack",
+     "at": 0
+    },
+    {
+     "hide": "sign",
+     "at": 0
+    },
+    {
+     "hide": "coat",
+     "at": 0
+    },
+    {
+     "hide": "cat",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "That's strange. We're not supposed to stop here.",
+   "pause": 0.3,
+   "voice": "am_onyx",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      655,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "tom",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "That's strange.\nWe're not supposed\nto stop here.",
+     "x": 655,
+     "slot": 745.0,
+     "tail": 655,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "tom",
+     "value": "worried",
+     "at": 99
+    },
+    {
+     "world": "night-stopped",
+     "at": -0.3
+    },
+    {
+     "put": "ivy",
+     "type": "actor",
+     "look": "ivy",
+     "x": 150,
+     "slot": 1070,
+     "sub": "IVY",
+     "value": "worried",
+     "badge": "sit",
+     "at": -0.2
+    },
+    {
+     "put": "rosa",
+     "type": "actor",
+     "look": "woman",
+     "x": 415,
+     "slot": 1070,
+     "sub": "ROSA",
+     "value": "worried",
+     "badge": "sit",
+     "at": -0.2,
+     "color": "pink"
+    },
+    {
+     "put": "tom",
+     "type": "actor",
+     "look": "guard-bare",
+     "x": 655,
+     "slot": 1070,
+     "sub": "TOM",
+     "value": "talk",
+     "badge": "sit",
+     "at": -0.2,
+     "color": "blue"
+    },
+    {
+     "put": "gus",
+     "type": "actor",
+     "look": "farmer-bare",
+     "x": 895,
+     "slot": 1070,
+     "sub": "GUS",
+     "value": null,
+     "badge": "sit",
+     "at": -0.2,
+     "color": "green"
+    },
+    {
+     "put": "sign",
+     "type": "plaque",
+     "value": "WINDOWS\nDO NOT OPEN",
+     "x": 880,
+     "slot": 500,
+     "at": -0.2
+    },
+    {
+     "put": "coat",
+     "type": "coat",
+     "x": 1012,
+     "slot": 832,
+     "at": -0.2
+    },
+    {
+     "put": "sack",
+     "type": "sack",
+     "value": "shut",
+     "x": 948,
+     "slot": 1122,
+     "size": 0.54,
+     "at": -0.2
+    }
+   ]
+  },
+  {
+   "say": "She's waiting for you.",
+   "pause": 0.6,
+   "voice": "bm_george",
+   "caption": false,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "gus",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "She's waiting for you.",
+     "x": 720,
+     "slot": 803.0,
+     "tail": 895,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "gus",
+     "value": null,
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Who is?",
+   "pause": 0.3,
+   "voice": "af_bella",
+   "caption": false,
+   "do": [
+    {
+     "zoom": [
+      150,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    },
+    {
+     "set": "ivy",
+     "value": "talk",
+     "at": 0
+    },
+    {
+     "put": "bubble",
+     "type": "bubble",
+     "value": "Who is?",
+     "x": 360,
+     "slot": 803.0,
+     "tail": 150,
+     "at": 0
+    },
+    {
+     "hide": "bubble",
+     "at": 99
+    },
+    {
+     "set": "ivy",
+     "value": "worried",
+     "at": 99
+    }
+   ]
+  },
+  {
+   "say": "Gus only smiled.",
+   "pause": 0.7,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": [
+      895,
+      930
+     ],
+     "scale": 1.5,
+     "at": 0
+    }
+   ]
+  },
+  {
+   "say": "Ivy wiped the frost off the window, and looked out.",
+   "pause": 0.5,
+   "mood": "tense",
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "world": "station",
+     "at": 0.9
+    },
+    {
+     "hide": "ivy",
+     "at": 0.9
+    },
+    {
+     "hide": "rosa",
+     "at": 0.9
+    },
+    {
+     "hide": "tom",
+     "at": 0.9
+    },
+    {
+     "hide": "gus",
+     "at": 0.9
+    },
+    {
+     "hide": "sack",
+     "at": 0.9
+    },
+    {
+     "hide": "sign",
+     "at": 0.9
+    },
+    {
+     "hide": "coat",
+     "at": 0.9
+    }
+   ]
+  },
+  {
+   "say": "On the platform stood a woman, in a yellow hat the same as hers.",
+   "pause": 0.9,
+   "mood": "tense",
+   "do": [
+    {
+     "put": "mom",
+     "type": "actor",
+     "look": "mom",
+     "x": 540,
+     "slot": 1060,
+     "size": 1.05,
+     "at": 0.9
+    },
+    {
+     "sound": "boom",
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "say": "Mom?",
+   "voice": "af_bella",
+   "pause": 1.5,
+   "do": [
+    {
+     "zoom": [
+      540,
+      1000
+     ],
+     "scale": 1.7,
+     "at": 0
+    },
+    {
+     "sound": "sting",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Is it really her? Tell me what you think, and follow for part three.",
+   "pause": 1.2,
+   "do": [
+    {
+     "zoom": "out",
+     "at": 0
+    },
+    {
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

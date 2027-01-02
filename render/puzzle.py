@@ -999,7 +999,8 @@ def drama_score(scene, out, sr):
                 seg = ((np.sin(2 * np.pi * ff * k2) + 0.3 * np.sin(2 * np.pi * ff * 2.76 * k2)) * np.exp(-k2 * 4.2) * 0.016).astype(np.float32); music[ss:ss + len(seg)] += seg[: max(0, n - ss)]
     out += music * np.minimum(1, tt / 1.0) * np.clip((scene.end - tt) / 2.0, 0, 1)
     noise = np.convolve(rng.standard_normal(n).astype(np.float32), np.ones(220) / 220, "same"); out += noise * 0.05 * np.clip((scene.end - tt) / 2.0, 0, 1)
-    for b in range(int(scene.end / 1.5)):   # wheels on the rails
+    halt = scene.L[scene.plan["halt"]] + 1.5 if "halt" in scene.plan else scene.end   # the train stops here
+    for b in range(int(halt / 1.5)):   # wheels on the rails
         for d in (0, 0.17):
             s = int((b * 1.5 + d) * sr); kk = np.arange(int(0.09 * sr)) / sr; seg = (np.sin(2 * np.pi * 150 * kk) * np.exp(-kk * 55) * 0.045).astype(np.float32); out[s:s + len(seg)] += seg[: max(0, n - s)]
     for i, b in enumerate(scene.plan["beats"]):

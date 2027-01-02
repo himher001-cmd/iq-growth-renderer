@@ -22,7 +22,7 @@ LOOKS = {"explorer": ("brown", "2A1B18", "C97B3A", "cap"), "farmer": ("tan", "5A
          "grandpa": ("light", "D9D9DE", "6C7FB5", None), "girl": ("dark", "1D1512", "E0719A", "bun"),
          "boy": ("tan", "3A2418", "3FA7A0", None), "woman": ("brown", "2A1812", "8C6BC4", "long"),
          "man": ("light", "7A4A26", "4C86D6", None),
-         "guard-bare": ("light", "3A2A20", "B3423F", None), "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
+         "farmer-bare": ("tan", "3A2A1C", "4F8A5B", None), "mom": ("brown", "5A4A48", "8C2F39", "ivy"), "guard-bare": ("light", "3A2A20", "B3423F", None), "ivy": ("brown", "2A1812", "2FA9A0", "ivy")}   # Detective Ivy, the hero of the mini mysteries
 
 
 def fill(c, col, a, line=4.5):
@@ -267,8 +267,9 @@ def snow(c, t, x0, y0, x1, y1, n, speed=90, drift=-260, size=5):
         oval(c, x, y, size * z, size * z); c.set_source_rgba(1, 1, 1, 0.4 + 0.35 * z); c.fill()
 
 
-def w_nighttrain(c, t, tunnel=False):
+def w_nighttrain(c, t, tunnel=False, still=False):
     """A cosy carriage at night with four seats. Snow outside, or a black tunnel."""
+    go = 3.0 if still else t
     sky(c, (0, "24343B"), (1, "35505A")); c.rectangle(0, 760, W, 400); c.set_source_rgb(*hx("5B3A2E")); c.fill(); c.rectangle(0, 752, W, 16); c.set_source_rgb(*hx("C9962F")); c.fill()
     for x in range(0, W, 180): rr(c, x + 20, 800, 140, 320, 10); c.set_source_rgba(0, 0, 0, 0.16); c.fill()
     for x0 in (60, 400, 740):
@@ -277,10 +278,10 @@ def w_nighttrain(c, t, tunnel=False):
             c.set_source_rgb(0.02, 0.025, 0.05); c.paint(); x = (x0 * 1.3 - t * 1100) % 1500 - 200; rr(c, x, 540, 110, 12, 6); c.set_source_rgba(1, 0.8, 0.45, 0.8); c.fill()
         else:
             sky(c, (0, "0A1230"), (0.3, "1D2F66"), (0.4, "35508F")); c.new_path(); c.move_to(0, H)
-            for x in range(0, W + 20, 20): c.line_to(x, 640 + 22 * math.sin((x + t * 90) / 120))
+            for x in range(0, W + 20, 20): c.line_to(x, 640 + 22 * math.sin((x + go * 90) / 120))
             c.line_to(W, H); c.close_path(); c.set_source_rgb(*hx("C9D6F0")); c.fill()
-            for k in range(5): pine(c, (k * 270 - t * 200) % 1350 - 120, 690, 130, "14234A")
-            snow(c, t, x0, 430, x0 + 280, 700, 26)
+            for k in range(5): pine(c, (k * 270 - go * 200) % 1350 - 120, 690, 130, "14234A")
+            snow(c, t, x0, 430, x0 + 280, 700, 26, drift=-40 if still else -260)
         c.restore()
         for d in (0, 1):   # curtains
             xx = x0 + 8 if d == 0 else x0 + 222; rr(c, xx, 412, 50, 306, 14); fill(c, hx("9C3B46"), 1, 3)
@@ -308,15 +309,15 @@ def wheel(c, x, y, r, an):
     oval(c, x, y, r * 0.2, r * 0.2); c.set_source_rgb(*hx("E8B23A")); c.fill()
 
 
-def w_trainoutside(c, t):
+def w_trainoutside(c, t, stop=False):
     """The night train drives across the screen from left to right, over a snowy bridge."""
-    u = max(0.0, t - START); front = 150 + TRAIN_SPEED * u; jog = 1.6 * math.sin(t * 11)
+    u = max(0.0, t - START); went = TRAIN_SPEED * (1.5 * (1 - math.exp(-u / 1.5)) if stop else u); now = TRAIN_SPEED * (math.exp(-u / 1.5) if stop else 1); front = (330 if stop else 150) + went; jog = 1.6 * math.sin(t * 11)
     sky(c, (0, "060A1E"), (0.4, "162654"), (0.62, "33508F"), (1, "33508F")); stars(c, t); glow(c, 800, 690, 300, "DDE6FF", 0.35); oval(c, 800, 690, 64, 64); c.set_source_rgb(*hx("F1F4FF")); c.fill()
     hills(c, 980, 90, "24376E", 4); hills(c, 1090, 50, "1A2A58", 5)
     for x, s in ((60, 230), (200, 160), (930, 190), (1030, 250)): pine(c, x, 1120, s, "0F1B40")
     for k in range(13): c.rectangle(k * 100, 1150, 26, 190); c.set_source_rgb(*hx("231D30")); c.fill()
     for k in range(16):   # smoke hangs where the engine has been
-        age = (t * 5 % 1 + k) / 5; x = front - 96 - TRAIN_SPEED * 0.86 * age; y = 838 - 62 * age ** 0.8; q = 20 + 27 * age
+        age = (t * 5 % 1 + k) / 5; x = front - 96 - now * 0.86 * age; y = 838 - 62 * age ** 0.8; q = 20 + 27 * age
         oval(c, x, y + 8 * math.sin(k * 2.1 + int(t * 5) * 1.3), q, q * 0.86); c.set_source_rgba(0.86, 0.9, 1, 0.5 * max(0, 1 - age / 3.2)); c.fill()
     if front < W + 700:   # headlight
         c.new_path(); c.move_to(front - 4, 968); c.line_to(front + 620, 880); c.line_to(front + 620, 1120); c.close_path(); g = cairo.LinearGradient(front, 0, front + 620, 0); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.5); g.add_color_stop_rgba(1, 1, 0.9, 0.6, 0); c.set_source(g); c.fill()
@@ -326,7 +327,7 @@ def w_trainoutside(c, t):
         c.rectangle(x + 404, 1070, 36, 12); c.set_source_rgb(*hx("1A1626")); c.fill(); yy = jog * (1 if k % 2 else -1)
         rr(c, x, 965 + yy, 412, 138, 22); fill(c, hx("8E2F3C"), 1, 5); rr(c, x + 10, 952 + yy, 392, 20, 10); fill(c, hx("5E1E2A"), 1, 4); c.rectangle(x + 8, 1058 + yy, 396, 12); c.set_source_rgb(*hx("E8B23A")); c.fill()
         for j in range(4): rr(c, x + 30 + j * 92, 990 + yy, 66, 52, 8); fill(c, hx("FFDF8E"), 1, 4); glow(c, x + 63 + j * 92, 1016 + yy, 90, "FFD27A", 0.25)
-        for j in (70, 130, 290, 350): wheel(c, x + j, 1112, 23, TRAIN_SPEED * u / 23)
+        for j in (70, 130, 290, 350): wheel(c, x + j, 1112, 23, went / 23)
     x = front - 470       # the engine
     if x < W + 20:
         yy = jog; c.rectangle(x - 26, 1070, 36, 12); c.set_source_rgb(*hx("1A1626")); c.fill()
@@ -337,16 +338,29 @@ def w_trainoutside(c, t):
         c.new_path(); c.arc(x + 262, 914 + yy, 26, math.pi, TAU); c.close_path(); fill(c, hx("E8B23A"), 1, 4)
         rr(c, x, 868 + yy, 166, 210, 14); fill(c, hx("8E2F3C"), 1, 5); rr(c, x - 12, 852 + yy, 190, 26, 10); fill(c, hx("5E1E2A"), 1, 4); rr(c, x + 34, 900 + yy, 98, 72, 8); fill(c, hx("FFDF8E"), 1, 4); glow(c, x + 83, 936 + yy, 110, "FFD27A", 0.3)
         rr(c, x + 6, 1040 + yy, 450, 42, 10); fill(c, hx("23424A"), 1, 4); oval(c, front - 20, 968 + yy, 17, 21); fill(c, hx("FFF3C4"), 1, 4)
-        an = TRAIN_SPEED * u / 40; P = [x + 70, x + 175, x + 280]
+        an = went / 40; P = [x + 70, x + 175, x + 280]
         for q in P: wheel(c, q, 1094, 40, an)
-        for q in (x + 372, x + 426): wheel(c, q, 1112, 22, TRAIN_SPEED * u / 22)
+        for q in (x + 372, x + 426): wheel(c, q, 1112, 22, went / 22)
         c.new_path(); c.move_to(P[0] + 22 * math.cos(an), 1094 + 22 * math.sin(an)); c.line_to(P[2] + 22 * math.cos(an), 1094 + 22 * math.sin(an)); c.set_source_rgb(*INK); c.set_line_width(15); c.stroke_preserve(); c.set_source_rgb(*hx("D5DCE8")); c.set_line_width(8); c.stroke()
     c.rectangle(0, 1132, W, 20); c.set_source_rgb(*hx("2B2438")); c.fill()
     c.rectangle(0, 1340, W, H); c.set_source_rgb(*hx("DCE6F8")); c.fill(); hills(c, 1330, 26, "DCE6F8", 9); hills(c, 1440, 20, "BFCDE8", 10)
     snow(c, t, 0, 0, W, 1500, 110, 190, -380, 6)
 
 
-WORLDS = {"night-train": w_nighttrain, "night-tunnel": lambda c, t: w_nighttrain(c, t, True), "train-outside": w_trainoutside, "dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
+def w_station(c, t):
+    """A lonely snowy platform at night, seen through a frosty train window."""
+    sky(c, (0, "060A1E"), (0.45, "1B2C63"), (0.62, "39549B"), (1, "39549B")); stars(c, t); hills(c, 1000, 80, "24376E", 4); hills(c, 1090, 40, "1A2A58", 5)
+    for x, s in ((70, 300), (190, 210), (960, 260), (1050, 330)): pine(c, x, 1180, s, "0F1B40")
+    c.rectangle(0, 1180, W, H); c.set_source_rgb(*hx("DCE6F8")); c.fill(); c.rectangle(0, 1180, W, 12); c.set_source_rgb(*hx("F6F9FF")); c.fill(); c.rectangle(0, 1330, W, 14); c.set_source_rgb(*hx("E8B23A")); c.fill(); c.rectangle(0, 1344, W, H); c.set_source_rgb(*hx("2B2438")); c.fill()
+    fl = 1 + 0.03 * math.sin(t * 9); glow(c, 300, 660, 520 * fl, "FFD27A", 0.5); rr(c, 290, 690, 20, 500, 6); fill(c, hx("23273D"), 1, 4); poly(c, [(262, 700), (338, 700), (322, 610), (278, 610)]); fill(c, hx("FFE7B0"), 1, 5); rr(c, 256, 590, 88, 24, 8); fill(c, hx("23273D"), 1, 4)
+    c.save(); c.translate(300, 1215); c.scale(1, 0.16); glow(c, 0, 0, 300, "FFD27A", 0.6); c.restore()
+    rr(c, 770, 1080, 240, 24, 8); fill(c, hx("7A4526"), 1, 4); rr(c, 770, 1120, 240, 24, 8); fill(c, hx("7A4526"), 1, 4)
+    for x in (800, 970): rr(c, x, 1076, 16, 130, 4); fill(c, hx("23273D"), 1, 3)
+    snow(c, t, 0, 0, W, 1500, 120, 150, -90, 7)
+    g = cairo.RadialGradient(W / 2, 900, 430, W / 2, 900, 1080); g.add_color_stop_rgba(0, 0.9, 0.95, 1, 0); g.add_color_stop_rgba(0.55, 0.9, 0.95, 1, 0.25); g.add_color_stop_rgba(1, 0.95, 0.98, 1, 0.9); c.set_source(g); c.paint()
+
+
+WORLDS = {"night-train": w_nighttrain, "night-stopped": lambda c, t: w_nighttrain(c, t, still=True), "night-tunnel": lambda c, t: w_nighttrain(c, t, True), "train-outside": w_trainoutside, "train-stopping": lambda c, t: w_trainoutside(c, t, True), "station": w_station, "dusk": w_dusk, "night": w_night, "cave": w_cave, "cave-dark": lambda c, t: w_cave(c, t, False), "river": w_river, "bridge": w_bridge, "room": w_room, "museum": w_museum, "library": w_library, "train": w_train, "train-tunnel": lambda c, t: w_train(c, t, True), "kitchen": w_kitchen, "kitchen-party": lambda c, t: w_kitchen(c, t, True),
           "table": w_table, "table-blindfold": lambda c, t: w_table(c, t, True)}
 
 
@@ -355,12 +369,12 @@ def p_actor(c, x, y, w, h, a, t, v, col, e):
     look = LOOKS.get(getattr(e, "look", None) or "man", LOOKS["man"]); sk, hair, shirt, hat = SKIN[look[0]], hx(look[1]), col or hx(look[2]), look[3]
     walking = getattr(e, "moving", 0); bob = abs(math.sin(t * 9)) * 9 * walking + 2 * math.sin(t * 2 + x); s = h / 300
     c.save(); c.translate(x, y - bob * s); c.scale(s, s)
-    sit = getattr(e, "tagtext", None) == "sit"; bot = 74 if sit else 104
+    tag = getattr(e, "tagtext", None); sit = tag in ("sit", "peek"); bot = 74 if sit else 104
     for d in (-1, 1) if not sit else ():
         sw = 15 * math.sin(t * 9) * d * walking; rr(c, d * 24 - 14 + sw, 82, 28, 64, 12); fill(c, hx("2D3350"), a); oval(c, d * 24 + 4 + sw, 146, 21, 11); fill(c, hx("191C30"), a)
     if sit: c.translate(0, 12)
     c.new_path(); c.move_to(-52, bot); c.curve_to(-58, 10, -40, -22, 0, -22); c.curve_to(40, -22, 58, 10, 52, bot); c.close_path(); fill(c, shirt, a)
-    if sit:   # shins over the edge of the seat, then the lap coming towards us
+    if tag == "sit":   # shins over the edge of the seat, then the lap coming towards us
         for d in (-1, 1): rr(c, d * 27 - 14, 84, 28, 50, 11); fill(c, hx("232842"), a); oval(c, d * 30, 136, 22, 12); fill(c, hx("191C30"), a)
         for d in (-1, 1): rr(c, d * 27 - 24, 50, 48, 54, 21); fill(c, hx("3A4268"), a); oval(c, d * 27, 88, 15, 9); c.set_source_rgba(1, 1, 1, 0.1 * a); c.fill()
     for d in (-1, 1):
@@ -684,6 +698,7 @@ def p_cat(c, x, y, w, h, a, t, v, col, e):
     c.new_path(); c.move_to(x - w * 0.3, y + h * 0.48); c.curve_to(x - w * 0.34, y - h * 0.1, x + w * 0.34, y - h * 0.1, x + w * 0.3, y + h * 0.48); c.close_path(); fill(c, b, a)
     for d in (-1, 1): poly(c, [(x + d * w * 0.26, y - h * 0.26), (x + d * w * 0.25, y - h * 0.52), (x + d * w * 0.05, y - h * 0.38)]); fill(c, b, a)
     oval(c, x, y - h * 0.18, w * 0.29, h * 0.22); fill(c, b, a)
+    if v == "back": return   # looking away from us
     for d in (-1, 1): oval(c, x + d * w * 0.11, y - h * 0.2, 5, 8 if (t % 3.1) > 0.12 else 1); c.set_source_rgba(*INK, a); c.fill()
     oval(c, x, y - h * 0.12, 6, 4); c.set_source_rgba(*hx("E0607E"), a); c.fill()
 
@@ -764,7 +779,42 @@ def p_helmet(c, x, y, w, h, a, t, v, col, e):
     c.new_path(); c.arc(x, y + h * 0.3, w * 0.48, math.pi, TAU); c.close_path(); fill(c, hx("B9C2D3"), a); poly(c, [(x - w * 0.07, y - h * 0.3), (x + w * 0.07, y - h * 0.3), (x + w * 0.04, y - h * 0.62), (x - w * 0.04, y - h * 0.62)]); fill(c, hx("D9534F"), a)
 
 
-PROPS = {"panel": (40, 40, p_panel), "gem": (600, 600, p_gem), "bluestar": (300, 300, p_bluestar), "jewelbox": (200, 170, p_jewelbox), "letter": (860, 520, p_letter), "sack": (190, 210, p_sack), "eyes": (70, 40, p_eyes), "helmet": (116, 74, p_helmet), "oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
+def p_lid(c, x, y, w, h, a, t, v, col, e):
+    """The seat cushion, lifted up against the back of the seat."""
+    rr(c, x - w / 2, y - h / 2, w, h, 20); fill(c, hx("C4505F"), a, 4); rr(c, x - w * 0.4, y - h * 0.36, w * 0.8, h * 0.72, 14); c.set_source_rgba(0, 0, 0, 0.14 * a); c.fill()
+    rr(c, x - w * 0.49, y + h * 0.36, w * 0.98, h * 0.3, 8); c.set_source_rgba(*hx("1A0E14"), a); c.fill()
+
+
+def p_seatbox(c, x, y, w, h, a, t, v, col, e):
+    """The open box under a train seat, drawn in front of whoever is hiding in it."""
+    rr(c, x - 102, 1118, 204, 88, 12); fill(c, hx("9C3543"), a, 4); rr(c, x - 84, 1134, 168, 52, 8); c.set_source_rgba(0, 0, 0, 0.16 * a); c.fill()
+    for d in (-1, 1): rr(c, x + d * 105 - 15, 1066, 30, 140, 13); fill(c, hx("7A2733"), a, 4); rr(c, x + d * 105 - 18, 1054, 36, 26, 12); fill(c, hx("A83A48"), a, 4)
+
+
+def p_plaque(c, x, y, w, h, a, t, v, col, e):
+    """A small sign. value = words, a new line with \\n."""
+    rr(c, x - w / 2, y - h / 2, w, h, 10); fill(c, hx("F4F1E6"), a, 4); rr(c, x - w / 2 + 7, y - h / 2 + 7, w - 14, h - 14, 6); c.set_source_rgba(*hx("C2453F"), a); c.set_line_width(3.5); c.stroke()
+    ls = str(v or "").split("\n"); c.select_font_face("Poppins", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); size = (h - 30) / len(ls) * 0.9
+    c.set_font_size(size); m = max(c.text_extents(q)[2] for q in ls); size = min(size, size * (w - 34) / m)
+    for k, q in enumerate(ls): word(c, q, x, y + (k - (len(ls) - 1) / 2) * size * 1.16, size, INK, a, False)
+
+
+def p_coat(c, x, y, w, h, a, t, v, col, e):
+    """A guard's coat hanging on a brass hook."""
+    b = hx("2F4A86"); oval(c, x, y - h * 0.5, 11, 11); fill(c, hx("E8B23A"), a, 3)
+    c.new_path(); c.move_to(x - w * 0.16, y - h * 0.46); c.line_to(x + w * 0.16, y - h * 0.46); c.curve_to(x + w * 0.5, y - h * 0.3, x + w * 0.46, y + h * 0.1, x + w * 0.44, y + h * 0.5); c.line_to(x - w * 0.44, y + h * 0.5); c.curve_to(x - w * 0.46, y + h * 0.1, x - w * 0.5, y - h * 0.3, x - w * 0.16, y - h * 0.46); c.close_path(); fill(c, b, a, 4)
+    c.new_path(); c.move_to(x, y - h * 0.4); c.line_to(x, y + h * 0.5); c.set_source_rgba(*INK, a); c.set_line_width(3); c.stroke()
+    for k in range(3): oval(c, x + w * 0.09, y - h * 0.18 + k * h * 0.2, 5, 5); c.set_source_rgba(*hx("E8B23A"), a); c.fill()
+    if v == "letter": c.save(); c.translate(x - w * 0.24, y + h * 0.08); c.rotate(-0.15); rr(c, -17, -24, 34, 34, 3); fill(c, hx("F6EBCF"), a, 3); c.restore()
+    rr(c, x - w * 0.4, y + h * 0.12, w * 0.3, h * 0.2, 4); fill(c, mix(b, INK, 0.2), a, 3)
+
+
+def p_smudge(c, x, y, w, h, a, t, v, col, e):
+    """Wet blue ink, dragged sideways by a thumb."""
+    for k in range(40): p = k / 39; oval(c, x - w * 0.42 + p * w * 0.86, y + math.sin(p * 5) * h * 0.05 + (k % 3 - 1) * h * 0.1, w * 0.07, h * (0.3 - 0.14 * p)); c.set_source_rgba(*hx("27408B"), a * 0.13 * (1 - 0.7 * p)); c.fill()
+
+
+PROPS = {"lid": (186, 150, p_lid), "seatbox": (204, 90, p_seatbox), "plaque": (196, 84, p_plaque), "coat": (104, 150, p_coat), "smudge": (330, 110, p_smudge), "panel": (40, 40, p_panel), "gem": (600, 600, p_gem), "bluestar": (300, 300, p_bluestar), "jewelbox": (200, 170, p_jewelbox), "letter": (860, 520, p_letter), "sack": (190, 210, p_sack), "eyes": (70, 40, p_eyes), "helmet": (116, 74, p_helmet), "oldcoin": (190, 190, p_coin), "coins": (330, 150, p_coins), "party": (40, 40, p_party), "umbrella": (110, 260, p_umbrella), "necklace": (210, 230, p_necklace), "book": (160, 210, p_book), "painting": (250, 210, p_painting),
          "clock": (200, 200, p_clock), "sundial": (200, 240, p_sundial), "cat": (190, 200, p_cat), "birthday": (240, 220, p_birthday), "stool": (320, 190, p_stool), "shade": (40, 40, p_shade), "bubble": (600, 160, p_bubble), "bar": (300, 110, p_bar), "actor": (170, 340, p_actor), "bottle": (100, 200, p_bottle), "mouse": (220, 120, p_mouse), "pill": (150, 66, p_pill), "torch": (90, 170, p_torch),
          "boat": (300, 110, p_boat), "wolf": (220, 180, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("7E879C"), hx("5B6479"), True)),
          "farmgoat": (200, 170, lambda c, x, y, w, h, a, t, v, col, e: beast(c, x, y, w, a, hx("F1ECE0"), hx("E3C9B0"), False)),
